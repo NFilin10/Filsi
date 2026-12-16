@@ -1,0 +1,48 @@
+import { ArrowRight, Cable, Drill, PencilRuler, PlugZap, Wrench } from "lucide-react";
+import Image from "next/image";
+import { mainServices, otherServices } from "../content/services";
+
+const serviceIcons = [PlugZap, PencilRuler, Wrench, Cable, Drill];
+
+export function Services() {
+  return (
+    <section className="site-width section-space" id="teenused" aria-labelledby="services-title">
+      <div className="section-intro">
+        <div>
+          <p className="eyebrow">Teenused</p>
+          <h2 id="services-title">Elektriehitus ja hooldus</h2>
+        </div>
+        <p>Teeme elektritöid taristu- ja tööstusobjektidel ning hoonetes. Vajadusel saame projekteerimise, kaevetööd ja paigalduse teha ühe tööna.</p>
+      </div>
+      <div className="service-grid">
+        {mainServices.map((service) => (
+          <article className="service-card" key={service.title}>
+            <div className="service-image">
+              <Image src={service.image} alt={service.alt} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 44vw, (max-width: 1440px) 30vw, 410px" />
+            </div>
+            <div className="service-copy">
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p className="media-note">Teenuseid kujutavad illustratiivsed pildid.</p>
+      <div className="additional-services">
+        <h3>Muud elektri- ja ehitustööd</h3>
+        <dl>
+          {otherServices.map(({ title, description }, index) => {
+            const Icon = serviceIcons[index];
+            return (
+              <div key={title} className="additional-service">
+                <dt><Icon size={20} aria-hidden="true" />{title}</dt>
+                <dd>{description}</dd>
+              </div>
+            );
+          })}
+        </dl>
+        <a className="text-link" href="#kontakt">Küsi töö kohta <ArrowRight size={17} aria-hidden="true" /></a>
+      </div>
+    </section>
+  );
+}

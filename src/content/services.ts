@@ -1,0 +1,28 @@
+export const mainServices = [
+  {
+    title: "Välisvõrkude ehitus",
+    image: "/media/power-lines.webp",
+    alt: "Elektriliini mastid metsa servas",
+    description: "Paigaldame õhu- ja maakaableid, maste ja poste. Remondime ja hooldame ka olemasolevaid välisvõrke.",
+  },
+  {
+    title: "Raudtee kontaktvõrgu ehitus",
+    image: "/media/railway-lines.webp",
+    alt: "Raudtee kohale paigaldatud kontaktliinid",
+    description: "Ehitame elektriraudtee kontaktliine ning teeme olemasoleva kontaktvõrgu remondi- ja hooldustöid.",
+  },
+  {
+    title: "Alajaamade ehitus",
+    image: "/media/substation.webp",
+    alt: "Trafo ja isolaatorid välialajaamas",
+    description: "Rajame alajaamu, ühendame kaablid ning seadistame ja katsetame paigaldatud seadmeid.",
+  },
+];
+
+export const otherServices = [
+  { title: "Hoonete elektritööd", description: "Paigaldame juhtmestikku, valgusteid, pistikupesi ja lüliteid." },
+  { title: "Projekteerimine", description: "Kavandame elektripaigaldisi ning koostame tehnilised joonised ja dokumentatsiooni." },
+  { title: "Käit ja hooldus", description: "Jälgime elektripaigaldiste seisukorda, hooldame seadmeid ja kõrvaldame rikkeid." },
+  { title: "Kaevetööd", description: "Kaevame kaablikraave, paigaldame kaitsetorusid ja taastame kaevetööde järel pinnase." },
+  { title: "Ehitustööd", description: "Teeme elektritaristu rajamisega seotud ehitustöid." },
+];
