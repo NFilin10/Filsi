@@ -13,4 +13,4 @@ Avaliku lehe vaikimisi aadress on `https://www.filsi.ee/`. Teise domeeni korral 
 
 ET on avalehe keel. EN ja RU nupud annavad keele valimisel teada, et tõlked pole veel saadaval. Hinnapäring avab e-posti rakenduse.
 
-Teenuse- ja tehnikapildid on genereeritud illustratsioonid. Avalehe video pärineb projekti lähtematerjalidest. Filsi ja koostööpartnerite logod ning portfoolio andmed pärinevad seniselt veebilehelt.
+Teenusepildid on genereeritud illustratsioonid. Projektifotod pärinevad Filsi seniselt veebilehelt. Avalehe video pärineb projekti lähtematerjalidest. Filsi ja koostööpartnerite logod ning portfoolio andmed pärinevad seniselt veebilehelt.

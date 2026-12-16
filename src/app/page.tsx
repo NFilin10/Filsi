@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { About } from "../components/about";
 import { Contact } from "../components/contact";
 import { Hero } from "../components/hero";
+import { Partners } from "../components/partners";
 import { Projects } from "../components/projects";
 import { Services } from "../components/services";
 import { SiteFooter } from "../components/site-footer";
@@ -36,9 +37,10 @@ export default function Home() {
       />
       <main id="sisu" tabIndex={-1}>
         <Hero />
+        <About />
         <Services />
         <Projects />
-        <About />
+        <Partners />
         <Contact />
       </main>
       <SiteFooter />

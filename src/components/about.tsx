@@ -1,43 +1,28 @@
-import Image from "next/image";
-import { company } from "../content/company";
-
-const partners = [
-  { name: "Eesti Raudtee", image: "eesti-raudtee.png", width: 263, height: 42 },
-  { name: "Harju Elekter", image: "harju-elekter.png", width: 118, height: 119 },
-  { name: "Maru", image: "maru.png", width: 219, height: 240 },
-  { name: "Esvika", image: "esvika.png", width: 272, height: 38 },
-];
+import { HardHat, PencilRuler } from "lucide-react";
 
 export function About() {
   return (
-    <section className="site-width section-space" id="ettevottest" tabIndex={-1} aria-labelledby="about-title">
-      <div className="about-layout">
+    <section className="about-section" id="ettevottest" tabIndex={-1} aria-labelledby="about-title">
+      <div className="site-width section-space about-layout">
         <div className="about-copy">
           <p className="eyebrow">Ettevõttest</p>
-          <h2 id="about-title">Oma meeskond ja ehitustehnika</h2>
-          <p>Filsi OÜ on {company.founded}. aastal asutatud elektriehitusettevõte Tallinnas. Töötame üle Eesti nii uutel objektidel kui ka olemasolevate elektripaigaldistega.</p>
-          <p>Kaablitrasside rajamiseks ja kaevetöödeks kasutame oma tehnikat. Meie masinapargis on JCB ja Yanmari ekskavaatorid ning Bobcati laadurid.</p>
+          <h2 id="about-title">Üle veerand sajandi elektriehituses</h2>
+          <p>
+            Filsi alustas Tallinnas 1997. aastal. Oleme sellest ajast teinud elektritöid tehastes, sadamates ja raudteel.
+            Enamik meie objekte asub Eestis, kuid töötame ka välismaal.
+          </p>
         </div>
-        <figure>
-          <div className="about-image">
-            <Image
-              src="/media/excavation.webp"
-              alt="Roomikekskavaator ja kaablikaitsetorud ehitusplatsil"
-              fill
-              sizes="(max-width: 767px) 90vw, (max-width: 1440px) 46vw, 650px"
-            />
-          </div>
-          <figcaption className="media-note">Illustratsioon kaablitrassi ehitusest</figcaption>
-        </figure>
-      </div>
-      <div className="partners">
-        <h3>Koostööpartnerid</h3>
-        <ul className="partner-grid" role="list">
-          {partners.map(({ name, image, width, height }) => (
-            <li key={name}>
-              <Image src={`/media/partners/${image}`} alt={name} width={width} height={height} />
-            </li>
-          ))}
+        <ul className="about-highlights" role="list">
+          <li>
+            <PencilRuler size={29} strokeWidth={1.6} aria-hidden="true" />
+            <h3>Projektist ehituseni</h3>
+            <p>Kui töö hõlmab nii projekteerimist kui ka ehitust, saame mõlemad enda peale võtta.</p>
+          </li>
+          <li>
+            <HardHat size={29} strokeWidth={1.6} aria-hidden="true" />
+            <h3>Oma ehitustehnika</h3>
+            <p>Kaevetöödel ja kaablitrasside rajamisel kasutame oma masinaid.</p>
+          </li>
         </ul>
       </div>
     </section>
