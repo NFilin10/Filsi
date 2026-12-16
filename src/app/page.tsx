@@ -5,8 +5,6 @@ import { Hero } from "../components/hero";
 import { Partners } from "../components/partners";
 import { Projects } from "../components/projects";
 import { Services } from "../components/services";
-import { SiteFooter } from "../components/site-footer";
-import { SiteHeader } from "../components/site-header";
 
 import { description, homeSchema, homeUrl, title } from "../content/seo";
 
@@ -29,21 +27,16 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <a className="skip-link" href="#sisu">Liigu põhisisu juurde</a>
-      <SiteHeader />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c") }}
       />
-      <main id="sisu" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Services />
-        <Projects />
-        <Partners />
-        <Contact />
-      </main>
-      <SiteFooter />
+      <Hero />
+      <About />
+      <Services />
+      <Projects />
+      <Partners />
+      <Contact />
     </>
   );
 }

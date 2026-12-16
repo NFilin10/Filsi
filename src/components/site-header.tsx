@@ -1,6 +1,8 @@
 "use client";
 
 import { ArrowUpRight, Globe2, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { navigation } from "../content/company";
 import { Brand } from "./brand";
@@ -13,6 +15,7 @@ const languages = {
 type Language = keyof typeof languages;
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [language, setLanguage] = useState<Language | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -52,8 +55,16 @@ export function SiteHeader() {
         </button>
         <div className="header-panel" id="header-panel" data-open={menuOpen}>
           <nav aria-label="Peamenüü">
-            {navigation.map(({ id, label }) => (
-              <a className="nav-link" key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>
+            {navigation.map(({ href, label }) => (
+              <Link
+                className="nav-link"
+                key={href}
+                href={pathname === "/" && href.startsWith("/#") ? href.slice(1) : href}
+                aria-current={pathname === href ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {label}
+              </Link>
             ))}
           </nav>
           <div className="language-switch" role="group" aria-label="Lehe keel">

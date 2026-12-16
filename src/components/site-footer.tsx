@@ -1,4 +1,5 @@
 import { ArrowUp } from "lucide-react";
+import Link from "next/link";
 import { company, navigation } from "../content/company";
 import { Brand } from "./brand";
 
@@ -14,7 +15,7 @@ export function SiteFooter() {
         <div className="footer-main">
           <Brand />
           <nav aria-label="Jaluse menüü">
-            {navigation.map(({ id, label }) => <a className="nav-link" key={id} href={`#${id}`}>{label}</a>)}
+            {navigation.map(({ href, label }) => <Link className="nav-link" key={href} href={href}>{label}</Link>)}
           </nav>
           <a className="text-link" href="#algus">Tagasi üles <ArrowUp size={16} aria-hidden="true" /></a>
         </div>

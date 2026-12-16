@@ -1,6 +1,6 @@
 # Filsi OÜ veebileht
 
-Eestikeelne avaleht. Arendus eeldab Node.js 20.9 või uuemat versiooni.
+Eestikeelne avaleht ja ettevõtte leht. Arendus eeldab Node.js 20.9 või uuemat versiooni.
 
 ```sh
 npm ci
@@ -13,4 +13,4 @@ Avaliku lehe vaikimisi aadress on `https://www.filsi.ee/`. Teise domeeni korral 
 
 ET on avalehe keel. EN ja RU nupud annavad keele valimisel teada, et tõlked pole veel saadaval. Hinnapäring avab e-posti rakenduse.
 
-Teenusepildid on genereeritud illustratsioonid. Projektifotod pärinevad Filsi seniselt veebilehelt. Avalehe video pärineb projekti lähtematerjalidest. Filsi ja koostööpartnerite logod ning portfoolio andmed pärinevad seniselt veebilehelt.
+Teenusepildid ja ettevõtte lehe avapilt on genereeritud illustratsioonid. Projektifotod pärinevad Filsi seniselt veebilehelt. Avalehe video pärineb projekti lähtematerjalidest. Filsi ja koostööpartnerite logod ning portfoolio andmed pärinevad seniselt veebilehelt.

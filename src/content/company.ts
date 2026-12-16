@@ -10,11 +10,13 @@ export const company = {
   postcode: "11216",
 };
 
+export const aboutPath = "/meist";
+
 export const navigation = [
-  { id: "teenused", label: "Teenused" },
-  { id: "projektid", label: "Projektid" },
-  { id: "ettevottest", label: "Ettevõttest" },
-  { id: "kontakt", label: "Kontakt" },
+  { href: "/#teenused", label: "Teenused" },
+  { href: "/#projektid", label: "Projektid" },
+  { href: aboutPath, label: "Ettevõttest" },
+  { href: "#kontakt", label: "Kontakt" },
 ];
 
 export function mapLink(address: string) {

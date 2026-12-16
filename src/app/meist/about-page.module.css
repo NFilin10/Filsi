@@ -1,0 +1,65 @@
+.hero {
+  padding-block: 12px clamp(48px, 6vw, 88px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.breadcrumbs { margin-bottom: clamp(16px, 3vw, 40px); }
+.breadcrumbs ol, .breadcrumbs li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.breadcrumbs ol { color: var(--color-muted); font-size: .875rem; }
+.breadcrumbs a { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-blue); }
+.breadcrumbs a:hover { color: var(--blue-hover); text-decoration: underline; text-underline-offset: 4px; }
+
+.heroLayout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.heroCopy h1 {
+  font: 800 clamp(2.6rem, 5.2vw, 5.25rem)/1.01 var(--font-display);
+  letter-spacing: -.06em;
+}
+
+.heroCopy h1 span { display: block; color: var(--color-lime); }
+.heroCopy > p { margin-top: 20px; color: var(--color-muted); font-size: clamp(1rem, 1.35vw, 1.1875rem); max-width: 46ch; }
+.heroActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+.heroPhoto, .workPhoto { position: relative; overflow: hidden; background: var(--color-elevated); }
+.heroPhoto { aspect-ratio: 1.48; border: 1px solid var(--color-line); border-radius: 4px; }
+.heroPhoto img, .workPhoto img { object-fit: cover; }
+.heroPhoto img { object-position: 65% center; }
+
+.companySection { background: var(--color-surface); border-bottom: 1px solid var(--color-line); }
+.companyLayout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(28px, 7vw, 96px); }
+.companyIntro > p { max-width: 49ch; margin-top: 16px; color: var(--color-muted); }
+.companyDetails { margin-top: 28px; padding: 0 16px; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-base); }
+.companyDetails > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding-block: 10px; border-bottom: 1px solid var(--color-line); }
+.companyDetails > div:last-child { border-bottom: 0; }
+.companyDetails dt { color: var(--color-muted); font-size: .8125rem; }
+.companyDetails dd { font-size: .875rem; font-weight: 600; }
+
+.capabilities { border-top: 1px solid var(--color-line); }
+.capability { display: flex; align-items: flex-start; gap: 15px; padding-block: 20px; border-bottom: 1px solid var(--color-line); }
+.capabilityIcon { display: grid; place-items: center; flex: 0 0 44px; height: 44px; color: var(--color-blue); border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-base); }
+.capability p { margin-top: 5px; max-width: 54ch; color: var(--color-muted); }
+
+.workHeading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
+.workGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.workCard { overflow: hidden; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-surface); }
+.workPhoto { aspect-ratio: 16 / 9; }
+.workCaption { display: flex; justify-content: space-between; gap: 8px 16px; padding: clamp(15px, 2vw, 22px); }
+.workCaption p { margin-top: 4px; color: var(--color-muted); font-size: .875rem; }
+.workCaption time { align-self: flex-start; color: var(--color-blue); font-size: .875rem; font-weight: 650; }
+
+@media (max-width: 879px) {
+  .heroLayout, .companyLayout { grid-template-columns: minmax(0, 1fr); }
+  .heroCopy > p { max-width: 57ch; }
+}
+
+@media (max-width: 639px) {
+  .hero { padding-bottom: 32px; }
+  .heroCopy > p { margin-top: 16px; }
+  .heroActions { margin-top: 20px; }
+  .workGrid { grid-template-columns: 1fr; }
+}

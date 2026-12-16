@@ -1,4 +1,6 @@
-import { HardHat, PencilRuler } from "lucide-react";
+import { ArrowRight, HardHat, PencilRuler } from "lucide-react";
+import Link from "next/link";
+import { aboutPath } from "../content/company";
 
 export function About() {
   return (
@@ -11,6 +13,7 @@ export function About() {
             Filsi alustas Tallinnas 1997. aastal. Oleme sellest ajast teinud elektritöid tehastes, sadamates ja raudteel.
             Enamik meie objekte asub Eestis, kuid töötame ka välismaal.
           </p>
+          <Link className="text-link mt-3" href={aboutPath}>Lähemalt ettevõttest <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <ul className="about-highlights" role="list">
           <li>
