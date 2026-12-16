@@ -10,7 +10,7 @@ const projects = [
 
 export function Projects() {
   return (
-    <section className="project-section" id="projektid" aria-labelledby="projects-title">
+    <section className="project-section" id="projektid" tabIndex={-1} aria-labelledby="projects-title">
       <div className="site-width section-space project-layout">
         <div>
           <p className="eyebrow">Tehtud tööd</p>

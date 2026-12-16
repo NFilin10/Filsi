@@ -6,7 +6,7 @@ const serviceIcons = [PlugZap, PencilRuler, Wrench, Cable, Drill];
 
 export function Services() {
   return (
-    <section className="site-width section-space" id="teenused" aria-labelledby="services-title">
+    <section className="site-width section-space" id="teenused" tabIndex={-1} aria-labelledby="services-title">
       <div className="section-intro">
         <div>
           <p className="eyebrow">Teenused</p>

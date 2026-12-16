@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Mail, MapPin, Phone, Plus } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, Plus } from "lucide-react";
 import { company, mapLink } from "../content/company";
 
 const questions = [
@@ -34,7 +34,7 @@ export function Contact() {
           </div>
         </div>
       </section>
-      <section className="contact-section" id="kontakt" aria-labelledby="contact-title">
+      <section className="contact-section" id="kontakt" tabIndex={-1} aria-labelledby="contact-title">
         <div className="site-width contact-layout">
           <div>
             <p className="eyebrow">Kontakt</p>
@@ -47,7 +47,7 @@ export function Contact() {
           <address className="contact-details">
             <a href={company.phoneLink}><Phone size={20} aria-hidden="true" />{company.phone}</a>
             <a href={`mailto:${company.email}`}><Mail size={20} aria-hidden="true" />{company.email}</a>
-            <a href={mapLink(address)}><MapPin size={20} aria-hidden="true" />{address}<ArrowDownRight className="map-arrow" size={16} aria-hidden="true" /></a>
+            <a href={mapLink(address)}><MapPin size={20} aria-hidden="true" />{address}<ArrowUpRight className="map-arrow" size={16} aria-hidden="true" /></a>
           </address>
         </div>
       </section>

@@ -26,6 +26,9 @@ export function SiteHeader() {
     <header
       className="site-header"
       id="algus"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+      }}
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         if (language) setLanguage(null);
@@ -56,14 +59,14 @@ export function SiteHeader() {
           </nav>
           <div className="language-switch" role="group" aria-label="Lehe keel">
             <Globe2 size={16} aria-hidden="true" />
-            <span className="language-current" aria-current="true" aria-label="Praegune keel: eesti">ET</span>
+            <span className="language-current" aria-current="true">ET<span className="sr-only"> – eesti keel</span></span>
             {(Object.keys(languages) as Language[]).map((code) => (
               <button
                 className="language-button"
                 type="button"
                 key={code}
                 lang={code}
-                aria-label={languages[code].label}
+                aria-label={`${code.toUpperCase()} – ${languages[code].label}`}
                 aria-expanded={language === code}
                 aria-controls="language-status"
                 onClick={() => setLanguage(language === code ? null : code)}
