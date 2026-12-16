@@ -44,6 +44,7 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
   const listRef = useRef<HTMLOListElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
   const horizontalTrigger = useRef<ScrollTrigger | null>(null);
+  const revealCard = useRef<((index: number) => void) | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const current = items[activeIndex];
 
@@ -59,6 +60,31 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
     const entries = Array.from(list.children) as HTMLLIElement[];
     const media = gsap.matchMedia(stage);
     media.add({ always: "all", horizontal: horizontalQuery, motion: motionQuery }, (context) => {
+      const reveals = context.conditions?.motion ? entries.map((entry) => {
+        const card = entry.querySelector("[data-slot='timeline-entry']");
+        if (!card) return null;
+
+        return gsap.fromTo(card,
+          { y: 18, clipPath: "inset(100% 0% 0% 0%)" },
+          {
+            y: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            ease: "power2.out",
+            duration,
+            paused: true,
+            immediateRender: true,
+            clearProps: "transform,clipPath",
+          },
+        );
+      }) : [];
+
+      function showCard(index: number) {
+        const reveal = reveals[index];
+        if (reveal?.paused()) reveal.play();
+      }
+
+      revealCard.current = showCard;
+
       if (context.conditions?.horizontal && entries.length > 1) {
         stage.dataset.layout = "horizontal";
         const distance = () => Math.max(1, list.offsetWidth - viewport.clientWidth);
@@ -75,13 +101,18 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
             scrub: true,
             invalidateOnRefresh: true,
             onUpdate({ progress }) {
+              const index = Math.round(progress * (entries.length - 1));
               drawLine(progress);
-              setActiveIndex(Math.round(progress * (entries.length - 1)));
+              setActiveIndex(index);
+              if (progress > 0) {
+                for (let chapter = 0; chapter <= index; chapter++) showCard(chapter);
+              }
             },
           },
         });
         const trigger = motion.scrollTrigger ?? null;
         horizontalTrigger.current = trigger;
+        ScrollTrigger.create({ trigger: stage, start: "top 60%", once: true, onEnter: () => showCard(0) });
 
         // Split only the plain heading. Milestone copy and its links stay intact.
         const split = SplitText.create(heading, {
@@ -110,6 +141,7 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
           window.removeEventListener("hashchange", followHash);
           split.revert();
           horizontalTrigger.current = null;
+          revealCard.current = null;
           delete stage.dataset.layout;
         };
       }
@@ -139,23 +171,17 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
         onUpdate: updateActive,
       });
 
-      if (!context.conditions?.motion) return;
-      gsap.fromTo(line, { scaleY: 0 }, {
-        scaleY: 1,
-        ease: "none",
-        scrollTrigger: { ...tracking, scrub: .35 },
-      });
-      for (const entry of entries) {
-        const card = entry.querySelector("[data-slot='timeline-entry']");
-        if (!card) continue;
-        gsap.from(card, {
-          y: 18,
-          ease: "power2.out",
-          duration,
-          clearProps: "transform",
-          scrollTrigger: { trigger: entry, start: "top 96%", once: true },
+      if (reveals.length) {
+        gsap.fromTo(line, { scaleY: 0 }, {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: { ...tracking, scrub: .35 },
+        });
+        entries.forEach((entry, index) => {
+          ScrollTrigger.create({ trigger: entry, start: "top 88%", once: true, onEnter: () => showCard(index) });
         });
       }
+      return () => { revealCard.current = null; };
     });
 
     return () => media.revert();
@@ -219,6 +245,7 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
                 tabIndex={-1}
                 data-active={index === activeIndex}
                 onFocus={() => {
+                  revealCard.current?.(index);
                   const trigger = horizontalTrigger.current;
                   if (trigger && index !== activeIndex) scrollToChapter(trigger, index, items.length);
                 }}
