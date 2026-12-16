@@ -297,10 +297,28 @@ main .eyebrow + h2 { margin-top: 12px; }
 .about-highlights svg { margin-bottom: 17px; color: var(--color-blue); }
 .about-highlights p { margin-top: 8px; color: var(--color-muted); font-size: .9375rem; }
 
-.partners h2 { margin-bottom: 24px; }
-.partner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.partner-grid li { min-height: 93px; padding: 8px; display: grid; align-items: center; justify-items: center; background: var(--color-neutral-light); border-radius: 4px; }
+.partners { padding-block: clamp(52px, 6vw, 88px); }
+.partner-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.partner-heading h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.partner-controls { display: flex; gap: 8px; }
+.partner-controls .icon-button { border-color: var(--color-interactive); }
+.partner-controls .icon-button[aria-disabled="true"] { color: var(--color-muted); border-color: var(--color-line); background: transparent; cursor: default; }
+.partner-track { overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--color-interactive) var(--color-surface); }
+.partner-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, calc((100% - 48px) / 5)); gap: 12px; padding-bottom: 9px; }
+.partner-grid li { min-height: 100px; padding: 14px; display: grid; place-items: center; scroll-snap-align: start; background: var(--color-neutral-light); border-radius: 4px; }
 .partner-grid img { width: auto; height: auto; max-width: min(100%, 150px); max-height: 58px; object-fit: contain; }
+
+@media (max-width: 879px) {
+  .partner-grid { grid-auto-columns: minmax(0, calc((100% - 24px) / 3)); }
+}
+
+@media (max-width: 540px) {
+  .partner-grid { grid-auto-columns: minmax(0, calc((100% - 12px) / 2)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-track { scroll-behavior: auto; }
+}
 
 @media (max-width: 879px) {
   .about-layout { grid-template-columns: 1fr; }
@@ -310,10 +328,6 @@ main .eyebrow + h2 { margin-top: 12px; }
   .about-highlights { grid-template-columns: 1fr; }
   .about-highlights li { min-height: 0; }
   .about-highlights li:first-child, .about-highlights li:last-child { margin-block: 0; }
-}
-
-@media (max-width: 520px) {
-  .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .contact-section {
