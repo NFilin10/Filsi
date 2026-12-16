@@ -1,0 +1,84 @@
+"use client";
+
+import { ArrowUpRight, Globe2, Menu, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { navigation } from "../content/company";
+import { Brand } from "./brand";
+
+const languages = {
+  en: { label: "English", message: "The English version is not available yet." },
+  ru: { label: "Русский", message: "Русская версия пока недоступна." },
+};
+
+type Language = keyof typeof languages;
+
+export function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [language, setLanguage] = useState<Language | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  function closeMenu() {
+    setMenuOpen(false);
+    setLanguage(null);
+  }
+
+  return (
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        if (language) setLanguage(null);
+        else if (menuOpen) {
+          closeMenu();
+          menuButton.current?.focus();
+        }
+      }}
+    >
+      <div className="site-width header-inner">
+        <Brand />
+        <button
+          className="icon-button menu-button"
+          type="button"
+          ref={menuButton}
+          aria-label={menuOpen ? "Sulge menüü" : "Ava menüü"}
+          aria-expanded={menuOpen}
+          aria-controls="header-panel"
+          onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+        >
+          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+        <div className="header-panel" id="header-panel" data-open={menuOpen}>
+          <nav aria-label="Peamenüü">
+            {navigation.map(({ id, label }) => (
+              <a className="nav-link" key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>
+            ))}
+          </nav>
+          <div className="language-switch" role="group" aria-label="Lehe keel">
+            <Globe2 size={16} aria-hidden="true" />
+            <span className="language-current" aria-current="true" aria-label="Praegune keel: eesti">ET</span>
+            {(Object.keys(languages) as Language[]).map((code) => (
+              <button
+                className="language-button"
+                type="button"
+                key={code}
+                lang={code}
+                aria-label={languages[code].label}
+                aria-expanded={language === code}
+                aria-controls="language-status"
+                onClick={() => setLanguage(language === code ? null : code)}
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+            <div id="language-status" className="language-status" role="status" lang={language ?? "et"}>
+              {language ? languages[language].message : null}
+            </div>
+          </div>
+          <a className="button button-header" href="#kontakt" onClick={closeMenu}>
+            Küsi pakkumist <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
