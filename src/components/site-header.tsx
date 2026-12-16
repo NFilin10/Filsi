@@ -25,6 +25,7 @@ export function SiteHeader() {
   return (
     <header
       className="site-header"
+      id="algus"
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         if (language) setLanguage(null);

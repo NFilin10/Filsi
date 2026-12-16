@@ -310,3 +310,43 @@ main .eyebrow + h2 { margin-top: 12px; }
 @media (max-width: 520px) {
   .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.faq-section { padding-block: clamp(42px, 5vw, 72px); border-block: 1px solid var(--color-line); }
+.faq-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(24px, 6vw, 88px); }
+.faq-layout h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); text-wrap: initial; }
+.faq-list { border-block-start: 1px solid var(--color-line); }
+.faq-list details { border-bottom: 1px solid var(--color-line); }
+.faq-list summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; min-height: 48px; font-weight: 650; cursor: pointer; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary svg { color: var(--color-blue); flex-shrink: 0; transition: transform 180ms ease; }
+.faq-list summary:hover { color: var(--blue-hover); }
+.faq-list details[open] summary svg { transform: rotate(45deg); }
+.faq-list details p { padding-bottom: 16px; max-width: 62ch; color: var(--color-muted); }
+
+.contact-section {
+  background-color: var(--color-surface);
+  background-image: linear-gradient(90deg, var(--color-surface) 24%, transparent),
+    repeating-linear-gradient(90deg, transparent 0 39px, rgb(101 161 183 / 10%) 39px 40px),
+    repeating-linear-gradient(0deg, transparent 0 39px, rgb(101 161 183 / 10%) 39px 40px);
+  border-bottom: 1px solid var(--color-line);
+}
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 370px); align-items: center; gap: clamp(28px, 6vw, 88px); padding-block: clamp(52px, 7vw, 96px); }
+.contact-layout h2 { text-wrap: initial; }
+.contact-layout p:not(.eyebrow) { margin-top: 16px; color: var(--color-muted); }
+.contact-layout .button { margin-top: 24px; }
+.contact-details { display: grid; padding: 4px 20px; background: var(--color-base); border: 1px solid var(--color-line); border-radius: 4px; font-style: normal; }
+.contact-details a { display: flex; min-height: 55px; gap: 12px; align-items: center; overflow-wrap: anywhere; padding-block: 8px; }
+.contact-details a:hover { color: var(--blue-hover); text-decoration: underline; text-underline-offset: 4px; }
+.contact-details a + a { border-top: 1px solid var(--color-line); }
+.contact-details svg { color: var(--color-blue); flex-shrink: 0; }
+.contact-details .map-arrow { margin-inline-start: auto; }
+
+.site-footer { padding-block: 32px 16px; }
+.footer-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 25px; }
+.footer-main nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: .8125rem; }
+
+@media (max-width: 767px) {
+  .faq-layout, .contact-layout { grid-template-columns: 1fr; }
+  .footer-main nav { flex-basis: 100%; }
+}
