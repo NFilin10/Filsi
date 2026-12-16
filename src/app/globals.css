@@ -143,7 +143,6 @@ section[id] { scroll-margin-block-start: 24px; }
 .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(560px, 67vh, 720px); }
 .hero-content { position: relative; z-index: 1; padding-block: 88px; pointer-events: none; }
 .hero-content > * { pointer-events: auto; width: fit-content; }
-.hero-eyebrow { color: var(--color-lime); margin-bottom: 22px; }
 .hero h1 {
   font: 800 clamp(3.35rem, 6.7vw, 6.6rem)/.99 var(--font-display);
   letter-spacing: -.062em;
@@ -200,7 +199,6 @@ section[id] { scroll-margin-block-start: 24px; }
 @media (max-width: 767px) {
   .hero { display: flex; align-items: stretch; flex-direction: column; min-height: 0; }
   .hero-content { padding-block: 46px 32px; }
-  .hero-eyebrow { margin-bottom: 17px; }
   .hero h1 { font-size: clamp(2.5rem, 9.5vw, 4.35rem); }
   .hero-lead { margin-top: 18px; }
   .hero-actions { margin-top: 22px; }

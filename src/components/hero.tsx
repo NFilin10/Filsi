@@ -7,7 +7,6 @@ export function Hero() {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="site-width hero-content">
-          <p className="eyebrow hero-eyebrow">Filsi OÜ · Elektriehitus</p>
           <h1 id="hero-title">Ehitame<br /><span>elektritaristut.</span></h1>
           <p className="hero-lead">
             Rajame elektrivõrke, raudtee kontaktliine ja alajaamu. Projekteerime, ehitame ja hooldame elektripaigaldisi.
