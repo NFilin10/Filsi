@@ -23,19 +23,19 @@
 
 .heroCopy h1 span { display: block; color: var(--color-lime); }
 .heroCopy > p { margin-top: 20px; color: var(--color-muted); font-size: clamp(1rem, 1.35vw, 1.1875rem); max-width: 46ch; }
-.heroActions { margin-top: 26px; }
+.heroActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 
 .heroPhoto { position: relative; aspect-ratio: 1.48; overflow: hidden; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-elevated); }
 .heroPhoto img { object-fit: cover; object-position: 65% center; }
 
-.companySection { background: var(--color-surface); border-bottom: 1px solid var(--color-line); }
+.companySection { border-bottom: 1px solid var(--color-line); }
 .companyLayout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: start; gap: clamp(32px, 8vw, 112px); }
 .companyStory h2 { font-size: clamp(1.75rem, 3.2vw, 2.75rem); text-wrap: initial; }
 .companyStory p { max-width: 64ch; margin-top: 14px; color: var(--color-muted); }
 .companyStory p a { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; }
 .companyStory p a:hover { color: var(--blue-hover); }
 .companyStory section + section { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--color-line); }
-.companyFacts { padding: clamp(16px, 2vw, 26px); border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-base); }
+.companyFacts { padding: clamp(16px, 2vw, 26px); border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-surface); }
 .companyFacts h2 { margin-bottom: 6px; font-size: 1.375rem; }
 .companyDetails > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding-block: 10px; border-bottom: 1px solid var(--color-line); }
 .companyDetails > div:last-child { padding-bottom: 0; border-bottom: 0; }

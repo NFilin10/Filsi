@@ -1,0 +1,167 @@
+"use client";
+
+// Adapted from the Hyperiux Vault Product Timeline (https://vault.hyperiux.com).
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import Image from "next/image";
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import styles from "./timeline.module.css";
+
+export type TimelineItem = {
+  year: string;
+  dateTime: string;
+  title: string;
+  content: ReactNode;
+};
+
+type TimelineProps = {
+  id: string;
+  title: string;
+  items: readonly [TimelineItem, ...TimelineItem[]];
+  imageUrl: string;
+  imageAlt: string;
+  duration?: number;
+};
+
+export default function Timeline({ id, title, items, imageUrl, imageAlt, duration = .6 }: TimelineProps) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const lineRef = useRef<HTMLSpanElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = items[activeIndex];
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const line = lineRef.current;
+    if (!list || !line) return;
+
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+    const entries = Array.from(list.querySelectorAll<HTMLLIElement>(":scope > li"));
+    let offsets: number[] = [];
+
+    function updateActive(trigger: ScrollTrigger) {
+      const position = trigger.scroll() - trigger.start;
+      let index = 0;
+      for (const [entryIndex, offset] of offsets.entries()) {
+        if (offset > position) break;
+        index = entryIndex;
+      }
+      setActiveIndex(index);
+    }
+
+    function activationOffset() {
+      const styles = getComputedStyle(document.documentElement);
+      const headerHeight = Number.parseFloat(styles.getPropertyValue("--header-height")) || 0;
+      return headerHeight + 44;
+    }
+
+    const tracking = {
+      trigger: list,
+      start: () => `top ${activationOffset()}px`,
+      end: () => `bottom ${activationOffset()}px`,
+    };
+    const tracker = ScrollTrigger.create({
+      ...tracking,
+      onRefresh: (trigger) => {
+        offsets = entries.map((entry) => entry.offsetTop);
+        updateActive(trigger);
+      },
+      onUpdate: updateActive,
+    });
+
+    const media = gsap.matchMedia(list);
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(line, { scaleY: 0 }, {
+        scaleY: 1,
+        ease: "none",
+        scrollTrigger: { ...tracking, scrub: .35 },
+      });
+
+      const splits = entries.map((entry) => {
+        const heading = entry.querySelector("h3");
+        if (!heading) return;
+        return SplitText.create(heading, {
+          type: "lines",
+          mask: "lines",
+          autoSplit: true,
+          onSplit: (split) => gsap.from(split.lines, {
+            yPercent: 35,
+            opacity: .7,
+            ease: "power2.out",
+            duration,
+            stagger: .045,
+            scrollTrigger: { trigger: entry, start: "top 88%", once: true },
+          }),
+        });
+      });
+
+      return () => splits.forEach((split) => split?.revert());
+    });
+
+    return () => {
+      media.revert();
+      tracker.kill();
+    };
+  }, [duration, items]);
+
+  function jumpToMilestone(event: MouseEvent<HTMLAnchorElement>, index: number) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const hash = event.currentTarget.hash;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+
+    event.preventDefault();
+    if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "start", behavior: "instant" });
+    setActiveIndex(index);
+  }
+
+  return (
+    <section className={styles.timeline} id={id} aria-labelledby={`${id}-title`}>
+      <div className={`site-width section-space ${styles.layout}`}>
+        <div className={styles.overview}>
+          <h2 id={`${id}-title`}>{title}</h2>
+          <div className={styles.photo}>
+            <Image src={imageUrl} alt={imageAlt} fill sizes="(max-width: 879px) 90vw, 390px" />
+            <div className={styles.photoCaption} aria-hidden="true">
+              <div key={current.year} className={styles.current}>
+                <span>{current.year}</span>
+                <p>{current.title}</p>
+              </div>
+            </div>
+          </div>
+          <nav aria-label="Filsi ajaloo aastad">
+            <ul className={styles.years} role="list">
+              {items.map((item, index) => (
+                <li key={item.year}>
+                  <a
+                    href={`#${id}-${item.year}`}
+                    aria-current={index === activeIndex ? "location" : undefined}
+                    onClick={(event) => jumpToMilestone(event, index)}
+                  >
+                    {item.year}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div className={styles.track}>
+          <div className={styles.rail} aria-hidden="true"><span data-slot="timeline-progress" ref={lineRef} /></div>
+          <ol className={styles.entries} role="list" ref={listRef}>
+            {items.map((item, index) => (
+              <li key={item.year} id={`${id}-${item.year}`} tabIndex={-1} data-active={index === activeIndex}>
+                <span className={styles.marker} aria-hidden="true" />
+                <time dateTime={item.dateTime}>{item.year}</time>
+                <h3>{item.title}</h3>
+                <div className={styles.content}>{item.content}</div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}

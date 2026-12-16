@@ -14,3 +14,11 @@ Avaliku lehe vaikimisi aadress on `https://www.filsi.ee/`. Teise domeeni korral 
 ET on avalehe keel. EN ja RU nupud annavad keele valimisel teada, et tõlked pole veel saadaval. Hinnapäring avab e-posti rakenduse.
 
 Teenusepildid ja ettevõtte lehe avapilt on genereeritud illustratsioonid. Projektifotod pärinevad Filsi seniselt veebilehelt. Avalehe video pärineb projekti lähtematerjalidest. Filsi ja koostööpartnerite logod ning portfoolio andmed pärinevad seniselt veebilehelt.
+
+## UI komponendid
+
+Lehed asuvad kaustas `src/app`, üldstiilid failis `src/app/globals.css` ja korduskasutatavad UI komponendid kaustas `src/components/ui`. Alias `@/components/ui` osutab samasse kausta, mida shadcn/ui kasutab komponentide paigutamiseks. Lisastiilid asuvad komponendi kõrval CSS-moodulis.
+
+Tailwind CSS 4 ja TypeScript paigaldatakse käsuga `npm ci`. Kui on vaja lisada komponente shadcn CLI kaudu, käivita `npx shadcn@latest init` ning kasuta Tailwindi CSS-failina `src/app/globals.css` ja UI aliasena `@/components/ui`. [shadcn/ui seadistus](https://ui.shadcn.com/docs/components-json)
+
+Ettevõtte lehe ajajoon lähtub [Hyperiux Vault Product Timeline’ist](https://21st.dev/@hyperiux/components/timeline). Illustreeriv elektriliinide foto on [Jan Huberilt Unsplashis](https://unsplash.com/photos/a-black-and-white-photo-of-power-lines-and-clouds-CMY3qyuzXAg).

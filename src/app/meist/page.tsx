@@ -1,7 +1,8 @@
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Timeline, { type TimelineItem } from "@/components/ui/timeline";
 import { Contact } from "../../components/contact";
 import { company } from "../../content/company";
 import { aboutUrl, homeUrl } from "../../content/seo";
@@ -64,6 +65,67 @@ const aboutSchema = {
   ],
 };
 
+const milestones = [
+  {
+    year: "1992",
+    dateTime: company.foundedOn,
+    title: "Filsi asutamine",
+    content: (
+      <p>
+        Äriregistris on Filsi asutamiskuupäevaks märgitud 21. jaanuar 1992.{' '}
+        <a href={company.registryUrl}>Äriregistri kanne</a>
+      </p>
+    ),
+  },
+  {
+    year: "1997",
+    dateTime: company.registeredOn,
+    title: "Elektritööde algus",
+    content: (
+      <>
+        <p>Osaühing kanti äriregistrisse 18. novembril. Ettevõtte tegevusaruande järgi alustas Filsi samal aastal elektritöödega.</p>
+        <p>Tegutseme Tallinnast ja suurem osa meie töödest on Eestis, kuid oleme teinud töid ka välismaal.</p>
+      </>
+    ),
+  },
+  {
+    year: "2023",
+    dateTime: "2023",
+    title: "Eesti Raudtee elektrivarustus",
+    content: (
+      <p>
+        Sõlmisime Eesti Raudteega lepingu kuue raudteejaama ja Aegviidu–Tapa lõigu turvanguseadmete elektrivarustuse projekteerimiseks ja ehitamiseks.{' '}
+        <a href="https://riigihanked.riik.ee/rhr/api/public/v1/notice/3733422/html">2023. aasta hanketulemus</a>
+      </p>
+    ),
+  },
+  {
+    year: "2024",
+    dateTime: "2024",
+    title: "Kalevi Jahtklubi sadamahoone",
+    content: (
+      <>
+        <p>
+          Pirital olime 2024. aastal avatud Kalevi Jahtklubi sadamahoone ehitusel alltöövõtja.{' '}
+          <a href="https://meediapilt.ee/wp-content/uploads/2024/11/EhitusEST-november-2024.pdf#page=15">EhitusEST, november 2024</a>
+        </p>
+        <p>Meie varasemate tööde hulka kuuluvad ka Kakumäe sadam ning Eesti Traadi, Module Techi ja Favori objektid.</p>
+      </>
+    ),
+  },
+  {
+    year: "2026",
+    dateTime: "2026",
+    title: "Uued lepingud Eesti Raudteega",
+    content: (
+      <p>
+        Sõlmisime Eesti Raudteega lepingud Tallinn-Balti jaama pöörmete elektrisoojenduse uuendamiseks ning Muuga ja Vaivara komplektalajaamade vahetamiseks.{' '}
+        <a href="https://infomasin.ee/ettevote/10326381/hanked?roll=voitja">2026. aasta hankeandmed</a>
+      </p>
+    ),
+  },
+] as const satisfies readonly [TimelineItem, ...TimelineItem[]];
+
 export default function AboutPage() {
   return (
     <>
@@ -87,6 +149,7 @@ export default function AboutPage() {
               </p>
               <div className={styles.heroActions}>
                 <a className="button button-primary" href="#kontakt">Võta ühendust <ArrowRight size={17} aria-hidden="true" /></a>
+                <a className="button button-secondary" href="#ajalugu">Vaata ajalugu <ArrowDown size={17} aria-hidden="true" /></a>
               </div>
             </div>
             <div className={styles.heroPhoto}>
@@ -96,24 +159,17 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Timeline
+        id="ajalugu"
+        title="Filsi lugu"
+        items={milestones}
+        imageUrl="/media/timeline-power-lines.webp"
+        imageAlt=""
+      />
+
       <div className={styles.companySection}>
         <div className={`site-width section-space ${styles.companyLayout}`}>
           <div className={styles.companyStory}>
-            <section aria-labelledby="about-company-title">
-              <h2 id="about-company-title">Filsi lugu</h2>
-              <p>
-                Äriregistris on Filsi asutamisaastaks märgitud 1992. Osaühing kanti äriregistrisse 18. novembril 1997 ja 2024. aasta tegevusaruande järgi alustas Filsi samal aastal elektritöödega. Tegutseme Tallinnast ja suurem osa meie töödest on Eestis, kuid oleme teinud töid ka välismaal. 2024. aasta tegevusaruande järgi töötas Filsis sel aastal keskmiselt 16 inimest.
-              </p>
-              <p>
-                Oleme töötanud nii tootmishoonetes kui ka sadamates. Meie varasemate tööde hulka kuuluvad Eesti Traadi, Module Techi ja Favori objektid ning Kakumäe sadam. Pirital olime 2024. aastal avatud Kalevi Jahtklubi sadamahoone ehitusel alltöövõtja.{' '}
-                <a href="https://meediapilt.ee/wp-content/uploads/2024/11/EhitusEST-november-2024.pdf#page=15">EhitusEST, november 2024</a>
-              </p>
-              <p>
-                Eesti Raudteega sõlmisime 2023. aastal lepingu kuue raudteejaama ja Aegviidu–Tapa lõigu turvanguseadmete elektrivarustuse projekteerimiseks ja ehitamiseks. 2026. aastal sõlmisime Eesti Raudteega lepingud Tallinn-Balti jaama pöörmete elektrisoojenduse uuendamiseks ning Muuga ja Vaivara komplektalajaamade vahetamiseks.{' '}
-                <a href="https://riigihanked.riik.ee/rhr/api/public/v1/notice/3733422/html">2023. aasta hanketulemus</a>{' '}
-                <a href="https://infomasin.ee/ettevote/10326381/hanked?roll=voitja">2026. aasta hankeandmed</a>
-              </p>
-            </section>
             <section aria-labelledby="about-work-title">
               <h2 id="about-work-title">Projekteerimisest paigalduseni</h2>
               <p>
@@ -138,7 +194,7 @@ export default function AboutPage() {
                 Töötame ka paigaldistega, mis on juba aastaid kasutuses olnud. Jälgime nende seisukorda, hooldame seadmeid ja kõrvaldame rikkeid. See võib tähendada nii hoone elektrisüsteemi remonti kui ka välisvõrgu või raudtee kontaktliinide hooldust.
               </p>
               <p>
-                2024. aasta tegevusaruandes seadsime 2025. aastaks eesmärgi hoida ja tugevdada oma positsiooni senistel turgudel.{' '}
+                2024. aastal töötas Filsis keskmiselt 16 inimest. Sama aasta tegevusaruandes seadsime 2025. aastaks eesmärgi hoida ja tugevdada oma positsiooni senistel turgudel.{' '}
                 <a href="https://www.inforegister.ee/10326381-FILSI-OU/">2024. aasta tegevusaruanne</a>
               </p>
             </section>
