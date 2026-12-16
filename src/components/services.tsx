@@ -27,7 +27,6 @@ export function Services() {
           </article>
         ))}
       </div>
-      <p className="media-note">Teenuseid kujutavad illustratiivsed pildid.</p>
       <div className="additional-services">
         <h3>Muud elektri- ja ehitustööd</h3>
         <dl>
