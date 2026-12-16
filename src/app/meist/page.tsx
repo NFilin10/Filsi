@@ -8,7 +8,7 @@ import { aboutUrl, homeUrl } from "../../content/seo";
 import styles from "./about-page.module.css";
 
 const title = "Ettevõttest | Filsi OÜ, elektriehitus alates 1997. aastast";
-const description = "Filsi OÜ on 1997. aastal Tallinnas asutatud elektriehitusettevõte. Projekteerime, ehitame ja hooldame elektripaigaldisi Eestis ja välismaal.";
+const description = "Filsi OÜ teeb elektritöid alates 1997. aastast. Loe Tallinna ettevõtte ajaloost, raudtee- ja tööstuskogemusest ning elektripaigaldiste projekteerimisest, ehitusest ja hooldusest.";
 const aboutImageAlt = "Illustratsioon elektritöötajast välialajaama juures";
 
 export const metadata: Metadata = {
@@ -81,9 +81,9 @@ export default function AboutPage() {
           </nav>
           <div className={styles.heroLayout}>
             <div className={styles.heroCopy}>
-              <h1 id="about-page-title">Elektriehitus <span>aastast {company.founded}</span></h1>
+              <h1 id="about-page-title">Elektriehitus <span>aastast {company.electricalWorkSince}</span></h1>
               <p>
-                Projekteerime, ehitame ja hooldame elektripaigaldisi. Meie töö ulatub hoonete elektrisüsteemidest raudtee kontaktliinideni.
+                Filsi on Tallinnas tegutsev elektriehitusettevõte. Projekteerime, ehitame ja hooldame elektripaigaldisi hoonetes, tööstusobjektidel ja raudteel.
               </p>
               <div className={styles.heroActions}>
                 <a className="button button-primary" href="#kontakt">Võta ühendust <ArrowRight size={17} aria-hidden="true" /></a>
@@ -102,21 +102,44 @@ export default function AboutPage() {
             <section aria-labelledby="about-company-title">
               <h2 id="about-company-title">Filsi lugu</h2>
               <p>
-                Filsi alustas 1997. aastal Tallinnas. Oleme teinud elektritöid tehastes, sadamates ja raudteel.
-                Suurem osa meie töödest on Eestis, kuid töötame ka välismaal.
+                Äriregistris on Filsi asutamisaastaks märgitud 1992. Osaühing kanti äriregistrisse 18. novembril 1997 ja 2024. aasta tegevusaruande järgi alustas Filsi samal aastal elektritöödega. Tegutseme Tallinnast ja suurem osa meie töödest on Eestis, kuid oleme teinud töid ka välismaal. 2024. aasta tegevusaruande järgi töötas Filsis sel aastal keskmiselt 16 inimest.
               </p>
               <p>
-                Ehitame välisvõrke, alajaamu ja raudtee kontaktliine. Hoonetes paigaldame juhtmestikku ja valgusteid.
-                Kui tööks on vaja kaevata kaablikraav, saame selle teha oma tehnikaga.
+                Oleme töötanud nii tootmishoonetes kui ka sadamates. Meie varasemate tööde hulka kuuluvad Eesti Traadi, Module Techi ja Favori objektid ning Kakumäe sadam. Pirital olime 2024. aastal avatud Kalevi Jahtklubi sadamahoone ehitusel alltöövõtja.{' '}
+                <a href="https://meediapilt.ee/wp-content/uploads/2024/11/EhitusEST-november-2024.pdf#page=15">EhitusEST, november 2024</a>
+              </p>
+              <p>
+                Eesti Raudteega sõlmisime 2023. aastal lepingu kuue raudteejaama ja Aegviidu–Tapa lõigu turvanguseadmete elektrivarustuse projekteerimiseks ja ehitamiseks. 2026. aastal sõlmisime Eesti Raudteega lepingud Tallinn-Balti jaama pöörmete elektrisoojenduse uuendamiseks ning Muuga ja Vaivara komplektalajaamade vahetamiseks.{' '}
+                <a href="https://riigihanked.riik.ee/rhr/api/public/v1/notice/3733422/html">2023. aasta hanketulemus</a>{' '}
+                <a href="https://infomasin.ee/ettevote/10326381/hanked?roll=voitja">2026. aasta hankeandmed</a>
+              </p>
+            </section>
+            <section aria-labelledby="about-work-title">
+              <h2 id="about-work-title">Projekteerimisest paigalduseni</h2>
+              <p>
+                Mõnel objektil on tellijal elektriprojekt juba olemas. Siis saame alustada ehituse ettevalmistusest. Kui projekt on veel tegemata, saame kavandada paigaldise, koostada joonised ja teha ka ehitustööd. Näiteks elektrivõrgu rajamisel paigaldame maste ja kaableid ning alajaamades ühendame, seadistame ja katsetame seadmeid.
+              </p>
+              <p>
+                Kui töö hõlmab uut kaablitrassi, saame oma tehnikaga teha ka kaevetööd. Kaevame kraavi, paigaldame kaitsetorud ja kaablid ning taastame pärast tööd pinnase. Kasutame selleks ekskavaatoreid ja laadureid.
+              </p>
+              <p>
+                Kui tootmishoonesse tuleb uusi seadmeid, tasub kõigepealt välja selgitada, kas olemasolevast elektritoitest piisab. Sellest sõltub, kas töö piirdub hoone juhtmestikuga või tuleb uuendada ka hoone toidet. Kasutuses oleva hoone puhul on oluline teada ka seda, millal saab töödeks voolu katkestada.
+              </p>
+              <p>
+                Kui tellija alles kavandab töid, piisab esialgu objekti aadressist ja kirjeldusest, mida on vaja ehitada või muuta. Olemasolevad joonised aitavad näha, millised paigaldised jäävad kasutusse. Kui töö peab mahtuma kindlasse ajavahemikku, näiteks tootmisseisaku sisse, tasub ka see kohe päringus kirja panna.
               </p>
             </section>
             <section aria-labelledby="about-purpose-title">
-              <h2 id="about-purpose-title">Ohutu ja hooldatav elektripaigaldis</h2>
+              <h2 id="about-purpose-title">Ohutus ja hilisem hooldus</h2>
               <p>
-                Meie eesmärk on, et elektripaigaldist oleks ohutu kasutada ja hiljem lihtne hooldada. Juba projekti juures tuleb läbi mõelda, kust kaablid jooksevad ja kuidas seadmetele hoolduseks ligi pääseb.
+                Meie eesmärk on, et elektripaigaldist oleks ohutu kasutada ja hiljem lihtne hooldada. Juba projekti juures tuleb läbi mõelda, kust kaablid jooksevad ja kuidas hooldaja seadmetele ligi pääseb. Projekteerimistöö juurde kuuluvad joonised ja tehniline dokumentatsioon. Kui hoones on hiljem vaja ühendada uus seade või otsida rikke põhjust, aitavad olemasolevad joonised üles leida õige kaabli või jaotuskilbi.
               </p>
               <p>
-                Kui paigaldis on juba kasutuses, saame jälgida selle seisukorda, teha hooldust ja kõrvaldada rikkeid.
+                Töötame ka paigaldistega, mis on juba aastaid kasutuses olnud. Jälgime nende seisukorda, hooldame seadmeid ja kõrvaldame rikkeid. See võib tähendada nii hoone elektrisüsteemi remonti kui ka välisvõrgu või raudtee kontaktliinide hooldust.
+              </p>
+              <p>
+                2024. aasta tegevusaruandes seadsime 2025. aastaks eesmärgi hoida ja tugevdada oma positsiooni senistel turgudel.{' '}
+                <a href="https://www.inforegister.ee/10326381-FILSI-OU/">2024. aasta tegevusaruanne</a>
               </p>
             </section>
           </div>
@@ -125,8 +148,11 @@ export default function AboutPage() {
             <dl className={styles.companyDetails}>
               <div><dt>Ärinimi</dt><dd>Osaühing Filsi</dd></div>
               <div><dt>Registrikood</dt><dd>{company.registryCode}</dd></div>
+              <div><dt>Asutatud</dt><dd><time dateTime={company.foundedOn}>21.01.1992</time></dd></div>
+              <div><dt>Äriregistrisse kantud</dt><dd><time dateTime={company.registeredOn}>18.11.1997</time></dd></div>
               <div><dt>Aadress</dt><dd>{company.street}, {company.postcode} {company.city}</dd></div>
             </dl>
+            <a className="text-link mt-2" href={company.registryUrl}>Vaata äriregistrist <ArrowRight size={16} aria-hidden="true" /></a>
           </aside>
         </div>
       </div>

@@ -20,7 +20,7 @@ export function Hero() {
       </section>
       <div className="facts-bar">
         <dl className="site-width facts-grid" aria-label="Filsi lühidalt">
-          <div><dt>Asutatud</dt><dd>{company.founded}</dd></div>
+          <div><dt>Äriregistris alates</dt><dd>{company.registeredOn.slice(0, 4)}</dd></div>
           <div><dt>Ettevõtte asukoht</dt><dd>{company.city}</dd></div>
           <div><dt>Tööpiirkond</dt><dd>Eesti ja välismaa</dd></div>
         </dl>
