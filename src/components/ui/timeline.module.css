@@ -31,7 +31,7 @@
 .entries li[data-active="true"] .entryCard { border-color: var(--color-interactive); }
 .entries li:focus-visible { outline: none; }
 .entries li:focus-visible .entryCard { outline: 2px solid var(--color-lime); outline-offset: 3px; }
-.entries li:focus-visible .entryCard, .entryCard:focus-within { opacity: 1 !important; transform: none !important; }
+.entries li:focus-visible .entryCard, .entryCard:focus-within { transform: none !important; }
 .branch { position: absolute; inset: var(--marker-offset) auto auto var(--track-axis); width: var(--branch-length); height: 1px; background: var(--color-line); transition: background-color 180ms ease; }
 .marker { position: absolute; z-index: 1; inset: calc(var(--marker-offset) - 6px) auto auto calc(var(--track-axis) - 6px); width: 13px; height: 13px; border: 1px solid var(--color-blue); border-radius: 50%; background: var(--color-surface); transition: background-color 180ms ease, border-color 180ms ease; }
 .entries li[data-active="true"] .branch, .entries li[data-active="true"] .marker { background: var(--color-lime); }
@@ -60,4 +60,55 @@
 @media (prefers-reduced-motion: reduce) {
   .current { animation: none; }
   .rail span { transform: none; }
+}
+
+.layout { padding-block: var(--section-space); }
+
+.layout[data-layout="horizontal"] { padding-block: clamp(22px, 3vh, 36px); }
+.layout[data-layout="horizontal"] .overview {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.layout[data-layout="horizontal"] .photo { aspect-ratio: 2.7; }
+.layout[data-layout="horizontal"] .current span { font-size: clamp(2.2rem, 3.6vw, 3.25rem); }
+.layout[data-layout="horizontal"] .track { overflow: clip; }
+.layout[data-layout="horizontal"] .rail { inset: 50% 0 auto; width: auto; height: 1px; }
+.layout[data-layout="horizontal"] .rail span { transform: scaleX(0); transform-origin: left center; }
+.layout[data-layout="horizontal"] .entries {
+  display: grid;
+  width: max-content;
+  min-height: 340px;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(300px, 29vw, 390px);
+  gap: 22px;
+  padding: 5px;
+}
+.layout[data-layout="horizontal"] .entries li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr 44px 1fr;
+  gap: 0;
+  padding: 0;
+}
+.layout[data-layout="horizontal"] .entryCard {
+  grid-area: 1 / 1;
+  width: 100%;
+  align-self: end;
+  padding: 16px 20px;
+}
+.layout[data-layout="horizontal"] .entries li:nth-child(even) .entryCard { grid-row: 3; align-self: start; }
+.layout[data-layout="horizontal"] .entries li h3 { font-size: clamp(1.05rem, 1.5vw, 1.35rem); }
+.layout[data-layout="horizontal"] .content { font-size: .875rem; line-height: 1.52; }
+.layout[data-layout="horizontal"] .entries li .branch { inset: calc(50% - 22px) auto auto 22px; width: 1px; height: 22px; }
+.layout[data-layout="horizontal"] .entries li:nth-child(even) .branch { inset-block-start: 50%; }
+.layout[data-layout="horizontal"] .marker { inset: calc(50% - 6px) auto auto 16px; }
+
+@media (max-height: 850px) {
+  .layout[data-layout="horizontal"] .rail { inset-block-start: 27px; }
+  .layout[data-layout="horizontal"] .entries { min-height: 0; }
+  .layout[data-layout="horizontal"] .entries li { grid-template-rows: 44px auto; }
+  .layout[data-layout="horizontal"] .entries li .entryCard { grid-row: 2; align-self: start; }
+  .layout[data-layout="horizontal"] .entries li .branch { inset-block-start: 22px; }
+  .layout[data-layout="horizontal"] .marker { inset-block-start: 16px; }
 }

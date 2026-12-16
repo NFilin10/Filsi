@@ -3,6 +3,7 @@
 // Adapted from the Hyperiux Vault Product Timeline (https://vault.hyperiux.com).
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import styles from "./timeline.module.css";
@@ -23,84 +24,141 @@ type TimelineProps = {
   duration?: number;
 };
 
+const motionQuery = "(prefers-reduced-motion: no-preference)";
+const horizontalQuery = `(min-width: 1024px) and (min-height: 720px) and ${motionQuery}`;
+
+function headerHeight() {
+  return document.querySelector<HTMLElement>(".site-header")?.offsetHeight ?? 0;
+}
+
+function scrollToChapter(trigger: ScrollTrigger, index: number, count: number) {
+  const progress = index / Math.max(1, count - 1);
+  window.scrollTo({ top: trigger.start + progress * (trigger.end - trigger.start), behavior: "instant" });
+  ScrollTrigger.update();
+}
+
 export default function Timeline({ id, title, items, imageUrl, imageAlt, duration = .65 }: TimelineProps) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
   const lineRef = useRef<HTMLSpanElement>(null);
+  const horizontalTrigger = useRef<ScrollTrigger | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const current = items[activeIndex];
 
   useLayoutEffect(() => {
+    const stage = stageRef.current;
+    const heading = headingRef.current;
+    const viewport = viewportRef.current;
     const list = listRef.current;
     const line = lineRef.current;
-    if (!list || !line) return;
+    if (!stage || !heading || !viewport || !list || !line) return;
 
-    gsap.registerPlugin(ScrollTrigger);
-    const entries = Array.from(list.querySelectorAll<HTMLLIElement>(":scope > li"));
-    let offsets: number[] = [];
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+    const entries = Array.from(list.children) as HTMLLIElement[];
+    const media = gsap.matchMedia(stage);
+    media.add({ always: "all", horizontal: horizontalQuery, motion: motionQuery }, (context) => {
+      if (context.conditions?.horizontal && entries.length > 1) {
+        stage.dataset.layout = "horizontal";
+        const distance = () => Math.max(1, list.offsetWidth - viewport.clientWidth);
+        gsap.set(line, { scaleX: 0 });
+        const drawLine = gsap.quickSetter(line, "scaleX");
+        const motion = gsap.to(list, {
+          x: () => -distance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: stage,
+            start: () => `top ${headerHeight()}px`,
+            end: () => `+=${distance()}`,
+            pin: true,
+            scrub: true,
+            invalidateOnRefresh: true,
+            onUpdate({ progress }) {
+              drawLine(progress);
+              setActiveIndex(Math.round(progress * (entries.length - 1)));
+            },
+          },
+        });
+        const trigger = motion.scrollTrigger ?? null;
+        horizontalTrigger.current = trigger;
 
-    function updateActive(trigger: ScrollTrigger) {
-      const position = trigger.scroll() - trigger.start;
-      let index = 0;
-      for (const [entryIndex, offset] of offsets.entries()) {
-        if (offset > position) break;
-        index = entryIndex;
+        // Split only the plain heading. Milestone copy and its links stay intact.
+        const split = SplitText.create(heading, {
+          type: "lines",
+          mask: "lines",
+          autoSplit: true,
+          onSplit(self) {
+            return gsap.from(self.lines, {
+              yPercent: 70,
+              duration: .45,
+              ease: "power2.out",
+              scrollTrigger: { trigger: stage, start: "top 85%", once: true },
+            });
+          },
+        });
+
+        function followHash() {
+          const index = entries.findIndex((entry) => `#${entry.id}` === window.location.hash);
+          if (trigger && index >= 0) scrollToChapter(trigger, index, entries.length);
+        }
+
+        const initialHash = window.requestAnimationFrame(followHash);
+        window.addEventListener("hashchange", followHash);
+        return () => {
+          window.cancelAnimationFrame(initialHash);
+          window.removeEventListener("hashchange", followHash);
+          split.revert();
+          horizontalTrigger.current = null;
+          delete stage.dataset.layout;
+        };
       }
-      setActiveIndex(index);
-    }
 
-    function activationOffset() {
-      const styles = getComputedStyle(document.documentElement);
-      const headerHeight = Number.parseFloat(styles.getPropertyValue("--header-height")) || 0;
-      return headerHeight + 44;
-    }
+      let offsets: number[] = [];
+      const markerPosition = () => headerHeight() + 44;
+      function updateActive(trigger: ScrollTrigger) {
+        const position = trigger.scroll() - trigger.start;
+        let index = 0;
+        for (const [entryIndex, offset] of offsets.entries()) {
+          if (offset > position) break;
+          index = entryIndex;
+        }
+        setActiveIndex(index);
+      }
+      const tracking = {
+        trigger: list,
+        start: () => `top ${markerPosition()}px`,
+        end: () => `bottom ${markerPosition()}px`,
+      };
+      ScrollTrigger.create({
+        ...tracking,
+        onRefresh(trigger) {
+          offsets = entries.map((entry) => entry.offsetTop);
+          updateActive(trigger);
+        },
+        onUpdate: updateActive,
+      });
 
-    const tracking = {
-      trigger: list,
-      start: () => `top ${activationOffset()}px`,
-      end: () => `bottom ${activationOffset()}px`,
-    };
-    const tracker = ScrollTrigger.create({
-      ...tracking,
-      onRefresh: (trigger) => {
-        offsets = entries.map((entry) => entry.offsetTop);
-        updateActive(trigger);
-      },
-      onUpdate: updateActive,
-    });
-
-    const media = gsap.matchMedia(list);
-    media.add({
-      motion: "(prefers-reduced-motion: no-preference)",
-      desktop: "(min-width: 880px)",
-    }, (context) => {
       if (!context.conditions?.motion) return;
-
       gsap.fromTo(line, { scaleY: 0 }, {
         scaleY: 1,
         ease: "none",
         scrollTrigger: { ...tracking, scrub: .35 },
       });
-
-      entries.forEach((entry, index) => {
+      for (const entry of entries) {
         const card = entry.querySelector("[data-slot='timeline-entry']");
-        if (!card) return;
-
+        if (!card) continue;
         gsap.from(card, {
-          x: context.conditions?.desktop ? (index % 2 === 0 ? -25 : 25) : 0,
-          y: 30,
-          opacity: 0,
+          y: 18,
           ease: "power2.out",
           duration,
-          clearProps: "transform,opacity",
+          clearProps: "transform",
           scrollTrigger: { trigger: entry, start: "top 96%", once: true },
         });
-      });
+      }
     });
 
-    return () => {
-      media.revert();
-      tracker.kill();
-    };
+    return () => media.revert();
   }, [duration, items]);
 
   function jumpToMilestone(event: MouseEvent<HTMLAnchorElement>, index: number) {
@@ -112,17 +170,19 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
 
     event.preventDefault();
     if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+    const trigger = horizontalTrigger.current;
+    if (trigger) scrollToChapter(trigger, index, items.length);
+    else target.scrollIntoView({ block: "start", behavior: "instant" });
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "start", behavior: "instant" });
     setActiveIndex(index);
   }
 
   return (
     <section className={styles.timeline} id={id} aria-labelledby={`${id}-title`}>
-      <div className={`site-width section-space ${styles.layout}`}>
+      <div className={`site-width ${styles.layout}`} ref={stageRef}>
         <div className={styles.overview}>
           <div>
-            <h2 id={`${id}-title`}>{title}</h2>
+            <h2 id={`${id}-title`} ref={headingRef}>{title}</h2>
             <nav aria-label="Filsi ajaloo aastad">
               <ul className={styles.years} role="list">
                 {items.map((item, index) => (
@@ -149,11 +209,20 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
             </div>
           </div>
         </div>
-        <div className={styles.track}>
+        <div className={styles.track} ref={viewportRef}>
           <div className={styles.rail} aria-hidden="true"><span data-slot="timeline-progress" ref={lineRef} /></div>
           <ol className={styles.entries} role="list" ref={listRef}>
             {items.map((item, index) => (
-              <li key={item.year} id={`${id}-${item.year}`} tabIndex={-1} data-active={index === activeIndex}>
+              <li
+                key={item.year}
+                id={`${id}-${item.year}`}
+                tabIndex={-1}
+                data-active={index === activeIndex}
+                onFocus={() => {
+                  const trigger = horizontalTrigger.current;
+                  if (trigger && index !== activeIndex) scrollToChapter(trigger, index, items.length);
+                }}
+              >
                 <span className={styles.branch} aria-hidden="true" />
                 <span className={styles.marker} aria-hidden="true" />
                 <div className={styles.entryCard} data-slot="timeline-entry">
