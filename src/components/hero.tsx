@@ -10,7 +10,7 @@ export function Hero() {
           <p className="eyebrow hero-eyebrow">Filsi OÜ · Elektriehitus</p>
           <h1 id="hero-title">Ehitame<br /><span>elektritaristut.</span></h1>
           <p className="hero-lead">
-            Rajame elektrivõrke, raudtee kontaktliine ja alajaamu. Projekteerime, ehitame ja hooldame elektripaigaldisi üle Eesti.
+            Rajame elektrivõrke, raudtee kontaktliine ja alajaamu. Projekteerime, ehitame ja hooldame elektripaigaldisi.
           </p>
           <div className="hero-actions flex flex-wrap gap-3">
             <a className="button button-primary" href="#kontakt">Küsi pakkumist <ArrowRight size={18} aria-hidden="true" /></a>
@@ -23,7 +23,7 @@ export function Hero() {
         <dl className="site-width facts-grid" aria-label="Filsi lühidalt">
           <div><dt>Asutatud</dt><dd>{company.founded}</dd></div>
           <div><dt>Ettevõtte asukoht</dt><dd>{company.city}</dd></div>
-          <div><dt>Tööpiirkond</dt><dd>Üle Eesti</dd></div>
+          <div><dt>Tööpiirkond</dt><dd>Eesti ja välismaa</dd></div>
         </dl>
       </div>
     </>

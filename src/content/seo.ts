@@ -4,7 +4,7 @@ import { mainServices, otherServices } from "./services";
 export const siteUrl = new URL(process.env.SITE_URL || "https://www.filsi.ee");
 export const homeUrl = new URL("/", siteUrl).href;
 export const title = "Elektrivõrkude ehitus ja elektritööd Eestis | Filsi OÜ";
-export const description = "Tallinnas tegutsev Filsi OÜ ehitab elektrivõrke, raudtee kontaktliine ja alajaamu ning projekteerib ja hooldab elektripaigaldisi üle Eesti.";
+export const description = "Filsi OÜ ehitab elektrivõrke, raudtee kontaktliine ja alajaamu. Projekteerime, ehitame ja hooldame elektripaigaldisi Eestis ja mujal.";
 
 export const homeSchema = {
   "@context": "https://schema.org",
