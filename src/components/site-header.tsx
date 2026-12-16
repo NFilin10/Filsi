@@ -25,7 +25,6 @@ export function SiteHeader() {
   return (
     <header
       className="site-header"
-      id="algus"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
       }}

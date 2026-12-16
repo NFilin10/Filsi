@@ -10,7 +10,7 @@ export const metadata: Metadata = { metadataBase: siteUrl };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="et">
-      <body>{children}</body>
+      <body id="algus">{children}</body>
     </html>
   );
 }

@@ -18,13 +18,14 @@
 :root {
   color-scheme: dark;
   --gutter: clamp(20px, 5vw, 72px);
+  --header-height: 83px;
   --section-space: clamp(64px, 7.5vw, 112px);
   --lime-hover: #e3e9b2;
   --lime-pressed: #c3ce7b;
   --blue-hover: #8ac0d1;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-block-start: var(--header-height); }
 body { background: var(--color-base); color: var(--color-ink); line-height: 1.6; }
 ::selection { color: var(--color-base); background: var(--color-lime); }
 :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
@@ -93,8 +94,14 @@ section[id] { scroll-margin-block-start: 24px; }
 .button-secondary { background: rgb(16 26 32 / 72%); border-color: var(--color-interactive); }
 .button-secondary:hover, .icon-button:hover { background: var(--color-elevated); border-color: var(--color-blue); }
 
-.site-header { position: relative; z-index: 3; border-bottom: 1px solid var(--color-line); }
-.header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 3;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-base);
+}
+.header-inner { min-height: calc(var(--header-height) - 1px); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; flex: none; padding: 12px; border-radius: 3px; }
 .brand img { width: 164px; height: auto; }
 .header-panel, .header-panel nav { display: flex; align-items: center; }
@@ -166,7 +173,7 @@ section[id] { scroll-margin-block-start: 24px; }
 .facts-grid > div:first-child dd { color: var(--color-lime); }
 
 @media (max-width: 1023px) {
-  .header-inner { min-height: 72px; }
+  :root { --header-height: 73px; }
   .brand img { width: 136px; }
   .menu-button { display: inline-flex; }
   .header-panel {
@@ -177,7 +184,7 @@ section[id] { scroll-margin-block-start: 24px; }
     flex-direction: column;
     gap: 14px;
     padding: 12px var(--gutter) 24px;
-    max-height: calc(100dvh - 72px);
+    max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
     border-block: 1px solid var(--color-line);
     background: var(--color-base);
