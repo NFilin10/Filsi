@@ -1,4 +1,5 @@
 import { Hero } from "../components/hero";
+import { Projects } from "../components/projects";
 import { Services } from "../components/services";
 import { SiteHeader } from "../components/site-header";
 
@@ -10,6 +11,7 @@ export default function Home() {
       <main id="sisu" tabIndex={-1}>
         <Hero />
         <Services />
+        <Projects />
       </main>
     </>
   );
