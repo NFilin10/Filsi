@@ -31,7 +31,7 @@
 .entries li[data-active="true"] .entryCard { border-color: var(--color-interactive); }
 .entries li:focus-visible { outline: none; }
 .entries li:focus-visible .entryCard { outline: 2px solid var(--color-lime); outline-offset: 3px; }
-.entries li:focus-visible .entryCard, .entryCard:focus-within { transform: none !important; clip-path: none !important; }
+.entries li:focus-visible .entryCard, .entryCard:focus-within { transform: none !important; }
 .branch { position: absolute; inset: var(--marker-offset) auto auto var(--track-axis); width: var(--branch-length); height: 1px; background: var(--color-line); transition: background-color 180ms ease; }
 .marker { position: absolute; z-index: 1; inset: calc(var(--marker-offset) - 6px) auto auto calc(var(--track-axis) - 6px); width: 13px; height: 13px; border: 1px solid var(--color-blue); border-radius: 50%; background: var(--color-surface); transition: background-color 180ms ease, border-color 180ms ease; }
 .entries li[data-active="true"] .branch, .entries li[data-active="true"] .marker { background: var(--color-lime); }
