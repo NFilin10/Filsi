@@ -1,0 +1,226 @@
+.shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(440px, 48vw, 560px);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.map, .loading { height: 100%; }
+
+.shell .map {
+  background: var(--color-base);
+  font-family: var(--font-sans);
+}
+
+.baseTiles {
+  filter: grayscale(1) invert(1) brightness(.78);
+}
+
+.shell .map :global(.leaflet-bar) {
+  border: 1px solid var(--color-interactive);
+  border-radius: 4px;
+}
+
+.shell .map :global(.leaflet-bar a), .shell .reset, .close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--color-base);
+  color: var(--color-ink);
+}
+
+.shell .map :global(.leaflet-bar a:hover), .shell .reset:hover, .close:hover {
+  background: var(--color-elevated);
+  color: var(--color-ink);
+}
+
+.shell .map :global(.leaflet-bar a:focus-visible) {
+  position: relative;
+  z-index: 1;
+}
+
+.shell .map :global(.leaflet-bar a.leaflet-disabled) {
+  color: var(--color-muted);
+  opacity: .7;
+}
+
+.shell .map :global(.leaflet-control-attribution) {
+  background: var(--color-base);
+  color: var(--color-muted);
+  font-size: .75rem;
+}
+
+.shell .map :global(.leaflet-control-attribution a) {
+  color: var(--blue-hover);
+  text-decoration: underline;
+}
+
+.shell .reset {
+  position: absolute;
+  z-index: 1000;
+  bottom: 24px;
+  left: 10px;
+  border-color: var(--color-interactive);
+}
+
+.markerIcon {
+  display: grid;
+  place-items: center;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.markerDot {
+  display: grid;
+  place-items: center;
+  min-width: 25px;
+  height: 25px;
+  padding-inline: 5px;
+  border: 2px solid var(--color-base);
+  border-radius: 20px;
+  background: var(--color-lime);
+  color: var(--color-base);
+  font-size: .875rem;
+  font-weight: 800;
+}
+
+.marker:hover .markerDot, .marker[aria-expanded="true"] .markerDot {
+  background: var(--blue-hover);
+}
+
+.map .popup :global(.leaflet-popup-content-wrapper), .map .popup :global(.leaflet-popup-tip) {
+  border: 1px solid var(--color-interactive);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.map .popup :global(.leaflet-popup-content-wrapper) {
+  padding: 0;
+  border-radius: 5px;
+}
+
+.map .popup :global(.leaflet-popup-content) {
+  margin: 0;
+  font-size: .875rem;
+}
+
+.markerDetails {
+  width: min(280px, calc(100vw - 76px));
+  max-height: 388px;
+  overflow: auto;
+  border-radius: 4px;
+}
+
+.markerPhoto {
+  position: relative;
+  height: 112px;
+  background: var(--color-elevated);
+}
+
+.markerPhoto img { object-fit: cover; }
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 1px solid var(--color-interactive);
+  border-radius: 4px;
+}
+
+.markerBody {
+  padding: 10px 14px 4px;
+}
+
+.markerDetails .markerCategory {
+  margin: 0 0 2px;
+  color: var(--color-blue);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
+.markerBody h3 {
+  font: 750 1.1875rem/1.2 var(--font-display);
+}
+
+.markerMetadata {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.markerMetadata dt { color: var(--color-muted); }
+.markerMetadata dd { font-weight: 600; }
+
+.map .markerBody a {
+  color: var(--blue-hover);
+}
+
+.projectChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.projectChoices button {
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--color-interactive);
+  border-radius: 4px;
+  color: var(--color-ink);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
+.projectChoices button[aria-pressed="true"], .projectChoices button:hover {
+  border-color: var(--color-lime);
+  background: var(--color-elevated);
+}
+
+.unavailable {
+  position: absolute;
+  z-index: 1000;
+  top: 12px;
+  right: 12px;
+  max-width: calc(100% - 76px);
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  background: var(--color-base);
+  color: var(--color-ink);
+}
+
+.shell:has(noscript .unavailable) { height: auto; }
+
+.shell noscript .unavailable {
+  position: static;
+  max-width: none;
+  padding: 16px;
+  border: 0;
+}
+
+@media (max-width: 639px) {
+  .map :global(.leaflet-top.leaflet-left) {
+    top: auto;
+    bottom: 0;
+  }
+
+  .map :global(.leaflet-top .leaflet-control) {
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  .shell .reset {
+    right: 10px;
+    left: auto;
+  }
+}

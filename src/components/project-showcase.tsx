@@ -131,7 +131,7 @@ export function ProjectShowcase({ items }: { items: Project[] }) {
                     <div><dt>Asukoht</dt><dd>{project.address}</dd></div>
                     <div><dt>Tööde lõpetamine</dt><dd>{project.dates}</dd></div>
                   </dl>
-                  <a className="text-link" href={mapLink(project.mapQuery ?? project.address)} aria-label={`${project.name} kaardil`}>
+                  <a className="text-link" href={mapLink(project.coordinates.join(", "))} aria-label={`${project.name} kaardil`}>
                     Kaardil <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                 </div>

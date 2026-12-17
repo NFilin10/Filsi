@@ -1,0 +1,130 @@
+.page {
+  padding-block: clamp(16px, 3vw, 40px) var(--section-space);
+}
+
+.breadcrumbs {
+  margin-bottom: clamp(18px, 2.5vw, 32px);
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+
+.breadcrumbs ol,
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumbs a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.breadcrumbs a:hover { color: var(--blue-hover); }
+
+.intro h1 {
+  font: 760 clamp(2.5rem, 6vw, 4.5rem)/1.08 var(--font-display);
+  letter-spacing: -.04em;
+}
+
+.intro p {
+  max-width: 56ch;
+  margin-top: 16px;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+}
+
+.mapSection {
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+.mapHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-bottom: 14px;
+}
+
+.mapHeading h2 {
+  font: 720 clamp(1.375rem, 2.4vw, 1.75rem)/1.2 var(--font-display);
+}
+
+.mapHeading p {
+  margin-top: 4px;
+  color: var(--color-muted);
+}
+
+.catalog {
+  margin-top: var(--section-space);
+}
+
+.catalog h2 {
+  margin-bottom: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  height: 100%;
+  overflow: clip;
+  scroll-margin-block-start: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.card:target {
+  border-color: var(--color-lime);
+}
+
+.cardPhoto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--color-elevated);
+}
+
+.cardPhoto img { object-fit: cover; }
+
+.cardBody {
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.category {
+  color: var(--color-blue);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
+.cardBody h3 {
+  margin-top: 4px;
+  font: 720 clamp(1.25rem, 2vw, 1.5rem)/1.2 var(--font-display);
+}
+
+.cardDetails {
+  display: grid;
+  gap: 8px;
+  margin-block: 16px 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+  font-size: .875rem;
+}
+
+.cardDetails dt { color: var(--color-muted); }
+.cardDetails dd { font-weight: 550; }
+
+@media (max-width: 999px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
