@@ -38,7 +38,7 @@
 }
 
 .mapSection {
-  margin-top: clamp(28px, 4vw, 56px);
+  margin-top: var(--section-space);
 }
 
 .mapHeading {
@@ -60,7 +60,7 @@
 }
 
 .catalog {
-  margin-top: var(--section-space);
+  margin-top: clamp(28px, 4vw, 56px);
 }
 
 .catalog h2 {

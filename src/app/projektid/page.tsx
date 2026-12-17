@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -65,17 +65,6 @@ export default function ProjectsPage() {
           <p>Valik objekte Tallinnas ja Harjumaal, kus Filsi on teinud elektritöid.</p>
         </div>
 
-        <section className={styles.mapSection} aria-labelledby="map-title">
-          <div className={styles.mapHeading}>
-            <div>
-              <h2 id="map-title">Projektid kaardil</h2>
-              <p>Valige kaardil märgis, et näha objekti fotot ja andmeid.</p>
-            </div>
-            <a className="text-link" href="#objektid">Mine objektide loendisse <ArrowDown size={16} aria-hidden="true" /></a>
-          </div>
-          <ProjectMap projects={projects} />
-        </section>
-
         <section className={styles.catalog} id="objektid" aria-labelledby="catalog-title">
           <h2 id="catalog-title">Objektid</h2>
           <ul className={styles.cards} role="list">
@@ -105,6 +94,17 @@ export default function ProjectsPage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className={styles.mapSection} aria-labelledby="map-title">
+          <div className={styles.mapHeading}>
+            <div>
+              <h2 id="map-title">Projektid kaardil</h2>
+              <p>Valige kaardil märgis, et näha objekti fotot ja andmeid.</p>
+            </div>
+            <a className="text-link" href="#objektid">Tagasi objektide juurde <ArrowUp size={16} aria-hidden="true" /></a>
+          </div>
+          <ProjectMap projects={projects} />
         </section>
       </div>
       <Contact />
