@@ -6,15 +6,13 @@
 .photo img { object-fit: cover; object-position: center 43%; }
 .photo::after { position: absolute; inset: 0; content: ""; background: linear-gradient(0deg, var(--color-base), transparent 82%); }
 .photoCaption { position: absolute; z-index: 1; inset: auto 16px 14px; }
-.current { animation: milestone-change 260ms ease-out both; }
-.current span { color: var(--color-lime); font: 800 clamp(2.4rem, 5vw, 4rem)/.95 var(--font-display); letter-spacing: -.06em; }
-.current p { margin-top: 5px; font-size: .875rem; font-weight: 650; color: var(--color-ink); }
-@keyframes milestone-change { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.current { color: var(--color-lime); font: 750 clamp(1.35rem, 2.4vw, 2.125rem)/1.08 var(--font-display); letter-spacing: -.035em; animation: chapter-change 260ms ease-out both; }
+@keyframes chapter-change { from { opacity: .35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-.years { display: flex; flex-wrap: wrap; gap: 6px; }
-.years a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding-inline: 8px; border: 1px solid var(--color-line); border-radius: 4px; color: var(--color-muted); font: 650 .875rem/1 var(--font-display); transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease; }
-.years a:hover { color: var(--color-ink); border-color: var(--color-interactive); }
-.years a[aria-current] { color: var(--color-lime); border-color: var(--color-lime); background: var(--color-base); }
+.chapters { display: flex; flex-wrap: wrap; gap: 6px; }
+.chapters a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 8px 12px; text-align: center; border: 1px solid var(--color-line); border-radius: 4px; color: var(--color-muted); font: 650 .875rem/1.2 var(--font-display); transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+.chapters a:hover { color: var(--color-ink); border-color: var(--color-interactive); }
+.chapters a[aria-current] { color: var(--color-lime); border-color: var(--color-lime); background: var(--color-base); }
 
 .track {
   position: relative;
@@ -36,9 +34,8 @@
 .marker { position: absolute; z-index: 1; inset: calc(var(--marker-offset) - 6px) auto auto calc(var(--track-axis) - 6px); width: 13px; height: 13px; border: 1px solid var(--color-blue); border-radius: 50%; background: var(--color-surface); transition: background-color 180ms ease, border-color 180ms ease; }
 .entries li[data-active="true"] .branch, .entries li[data-active="true"] .marker { background: var(--color-lime); }
 .entries li[data-active="true"] .marker { border-color: var(--color-lime); }
-.entries time { color: var(--color-blue); font: 750 .875rem/1.5 var(--font-display); font-variant-numeric: tabular-nums; }
-.entries li[data-active="true"] time { color: var(--color-lime); }
-.entries h3 { margin-top: 6px; font-size: clamp(1.25rem, 2.2vw, 1.8rem); }
+.anchorAlias { position: absolute; inset-block-start: 0; inset-inline-start: 0; scroll-margin-block-start: 16px; }
+.entries h3 { font-size: clamp(1.25rem, 2.2vw, 1.8rem); }
 .content { max-width: 63ch; margin-top: 10px; color: var(--color-muted); }
 .content p + p { margin-top: 9px; }
 .content a { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; }
@@ -71,7 +68,6 @@
   margin-bottom: 20px;
 }
 .layout[data-layout="horizontal"] .photo { aspect-ratio: 2.7; }
-.layout[data-layout="horizontal"] .current span { font-size: clamp(2.2rem, 3.6vw, 3.25rem); }
 .layout[data-layout="horizontal"] .track { overflow: clip; }
 .layout[data-layout="horizontal"] .rail { inset: 50% 0 auto; width: auto; height: 1px; }
 .layout[data-layout="horizontal"] .rail span { transform: scaleX(0); transform-origin: left center; }
@@ -80,7 +76,7 @@
   width: max-content;
   min-height: 340px;
   grid-auto-flow: column;
-  grid-auto-columns: clamp(300px, 29vw, 390px);
+  grid-auto-columns: clamp(360px, 43vw, 550px);
   gap: 22px;
   padding: 5px;
 }
@@ -98,7 +94,7 @@
   padding: 16px 20px;
 }
 .layout[data-layout="horizontal"] .entries li:nth-child(even) .entryCard { grid-row: 3; align-self: start; }
-.layout[data-layout="horizontal"] .entries li h3 { font-size: clamp(1.05rem, 1.5vw, 1.35rem); }
+.layout[data-layout="horizontal"] .entries li h3 { font-size: clamp(1.15rem, 1.6vw, 1.45rem); }
 .layout[data-layout="horizontal"] .content { font-size: .875rem; line-height: 1.52; }
 .layout[data-layout="horizontal"] .entries li .branch { inset: calc(50% - 22px) auto auto 22px; width: 1px; height: 22px; }
 .layout[data-layout="horizontal"] .entries li:nth-child(even) .branch { inset-block-start: 50%; }

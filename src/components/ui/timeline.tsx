@@ -9,9 +9,9 @@ import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } fr
 import styles from "./timeline.module.css";
 
 export type TimelineItem = {
-  year: string;
-  dateTime: string;
+  id: string;
   title: string;
+  anchorAliases?: readonly string[];
   content: ReactNode;
 };
 
@@ -99,7 +99,8 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
         });
 
         function followHash() {
-          const index = entries.findIndex((entry) => `#${entry.id}` === window.location.hash);
+          const target = document.getElementById(window.location.hash.slice(1));
+          const index = entries.findIndex((entry) => entry.contains(target));
           if (trigger && index >= 0) scrollToChapter(trigger, index, entries.length);
         }
 
@@ -161,7 +162,7 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
     return () => media.revert();
   }, [duration, items]);
 
-  function jumpToMilestone(event: MouseEvent<HTMLAnchorElement>, index: number) {
+  function jumpToChapter(event: MouseEvent<HTMLAnchorElement>, index: number) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     const hash = event.currentTarget.hash;
@@ -183,16 +184,16 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
         <div className={styles.overview}>
           <div>
             <h2 id={`${id}-title`} ref={headingRef}>{title}</h2>
-            <nav aria-label="Filsi ajaloo aastad">
-              <ul className={styles.years} role="list">
+            <nav aria-label="Filsi loo peatükid">
+              <ul className={styles.chapters} role="list">
                 {items.map((item, index) => (
-                  <li key={item.year}>
+                  <li key={item.id}>
                     <a
-                      href={`#${id}-${item.year}`}
+                      href={`#${id}-${item.id}`}
                       aria-current={index === activeIndex ? "location" : undefined}
-                      onClick={(event) => jumpToMilestone(event, index)}
+                      onClick={(event) => jumpToChapter(event, index)}
                     >
-                      {item.year}
+                      {item.title}
                     </a>
                   </li>
                 ))}
@@ -202,10 +203,7 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
           <div className={styles.photo}>
             <Image src={imageUrl} alt={imageAlt} fill sizes="(max-width: 879px) 90vw, 430px" />
             <div className={styles.photoCaption} aria-hidden="true">
-              <div key={current.year} className={styles.current}>
-                <span>{current.year}</span>
-                <p>{current.title}</p>
-              </div>
+              <p key={current.id} className={styles.current}>{current.title}</p>
             </div>
           </div>
         </div>
@@ -214,8 +212,8 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
           <ol className={styles.entries} role="list" ref={listRef}>
             {items.map((item, index) => (
               <li
-                key={item.year}
-                id={`${id}-${item.year}`}
+                key={item.id}
+                id={`${id}-${item.id}`}
                 tabIndex={-1}
                 data-active={index === activeIndex}
                 onFocus={() => {
@@ -225,8 +223,10 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
               >
                 <span className={styles.branch} aria-hidden="true" />
                 <span className={styles.marker} aria-hidden="true" />
+                {item.anchorAliases?.map((alias) => (
+                  <span className={styles.anchorAlias} id={`${id}-${alias}`} key={alias} aria-hidden="true" />
+                ))}
                 <div className={styles.entryCard} data-slot="timeline-entry">
-                  <time dateTime={item.dateTime}>{item.year}</time>
                   <h3>{item.title}</h3>
                   <div className={styles.content}>{item.content}</div>
                 </div>

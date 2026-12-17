@@ -65,63 +65,50 @@ const aboutSchema = {
   ],
 };
 
-const milestones = [
+const chapters = [
   {
-    year: "1992",
-    dateTime: company.foundedOn,
-    title: "Filsi asutamine",
-    content: (
-      <p>
-        Äriregistris on Filsi asutamiskuupäevaks märgitud 21. jaanuar 1992.{' '}
-        <a href={company.registryUrl}>Äriregistri kanne</a>
-      </p>
-    ),
-  },
-  {
-    year: "1997",
-    dateTime: company.registeredOn,
-    title: "Elektritööde algus",
+    id: "algus",
+    title: "Filsi algus",
+    anchorAliases: ["1992", "1997"],
     content: (
       <>
-        <p>Osaühing kanti äriregistrisse 18. novembril. Ettevõtte tegevusaruande järgi alustas Filsi samal aastal elektritöödega.</p>
+        <p>
+          Äriregistris on Filsi asutamiskuupäevaks märgitud <time dateTime={company.foundedOn}>21. jaanuar 1992</time>. Osaühing kanti äriregistrisse <time dateTime={company.registeredOn}>18. novembril 1997</time> ja tegevusaruande järgi alustas Filsi samal aastal elektritöödega.{' '}
+          <a href={company.registryUrl}>Äriregistri kanne</a>
+        </p>
         <p>Tegutseme Tallinnast ja suurem osa meie töödest on Eestis, kuid oleme teinud töid ka välismaal.</p>
       </>
     ),
   },
   {
-    year: "2023",
-    dateTime: "2023",
-    title: "Eesti Raudtee elektrivarustus",
-    content: (
-      <p>
-        Sõlmisime Eesti Raudteega lepingu kuue raudteejaama ja Aegviidu–Tapa lõigu turvanguseadmete elektrivarustuse projekteerimiseks ja ehitamiseks.{' '}
-        <a href="https://riigihanked.riik.ee/rhr/api/public/v1/notice/3733422/html">2023. aasta hanketulemus</a>
-      </p>
-    ),
-  },
-  {
-    year: "2024",
-    dateTime: "2024",
-    title: "Kalevi Jahtklubi sadamahoone",
+    id: "toostus-ja-sadamad",
+    title: "Tööstus ja sadamad",
+    anchorAliases: ["2024"],
     content: (
       <>
+        <p>Eesti Traadi objektil tegime töid 2018. aastal ja Kakumäe sadamas 2019. aastal. Module Techi tootmishoones töötasime 2019. ja 2021. aastal ning Favori objektil 2023. aastal.</p>
         <p>
           Pirital olime 2024. aastal avatud Kalevi Jahtklubi sadamahoone ehitusel alltöövõtja.{' '}
           <a href="https://meediapilt.ee/wp-content/uploads/2024/11/EhitusEST-november-2024.pdf#page=15">EhitusEST, november 2024</a>
         </p>
-        <p>Meie varasemate tööde hulka kuuluvad ka Kakumäe sadam ning Eesti Traadi, Module Techi ja Favori objektid.</p>
       </>
     ),
   },
   {
-    year: "2026",
-    dateTime: "2026",
-    title: "Uued lepingud Eesti Raudteega",
+    id: "raudteetaristu",
+    title: "Raudteetaristu",
+    anchorAliases: ["2023", "2026"],
     content: (
-      <p>
-        Sõlmisime Eesti Raudteega lepingud Tallinn-Balti jaama pöörmete elektrisoojenduse uuendamiseks ning Muuga ja Vaivara komplektalajaamade vahetamiseks.{' '}
-        <a href="https://infomasin.ee/ettevote/10326381/hanked?roll=voitja">2026. aasta hankeandmed</a>
-      </p>
+      <>
+        <p>
+          Sõlmisime 2023. aastal Eesti Raudteega lepingu kuue raudteejaama ja Aegviidu–Tapa lõigu turvanguseadmete elektrivarustuse projekteerimiseks ja ehitamiseks.{' '}
+          <a href="https://riigihanked.riik.ee/rhr/api/public/v1/notice/3733422/html">2023. aasta hanketulemus</a>
+        </p>
+        <p>
+          2026. aastal sõlmisime Eesti Raudteega lepingud Tallinn-Balti jaama pöörmete elektrisoojenduse uuendamiseks ning Muuga ja Vaivara komplektalajaamade vahetamiseks.{' '}
+          <a href="https://infomasin.ee/ettevote/10326381/hanked?roll=voitja">2026. aasta hankeandmed</a>
+        </p>
+      </>
     ),
   },
 ] as const satisfies readonly [TimelineItem, ...TimelineItem[]];
@@ -162,7 +149,7 @@ export default function AboutPage() {
       <Timeline
         id="ajalugu"
         title="Filsi lugu"
-        items={milestones}
+        items={chapters}
         imageUrl="/media/timeline-power-lines.webp"
         imageAlt=""
       />
