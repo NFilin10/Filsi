@@ -14,12 +14,14 @@ export const company = {
 };
 
 export const aboutPath = "/meist";
+export const contactPath = "/kontakt";
+export const inquiryLink = `mailto:${company.email}?subject=Hinnap%C3%A4ring`;
 
 export const navigation = [
   { href: "/#teenused", label: "Teenused" },
   { href: "/#projektid", label: "Projektid" },
   { href: aboutPath, label: "Ettevõttest" },
-  { href: "#kontakt", label: "Kontakt" },
+  { href: contactPath, label: "Kontakt" },
 ];
 
 export function mapLink(address: string) {

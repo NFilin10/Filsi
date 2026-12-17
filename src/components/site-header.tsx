@@ -4,7 +4,7 @@ import { ArrowUpRight, Globe2, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { navigation } from "../content/company";
+import { contactPath, inquiryLink, navigation } from "../content/company";
 import { Brand } from "./brand";
 
 const languages = {
@@ -88,7 +88,11 @@ export function SiteHeader() {
               {language ? languages[language].message : null}
             </div>
           </div>
-          <a className="button button-header" href="#kontakt" onClick={closeMenu}>
+          <a
+            className="button button-header"
+            href={pathname === contactPath ? inquiryLink : "#kontakt"}
+            onClick={closeMenu}
+          >
             Küsi pakkumist <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>

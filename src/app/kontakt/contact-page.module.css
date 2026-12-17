@@ -1,0 +1,216 @@
+.page {
+  padding-block: clamp(16px, 3vw, 40px) var(--section-space);
+}
+
+.breadcrumbs {
+  margin-bottom: clamp(20px, 3vw, 42px);
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+
+.breadcrumbs ol,
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumbs a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(32px, 7vw, 104px);
+}
+
+.details h1 {
+  font: 760 clamp(2.5rem, 5vw, 4.5rem)/1.08 var(--font-display);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+}
+
+.channels {
+  margin-top: clamp(20px, 4vw, 40px);
+  border-top: 1px solid var(--color-line);
+  font-style: normal;
+}
+
+.channels a {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 14px;
+  min-height: 70px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.channels svg {
+  color: var(--color-blue);
+}
+
+.channels strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.registry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  margin-top: 12px;
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+
+.registry a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.breadcrumbs a,
+.notice a,
+.registry a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.channels a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.breadcrumbs a:hover,
+.channels a:hover strong,
+.notice a:hover,
+.registry a:hover {
+  color: var(--blue-hover);
+}
+
+.panel {
+  padding: clamp(20px, 3.4vw, 44px);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.panel h2 {
+  font: 720 clamp(1.5rem, 2.5vw, 2.25rem)/1.18 var(--font-display);
+  letter-spacing: -.025em;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  border-inline-start: 2px solid var(--color-blue);
+  background: var(--color-base);
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+
+.notice svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--blue-hover);
+}
+
+.notice a {
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.caption {
+  display: block;
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+
+.fieldPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-interactive);
+  border-radius: 4px;
+  background: var(--color-base);
+}
+
+.field textarea {
+  min-height: 128px;
+  resize: vertical;
+}
+
+.field :is(input, textarea)[aria-invalid="true"] { border-color: var(--color-error); }
+.error { margin-top: 4px; color: var(--color-error); font-size: .875rem; }
+
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.form button {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.form button:disabled {
+  cursor: wait;
+  opacity: .8;
+}
+
+.feedback { margin-top: -16px; }
+.feedback:not(:empty) { margin-top: 0; font-size: .875rem; }
+.feedback[data-state="invalid"],
+.feedback[data-state="blocked"] { color: var(--color-error); }
+.feedback[data-state="checked"] { color: var(--color-success); }
+
+@media (max-width: 820px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 540px) {
+  .fieldPair { grid-template-columns: minmax(0, 1fr); }
+  .form button { justify-self: stretch; }
+}

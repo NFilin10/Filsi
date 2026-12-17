@@ -1,9 +1,10 @@
-import { aboutPath, company } from "./company";
+import { aboutPath, company, contactPath } from "./company";
 import { mainServices, otherServices } from "./services";
 
 export const siteUrl = new URL(process.env.SITE_URL || "https://www.filsi.ee");
 export const homeUrl = new URL("/", siteUrl).href;
 export const aboutUrl = new URL(aboutPath, siteUrl).href;
+export const contactUrl = new URL(contactPath, siteUrl).href;
 export const title = "Elektrivõrkude ehitus ja elektritööd Eestis | Filsi OÜ";
 export const description = "Filsi OÜ ehitab elektrivõrke, raudtee kontaktliine ja alajaamu. Projekteerime, ehitame ja hooldame elektripaigaldisi Eestis ja mujal.";
 

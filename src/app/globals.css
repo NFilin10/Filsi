@@ -11,6 +11,8 @@
   --color-ink: #f1f4f5;
   --color-muted: #9dadb5;
   --color-neutral-light: #f3f5f5;
+  --color-error: #ff9696;
+  --color-success: #a0d4a8;
   --font-sans: "Inter Variable", Arial, sans-serif;
   --font-display: "Manrope Variable", Arial, sans-serif;
 }

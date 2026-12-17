@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { aboutUrl, homeUrl } from "../content/seo";
+import { aboutUrl, contactUrl, homeUrl } from "../content/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: homeUrl }, { url: aboutUrl }];
+  return [{ url: homeUrl }, { url: aboutUrl }, { url: contactUrl }];
 }

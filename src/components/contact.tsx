@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { company, mapLink } from "../content/company";
+import { company, inquiryLink, mapLink } from "../content/company";
 
 export function Contact() {
   const address = `${company.street}, ${company.postcode} ${company.city}`;
@@ -11,7 +11,7 @@ export function Contact() {
           <p className="eyebrow">Kontakt</p>
           <h2 id="contact-title">Räägime teie projektist</h2>
           <p>Kirjeldage, kus objekt asub, milliseid töid vajate ja millal soovite nendega alustada.</p>
-          <a className="button button-primary" href={`mailto:${company.email}?subject=Hinnap%C3%A4ring`}>
+          <a className="button button-primary" href={inquiryLink}>
             Saada hinnapäring <ArrowUpRight size={18} aria-hidden="true" />
           </a>
         </div>
