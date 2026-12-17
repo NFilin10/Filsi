@@ -76,7 +76,7 @@
   width: max-content;
   min-height: 340px;
   grid-auto-flow: column;
-  grid-auto-columns: clamp(360px, 43vw, 550px);
+  grid-auto-columns: clamp(340px, 37vw, 470px);
   gap: 22px;
   padding: 5px;
 }

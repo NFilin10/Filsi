@@ -111,6 +111,29 @@ const chapters = [
       </>
     ),
   },
+  {
+    id: "oma-ehitustehnika",
+    title: "Oma ehitustehnika",
+    content: (
+      <>
+        <p>Kaablitrasside rajamiseks on meil oma ekskavaatorid ja laadurid. Väiksematel kaevetöödel kasutame näiteks Bobcat E16 ekskavaatorit, mis mahub liikuma ka kitsamas hoovis.</p>
+        <p>Kui objekt vajab uut kaabliühendust, saame sama töö käigus trassi ette valmistada ja pärast kaabli paigaldamist pinnase taastada.</p>
+      </>
+    ),
+  },
+  {
+    id: "vorkude-hooldus",
+    title: "Võrkude hooldus",
+    content: (
+      <>
+        <p>
+          2026. aasta septembris sõlmisime Eesti Raudteega lepingu Tallinna piirkonna jaotusvõrgu maanduse taastamiseks.{' '}
+          <a href="https://entity.ee/en/hanked/312804-tallinna-piirkonnas-6-10-kv-maanduste-taastamine">Hanke 312804 tulemus</a>
+        </p>
+        <p>Olemasolevatel võrkudel teeme nii plaanilist hooldust kui ka remonti. Kui töö eeldab toite katkestamist, tuleb katkestuse aeg kokku leppida enne töö algust.</p>
+      </>
+    ),
+  },
 ] as const satisfies readonly [TimelineItem, ...TimelineItem[]];
 
 export default function AboutPage() {
