@@ -250,8 +250,9 @@ export default function AboutPage() {
         <div className="site-width section-space">
           <h2 id="equipment-title">Oma ehitustehnika</h2>
           <p className="section-description mt-4">
-            Kaablitrassi rajamisel saame kaevetööd teha oma ekskavaatorite ja laaduritega.
-            Masina valime selle järgi, kui palju on objektil ruumi ja mida on vaja kaevata või teisaldada.
+            Meie masinapargis on eri suuruses ekskavaatoreid, laadureid ja muid ehitusmasinaid.
+            Kaablitrassi rajamisel valime masina selle järgi, kui palju on objektil ruumi ja mida on vaja kaevata või teisaldada.
+            Galeriis on kolm näidet meie tehnikast.
           </p>
           <ul className={styles.equipmentGrid} role="list">
             {equipment.map((machine) => (
