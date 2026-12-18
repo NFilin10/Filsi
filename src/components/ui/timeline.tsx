@@ -58,6 +58,9 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
     gsap.registerPlugin(ScrollTrigger, SplitText);
     const entries = Array.from(list.children) as HTMLLIElement[];
     const media = gsap.matchMedia(stage);
+    const initialFragment = window.location.hash;
+    const initialTarget = document.getElementById(initialFragment.slice(1));
+
     media.add({ always: "all", horizontal: horizontalQuery, motion: motionQuery }, (context) => {
       if (context.conditions?.horizontal && entries.length > 1) {
         stage.dataset.layout = "horizontal";
@@ -159,7 +162,24 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
       }
     });
 
-    return () => media.revert();
+    let active = true;
+    if (initialTarget && !stage.contains(initialTarget)
+      && (stage.compareDocumentPosition(initialTarget) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+      // Font loading and pinning can move anchors below the timeline after navigation.
+      void document.fonts.ready.then(() => {
+        if (!active || window.location.hash !== initialFragment) return;
+        ScrollTrigger.refresh();
+        const top = initialTarget.getBoundingClientRect().top;
+        if (top < headerHeight() || top >= window.innerHeight) {
+          initialTarget.scrollIntoView({ behavior: "instant" });
+        }
+      });
+    }
+
+    return () => {
+      active = false;
+      media.revert();
+    };
   }, [duration, items]);
 
   function jumpToChapter(event: MouseEvent<HTMLAnchorElement>, index: number) {

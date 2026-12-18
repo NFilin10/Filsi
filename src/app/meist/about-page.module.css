@@ -42,6 +42,42 @@
 .companyDetails dt { color: var(--color-muted); font-size: .8125rem; }
 .companyDetails dd { font-size: .875rem; font-weight: 600; }
 
+.equipmentSection {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.equipmentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 40px);
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+.equipmentPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.equipmentPhoto img { object-fit: cover; }
+
+.equipmentCaption { margin-top: 16px; }
+.equipmentCaption h3 { margin-top: 4px; font-size: clamp(1.125rem, 1.8vw, 1.375rem); }
+.equipmentCaption h3 + p { margin-top: 6px; color: var(--color-muted); }
+.equipmentModel { color: var(--color-blue); font-size: .875rem; font-weight: 650; }
+.equipmentCredit { margin-top: 24px; color: var(--color-muted); font-size: .875rem; }
+
+@media (max-width: 899px) {
+  .equipmentGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+  .equipmentGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 879px) {
   .heroLayout, .companyLayout { grid-template-columns: minmax(0, 1fr); }
   .heroCopy > p { max-width: 57ch; }

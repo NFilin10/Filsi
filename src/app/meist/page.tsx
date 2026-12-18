@@ -117,7 +117,7 @@ const chapters = [
     content: (
       <>
         <p>Kaablitrasside rajamiseks on meil oma ekskavaatorid ja laadurid. Väiksematel kaevetöödel kasutame näiteks Bobcat E16 ekskavaatorit, mis mahub liikuma ka kitsamas hoovis.</p>
-        <p>Kui objekt vajab uut kaabliühendust, saame sama töö käigus trassi ette valmistada ja pärast kaabli paigaldamist pinnase taastada.</p>
+        <p><a href="#tehnika">Vaata ehitustehnikat</a></p>
       </>
     ),
   },
@@ -135,6 +135,30 @@ const chapters = [
     ),
   },
 ] as const satisfies readonly [TimelineItem, ...TimelineItem[]];
+
+const equipment = [
+  {
+    model: "JCB 4CX",
+    task: "Kaablikraavide kaevamine",
+    description: "Ekskavaatorlaaduriga saab kaevata kraavi ja tõsta väljakaevatud pinnast.",
+    image: "jcb-4cx.webp",
+    alt: "Kollane ekskavaatorlaadur, millel on ees laadimiskopp ja taga kaevekopp",
+  },
+  {
+    model: "Yanmar ViO23",
+    task: "Kaevetööd kitsastes kohtades",
+    description: "Kompaktse roomikekskavaatoriga pääseb ka hoovi või hoone kõrvale, kus suuremal masinal on raske liikuda.",
+    image: "yanmar-vio23.webp",
+    alt: "Kollane roomikekskavaator, mille kaevekopp toetub maapinnale",
+  },
+  {
+    model: "Bobcat S175",
+    task: "Pinnase teisaldamine",
+    description: "Laaduriga saab pinnast objektil ümber tõsta ja vedada materjali sinna, kus kraav vajab tagasitäidet.",
+    image: "bobcat-s175.webp",
+    alt: "Valge rataslaadur suure esikopaga varjualuse ees",
+  },
+];
 
 export default function AboutPage() {
   return (
@@ -222,6 +246,37 @@ export default function AboutPage() {
           </aside>
         </div>
       </div>
+      <section className={styles.equipmentSection} id="tehnika" tabIndex={-1} aria-labelledby="equipment-title">
+        <div className="site-width section-space">
+          <h2 id="equipment-title">Oma ehitustehnika</h2>
+          <p className="section-description mt-4">
+            Kaablitrassi rajamisel saame kaevetööd teha oma ekskavaatorite ja laaduritega.
+            Masina valime selle järgi, kui palju on objektil ruumi ja mida on vaja kaevata või teisaldada.
+          </p>
+          <ul className={styles.equipmentGrid} role="list">
+            {equipment.map((machine) => (
+              <li key={machine.model}>
+                <figure>
+                  <div className={styles.equipmentPhoto}>
+                    <Image
+                      src={`/media/equipment/${machine.image}`}
+                      alt={machine.alt}
+                      fill
+                      sizes="(max-width: 599px) 90vw, (max-width: 899px) 45vw, (max-width: 1440px) 30vw, 410px"
+                    />
+                  </div>
+                  <figcaption className={styles.equipmentCaption}>
+                    <p className={styles.equipmentModel}>{machine.model}</p>
+                    <h3>{machine.task}</h3>
+                    <p>{machine.description}</p>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.equipmentCredit}>Fotod Filsi varasemast tehnikagaleriist.</p>
+        </div>
+      </section>
       <Contact />
     </>
   );
