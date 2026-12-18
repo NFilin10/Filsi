@@ -11,6 +11,7 @@
 .breadcrumbs ol,
 .breadcrumbs li {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -74,6 +75,7 @@
 }
 
 .card {
+  --card-inset: clamp(16px, 2vw, 24px);
   height: 100%;
   overflow: clip;
   scroll-margin-block-start: 16px;
@@ -94,8 +96,16 @@
 
 .cardPhoto img { object-fit: cover; }
 
+.cardLink { display: block; }
+.cardLink:focus-visible { outline-offset: -3px; }
+.cardLink:hover h3 { color: var(--blue-hover); }
+
+.cardHeading {
+  padding: var(--card-inset) var(--card-inset) 0;
+}
+
 .cardBody {
-  padding: clamp(16px, 2vw, 24px);
+  padding: 0 var(--card-inset) var(--card-inset);
 }
 
 .category {
@@ -104,10 +114,16 @@
   font-weight: 650;
 }
 
-.cardBody h3 {
+.cardHeading h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
   margin-top: 4px;
   font: 720 clamp(1.25rem, 2vw, 1.5rem)/1.2 var(--font-display);
 }
+
+.cardHeading svg { flex: none; color: var(--color-blue); }
 
 .cardDetails {
   display: grid;

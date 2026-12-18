@@ -1,17 +1,17 @@
-import { ArrowUp, ArrowUpRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { company, mapLink } from "@/content/company";
-import { projects } from "@/content/projects";
-import { homeUrl, projectsUrl } from "@/content/seo";
+import { projectImagePath, projectPath, projects, projectYears } from "@/content/projects";
+import { homeUrl, projectsUrl, siteUrl } from "@/content/seo";
 import { Contact } from "@/components/contact";
 import { ProjectMap } from "./project-map";
 import styles from "./projects-page.module.css";
 
 const title = "Tehtud elektritööd ja projektid | Filsi OÜ";
 const description = "Filsi OÜ elektritööde näited Tallinnas ja Harjumaal. Vaadake Kakumäe sadama, Module Techi, Favori ja teiste objektide fotosid ning asukohti kaardil.";
-const socialImage = "/media/projects/kakumae-sadam.webp";
+const socialImage = projectImagePath(projects[0].slug);
 
 export const metadata: Metadata = {
   title,
@@ -42,7 +42,7 @@ const projectsSchema = {
     itemListElement: projects.map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `${projectsUrl}#projekt-${project.image}`,
+      url: new URL(projectPath(project.slug), siteUrl).href,
       name: project.name,
     })),
   },
@@ -69,22 +69,26 @@ export default function ProjectsPage() {
           <h2 id="catalog-title">Objektid</h2>
           <ul className={styles.cards} role="list">
             {projects.map((project) => (
-              <li key={project.image}>
-                <article className={styles.card} id={`projekt-${project.image}`} tabIndex={-1}>
-                  <div className={styles.cardPhoto}>
-                    <Image
-                      src={`/media/projects/${project.image}.webp`}
-                      alt={project.alt}
-                      fill
-                      sizes="(max-width: 639px) 90vw, (max-width: 999px) 45vw, (max-width: 1440px) 30vw, 410px"
-                    />
-                  </div>
+              <li key={project.slug}>
+                <article className={styles.card} id={`projekt-${project.slug}`} tabIndex={-1}>
+                  <Link className={styles.cardLink} href={projectPath(project.slug)} aria-labelledby={`title-${project.slug}`}>
+                    <div className={styles.cardPhoto}>
+                      <Image
+                        src={projectImagePath(project.slug)}
+                        alt={project.alt}
+                        fill
+                        sizes="(max-width: 639px) 90vw, (max-width: 999px) 45vw, (max-width: 1440px) 30vw, 410px"
+                      />
+                    </div>
+                    <div className={styles.cardHeading}>
+                      <p className={styles.category}>{project.category}</p>
+                      <h3 id={`title-${project.slug}`}>{project.name}<ArrowRight size={18} aria-hidden="true" /></h3>
+                    </div>
+                  </Link>
                   <div className={styles.cardBody}>
-                    <p className={styles.category}>{project.category}</p>
-                    <h3>{project.name}</h3>
                     <dl className={styles.cardDetails}>
                       <div><dt>Aadress</dt><dd>{project.address}</dd></div>
-                      <div><dt>Tööde lõpetamine</dt><dd>{project.dates}</dd></div>
+                      <div><dt>Tööde lõpetamine</dt><dd>{projectYears(project)}</dd></div>
                     </dl>
                     <a className="text-link" href={mapLink(project.coordinates.join(", "))} aria-label={`Ava asukoht kaardil: ${project.name}`}>
                       Ava asukoht kaardil <ArrowUpRight size={16} aria-hidden="true" />

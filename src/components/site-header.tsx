@@ -60,7 +60,7 @@ export function SiteHeader() {
                 className="nav-link"
                 key={href}
                 href={pathname === "/" && href.startsWith("/#") ? href.slice(1) : href}
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={pathname === href ? "page" : pathname.startsWith(`${href}/`) ? "location" : undefined}
                 onClick={closeMenu}
               >
                 {label}

@@ -1,11 +1,12 @@
 "use client";
 
 import * as L from "leaflet";
-import { ArrowDownRight, Scan, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Scan, X } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { Project } from "@/content/projects";
+import { projectImagePath, projectPath, projectYears, type Project } from "@/content/projects";
 import "leaflet/dist/leaflet.css";
 import styles from "./project-map.module.css";
 
@@ -70,7 +71,7 @@ function MarkerDetails({ selection }: { selection: Selection }) {
       }}
     >
       <div className={styles.markerPhoto}>
-        <Image src={`/media/projects/${project.image}.webp`} alt={project.alt} fill sizes="280px" loading="eager" />
+        <Image src={projectImagePath(project.slug)} alt={project.alt} fill sizes="280px" loading="eager" />
         <button ref={closeButton} type="button" className={styles.close} aria-label="Sulge projekti andmed" onClick={selection.close}>
           <X size={20} aria-hidden="true" />
         </button>
@@ -81,7 +82,7 @@ function MarkerDetails({ selection }: { selection: Selection }) {
             {selection.projects.map((option) => (
               <button
                 type="button"
-                key={option.image}
+                key={option.slug}
                 aria-pressed={option === project}
                 onClick={() => setProject(option)}
               >
@@ -95,12 +96,17 @@ function MarkerDetails({ selection }: { selection: Selection }) {
           <h3 id="project-marker-title">{project.name}</h3>
           <dl className={styles.markerMetadata}>
             <div><dt>Aadress</dt><dd>{project.address}</dd></div>
-            <div><dt>Tööde lõpetamine</dt><dd>{project.dates}</dd></div>
+            <div><dt>Tööde lõpetamine</dt><dd>{projectYears(project)}</dd></div>
           </dl>
         </div>
-        <a className="text-link" href={`#projekt-${project.image}`}>
-          Vaata loendis <ArrowDownRight size={16} aria-hidden="true" />
-        </a>
+        <div className={styles.markerLinks}>
+          <Link className="text-link" href={projectPath(project.slug)}>
+            Vaata projekti <ArrowRight size={14} aria-hidden="true" />
+          </Link>
+          <a className="text-link" href={`#projekt-${project.slug}`}>
+            Vaata loendis <ArrowDownRight size={14} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </div>
   );
@@ -151,7 +157,7 @@ export default function LeafletMap({ projects }: { projects: Project[] }) {
 
     function renderMarkers() {
       const groups = groupByMarkerOverlap(map, projects);
-      const groupKey = groups.map((group) => group.map((project) => project.image).join(",")).join("|");
+      const groupKey = groups.map((group) => group.map((project) => project.slug).join(",")).join("|");
       if (groupKey === lastGroups) return;
 
       lastGroups = groupKey;

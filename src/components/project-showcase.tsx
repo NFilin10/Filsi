@@ -2,9 +2,10 @@
 
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { mapLink } from "../content/company";
-import type { Project } from "../content/projects";
+import { projectImagePath, projectPath, projectYears, type Project } from "../content/projects";
 
 const desktopQuery = "(min-width: 880px)";
 
@@ -70,13 +71,13 @@ export function ProjectShowcase({ items }: { items: Project[] }) {
         <div className="project-tabs" role="tablist" aria-label="Suuremad projektid" aria-orientation="vertical" ref={tabsRef}>
           {items.map((project, index) => (
             <button
-              key={project.image}
+              key={project.slug}
               className="project-option"
-              id={`project-tab-${project.image}`}
+              id={`project-tab-${project.slug}`}
               type="button"
               role="tab"
               aria-selected={activeIndex === index}
-              aria-controls={`project-panel-${project.image}`}
+              aria-controls={`project-panel-${project.slug}`}
               tabIndex={activeIndex === index ? 0 : -1}
               onClick={() => select(index)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
@@ -90,10 +91,10 @@ export function ProjectShowcase({ items }: { items: Project[] }) {
       <div className="project-panels">
         {items.map((project, index) => {
           const expanded = activeIndex === index && mobileExpanded;
-          const panelId = `project-panel-${project.image}`;
-          const triggerId = `project-toggle-${project.image}`;
+          const panelId = `project-panel-${project.slug}`;
+          const triggerId = `project-toggle-${project.slug}`;
           return (
-            <div className="project-entry" key={project.image}>
+            <div className="project-entry" key={project.slug}>
               <h3 className="project-mobile-heading">
                 <button
                   className="project-option"
@@ -114,13 +115,13 @@ export function ProjectShowcase({ items }: { items: Project[] }) {
                 className="project-preview"
                 id={panelId}
                 role={desktop ? "tabpanel" : "region"}
-                aria-labelledby={desktop ? `project-tab-${project.image}` : triggerId}
+                aria-labelledby={desktop ? `project-tab-${project.slug}` : triggerId}
                 hidden={desktop ? activeIndex !== index : !expanded}
                 tabIndex={desktop ? 0 : undefined}
               >
                 <div className="project-image">
                   <Image
-                    src={`/media/projects/${project.image}.webp`}
+                    src={projectImagePath(project.slug)}
                     alt={project.alt}
                     fill
                     sizes="(max-width: 879px) 90vw, (max-width: 1440px) 54vw, 760px"
@@ -129,11 +130,16 @@ export function ProjectShowcase({ items }: { items: Project[] }) {
                 <div className="project-preview-footer">
                   <dl>
                     <div><dt>Asukoht</dt><dd>{project.address}</dd></div>
-                    <div><dt>Tööde lõpetamine</dt><dd>{project.dates}</dd></div>
+                    <div><dt>Tööde lõpetamine</dt><dd>{projectYears(project)}</dd></div>
                   </dl>
-                  <a className="text-link" href={mapLink(project.coordinates.join(", "))} aria-label={`${project.name} kaardil`}>
-                    Kaardil <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
+                  <div className="project-preview-actions">
+                    <Link className="text-link" href={projectPath(project.slug)}>
+                      Vaata projekti <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                    <a className="text-link" href={mapLink(project.coordinates.join(", "))} aria-label={`${project.name} kaardil`}>
+                      Kaardil <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
