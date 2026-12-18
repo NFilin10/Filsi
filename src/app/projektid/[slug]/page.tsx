@@ -60,6 +60,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = await getProject(params);
   const image = projectImagePath(project.slug);
   const url = new URL(projectPath(project.slug), siteUrl).href;
+  const otherProjects = projects.filter(({ slug }) => slug !== project.slug).slice(0, 3);
   const breadcrumbs = [
     { name: "Avaleht", item: homeUrl },
     { name: "Projektid", item: projectsUrl },
@@ -111,41 +112,68 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </nav>
 
         <article className={styles.project} aria-labelledby="project-title">
-          <div className={styles.copy}>
+          <div className={styles.intro}>
             <p className="eyebrow">{project.category}</p>
             <h1 id="project-title">{project.name}</h1>
             <p className={styles.description}>{project.description}</p>
-            <dl className={styles.facts}>
-              <div>
-                <dt>Aadress</dt>
-                <dd>{project.address}</dd>
-              </div>
-              <div>
-                <dt>Filsi tööde lõpetamine</dt>
-                <dd>
-                  {project.completed.map((month) => (
-                    <time key={month} dateTime={month}>{monthFormat.format(new Date(`${month}-01T00:00:00Z`))}</time>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-            <a className="text-link" href={mapLink(project.coordinates.join(", "))}>
-              Ava asukoht kaardil <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
           </div>
           <div className={styles.photo}>
-            <Image src={image} alt={project.alt} fill sizes="(max-width: 879px) 90vw, (max-width: 1440px) 52vw, 710px" preload />
+            <Image src={image} alt={project.alt} fill sizes="(max-width: 1422px) 90vw, 1280px" preload />
           </div>
+          <dl className={styles.facts} aria-label="Projekti andmed">
+            <div className={styles.location}>
+              <dt>Aadress</dt>
+              <dd>
+                <a
+                  href={mapLink(project.coordinates.join(", "))}
+                  aria-label={`Ava asukoht kaardil: ${project.address}`}
+                >
+                  {project.address}<ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Filsi tööde lõpetamine</dt>
+              <dd>
+                {project.completed.map((month) => (
+                  <time key={month} dateTime={month}>{monthFormat.format(new Date(`${month}-01T00:00:00Z`))}</time>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt>Tööde liik</dt>
+              <dd>Elektritööd</dd>
+            </div>
+          </dl>
         </article>
 
         <section className={styles.more} aria-labelledby="more-projects-title">
-          <h2 id="more-projects-title">Veel projekte</h2>
-          <ul role="list">
-            {projects.filter(({ slug }) => slug !== project.slug).map((other) => (
-              <li key={other.slug}>
-                <Link href={projectPath(other.slug)}>
-                  <span><span className={styles.category}>{other.category}</span>{other.name}</span>
-                  <ArrowRight size={18} aria-hidden="true" />
+          <div className={styles.moreHeading}>
+            <h2 id="more-projects-title">Veel projekte</h2>
+            <Link className="text-link" href={projectsPath}>
+              Vaata kõiki projekte <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className={styles.moreGrid} role="list">
+            {otherProjects.map((other) => (
+              <li key={other.slug} className={catalogStyles.card}>
+                <Link
+                  className={catalogStyles.cardLink}
+                  href={projectPath(other.slug)}
+                  aria-labelledby={`related-${other.slug}`}
+                >
+                  <div className={catalogStyles.cardPhoto}>
+                    <Image
+                      src={projectImagePath(other.slug)}
+                      alt={other.alt}
+                      fill
+                      sizes="(max-width: 539px) 90vw, (max-width: 767px) 45vw, (max-width: 1422px) 30vw, 410px"
+                    />
+                  </div>
+                  <div className={`${catalogStyles.cardHeading} ${styles.relatedHeading}`}>
+                    <p className={catalogStyles.category}>{other.category}</p>
+                    <h3 id={`related-${other.slug}`}>{other.name}<ArrowRight size={18} aria-hidden="true" /></h3>
+                  </div>
                 </Link>
               </li>
             ))}
