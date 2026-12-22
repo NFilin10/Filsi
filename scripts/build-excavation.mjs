@@ -25,15 +25,15 @@ const enamel = paint.clone();
 enamel.name = "Enamel";
 enamel.roughness = 0.42;
 enamel.metalness = 0.24;
-const yellow = 0xeaa623,
-  gold = 0xb27119,
+const yellow = 0xd89820,
+  gold = 0xad741e,
   charcoal = 0x20262a,
   frame = 0x343b3c;
 const metal = 0x686a64,
   chrome = 0xc6ceca;
 const pane = glass.clone();
 pane.transparent = true;
-pane.opacity = 0.39;
+pane.opacity = 0.49;
 pane.depthWrite = false;
 pane.side = T.DoubleSide;
 const pipe = (part, color, start, end, radius, material = steel) =>
@@ -82,7 +82,14 @@ for (const s of sides) {
   }
   for (let i = -2; i <= 2; i++) axle(track, i * 0.235, 0.143, 0, 0.25, 0.102, metal);
   box(track, frame, [0, 0.249, s * 0.126], [1.14, 0.178, 0.035], steel);
-  for (let i = -3; i <= 3; i++) axle(track, i * 0.166, 0.244, s * 0.15, 0.021, 0.015, chrome);
+  for (const x of [-0.47, -0.235, 0, 0.235, 0.47]) {
+    axle(track, x, 0.139, s * 0.12, 0.028, 0.065, 0x48433a);
+    axle(track, x, 0.139, s * 0.14, 0.013, 0.028, 0x7d7465);
+  }
+  for (const x of [-0.45, 0.45]) {
+    box(track, 0x484238, [x, 0.253, s * 0.152], [0.226, 0.115, 0.013], steel);
+  }
+  for (let i = -3; i <= 3; i++) axle(track, i * 0.166, 0.244, s * 0.15, 0.021, 0.015, metal);
   // Rubber shoes follow the straight runs and both sprocket arcs.
   function shoe(x, y, angle) {
     const tread = group(track, "Tread");
@@ -166,7 +173,13 @@ const cab = group(body, "Cab");
 cab.position.z = 0.273;
 rounded(cab, charcoal, [0.025, 0.965, 0], [1.236, 0.328, 0.87], steel, 0.06);
 rounded(cab, frame, [-0.085, 2.428, 0], [1.205, 0.11, 0.941], enamel, 0.047);
-rounded(cab, 0xb6b8ad, [-0.091, 2.476, 0], [1.16, 0.045, 0.926], enamel, 0.02);
+rounded(cab, 0x959b91, [-0.091, 2.476, 0], [1.16, 0.045, 0.926], enamel, 0.02);
+rounded(cab, frame, [-0.162, 2.502, 0], [0.65, 0.018, 0.588], rubber, 0.008);
+rounded(cab, 0x416170, [-0.162, 2.514, 0], [0.606, 0.013, 0.545], glass, 0.005);
+for (const s of sides) {
+  pipe(cab, metal, [-0.59, 2.5, s * 0.372], [0.373, 2.5, s * 0.372], 0.012);
+  for (const x of [-0.546, 0.332]) box(cab, frame, [x, 2.5, s * 0.373], [0.041, 0.025, 0.058], steel);
+}
 for (const s of sides) {
   pipe(cab, metal, [0.465, 2.284, s * 0.439], [0.604, 1.137, s * 0.439], 0.012);
   pipe(cab, frame, [-0.551, 2.292, s * 0.445], [-0.567, 1.134, s * 0.445], 0.02);
@@ -225,13 +238,12 @@ box(cab, 0x879ca5, [0.552, 2.11, 0.622], [0.008, 0.172, 0.095], glass);
 // Side access panel, external grab rail, wiper drive and seat padding.
 rounded(cab, yellow, [0.044, 0.954, 0.438], [1.01, 0.343, 0.041], enamel, 0.019);
 // The decal sits on the flat part of the access panel, clear of the grab rail.
-rounded(cab, 0x101a20, [0.024, 0.954, 0.463], [0.917, 0.315, 0.012], paint, 0.005);
 const logo = paint.clone();
 logo.name = "Filsi";
-const decal = new T.PlaneGeometry(0.842, 0.842 * 57 / 177);
+const decal = new T.PlaneGeometry(0.842, (0.842 * 57) / 177);
 const uv = decal.attributes.uv;
 for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
-shape(cab, decal, logo, 0xffffff, [0.024, 0.954, 0.473], [1, 1, 1]);
+shape(cab, decal, logo, 0xffffff, [0.024, 0.954, 0.461], [1, 1, 1]);
 hose(
   cab,
   [
@@ -258,11 +270,30 @@ hose(
   frame,
 );
 
+// Handrails, valve hoses and couplings at the boom foot.
+for (const s of sides) {
+  hose(
+    body,
+    [
+      [0.289, 0.903, -0.228 + s * 0.171],
+      [0.33, 1.103, -0.24 + s * 0.193],
+      [0.508, 1.178, -0.232 + s * 0.162],
+      [0.62, 1.056, -0.216 + s * 0.12],
+    ],
+    0.016,
+  );
+  pipe(body, metal, [0.281, 0.88, -0.228 + s * 0.171], [0.297, 0.97, -0.228 + s * 0.171], 0.024);
+}
+for (const x of [-0.425, 0.477]) {
+  for (const y of [0.823, 1.082]) axle(cab, x, y, 0.458, 0.009, 0.009, metal);
+}
 // Boom, dipper and digging bucket.
+// Hose bundles arch over the main pin, with steel crimps near the valves.
 const pivot = group(base, "Kingpost");
 pivot.position.set(0.54, 0.91, -0.216);
 box(pivot, frame, [-0.025, -0.103, 0], [0.334, 0.4, 0.392], steel);
 const boom = group(pivot, "Boom");
+boom.rotation.z = 0.29;
 plate(
   boom,
   [
@@ -352,6 +383,23 @@ plate(
 );
 pin(boom, 0, 0, 0.458, 0.105);
 pin(boom, 2, 1.62, 0.31, 0.089);
+for (const s of sides) {
+  for (const z of [0.122, 0.155]) {
+    hose(
+      boom,
+      [
+        [1.56, 1.625, s * z],
+        [1.82, 1.71, s * z],
+        [2.044, 1.767, s * z],
+        [2.162, 1.524, s * z],
+        [2.154, 1.23, s * 0.104],
+      ],
+      0.011,
+    );
+    pipe(boom, metal, [1.58, 1.633, s * z], [1.662, 1.658, s * z], 0.014);
+  }
+  box(boom, frame, [1.74, 1.667, s * 0.14], [0.032, 0.04, 0.085], steel).rotation.z = 0.28;
+}
 const stick = group(boom, "Dipper");
 stick.position.set(2, 1.62, 0);
 plate(
@@ -409,7 +457,7 @@ const cheek = [
   [-0.22, -0.505],
 ];
 for (const s of sides) {
-  plate(bucket, cheek, s * 0.22, 0.022, 0x5a554a, steel);
+  plate(bucket, cheek, s * 0.22, 0.022, 0x47443c, steel);
   plate(
     bucket,
     [
@@ -473,13 +521,44 @@ for (const side of sides) {
   ])
     axle(bucket, x, y, side * 0.252, 0.01, 0.019, charcoal);
 }
+// Wear strips on the bucket shell and a polished cutting edge.
+for (const z of [-0.157, 0, 0.157]) {
+  hose(
+    bucket,
+    [
+      [0.217, -0.219, z],
+      [0.19, -0.395, z],
+      [0.058, -0.489, z],
+      [-0.22, -0.512, z],
+      [-0.36, -0.448, z],
+    ],
+    0.013,
+    metal,
+    steel,
+  );
+}
+for (const s of sides) {
+  hose(
+    bucket,
+    [
+      [-0.399, -0.42, 0.235 * s],
+      [-0.236, -0.5, 0.235 * s],
+      [0.064, -0.481, 0.235 * s],
+      [0.182, -0.388, 0.235 * s],
+    ],
+    0.01,
+    0x948977,
+    steel,
+  );
+}
+box(bucket, 0xa19886, [-0.381, -0.417, 0], [0.073, 0.022, 0.458], steel).rotation.z = -0.42;
 pin(bucket, 0.168, 0.091, 0.304, 0.049);
 
 // Barrel and piston anchors live in the parent and child joint spaces respectively.
 function hydraulic(parent, joint, from, to, radius, color) {
   const actuator = group(parent, joint.name + "Cylinder");
   const a = new T.Vector3(...from);
-  const end = new T.Vector3(...to).add(joint.position);
+  const end = new T.Vector3(...to).applyQuaternion(joint.quaternion).add(joint.position);
   const length = a.distanceTo(end);
   actuator.position.copy(a);
   actuator.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), end.sub(a).normalize());
@@ -491,10 +570,41 @@ function hydraulic(parent, joint, from, to, radius, color) {
 }
 hydraulic(pivot, boom, [0.227, -0.174, 0], [0.935, 1.237, 0], 0.064, charcoal);
 hydraulic(boom, stick, [0.901, 1.642, 0], [-0.086, 0.306, 0], 0.054, charcoal);
-hydraulic(stick, bucket, [0.252, -0.117, 0], [0.168, 0.091, 0], 0.048, charcoal);
+// Both links share an elbow pin. Their local X axes point towards it.
+const elbow = new T.Vector3(1.005, -1.692, 0);
+function linkage(name, origin, offset) {
+  const link = group(stick, name);
+  link.position.copy(origin);
+  const axis = elbow.clone().sub(origin);
+  const length = axis.length();
+  link.rotation.z = Math.atan2(axis.y, axis.x);
+  link.userData.length = length;
+  for (const side of sides) {
+    const z = offset * side;
+    rounded(link, frame, [length / 2, 0, z], [length, 0.073, 0.028], steel, 0.012);
+    for (const x of [0, length]) axle(link, x, 0, z, 0.036, 0.054, metal);
+  }
+  return link;
+}
+const rocker = linkage("Rocker", new T.Vector3(0.685, -1.744, 0), 0.142);
+pin(rocker, 0, 0, 0.343, 0.049);
+pin(rocker, rocker.userData.length, 0, 0.35, 0.048);
+linkage("BucketLink", bucket.position.clone().add(new T.Vector3(0.168, 0.091, 0)), 0.076);
+const cylinder = group(stick, "BucketCylinder");
+cylinder.position.set(0.252, -0.117, 0);
+const axis = elbow.clone().sub(cylinder.position);
+cylinder.rotation.z = Math.atan2(axis.y, axis.x);
+pin(cylinder, 0, 0, 0.213, 0.057);
+pipe(cylinder, charcoal, [0, 0, 0], [1.06, 0, 0], 0.053);
+pipe(cylinder, metal, [1.035, 0, 0], [1.088, 0, 0], 0.056);
+const piston = group(cylinder, "BucketRod");
+piston.position.x = axis.length();
+pipe(piston, chrome, [-0.98, 0, 0], [0, 0, 0], 0.028);
+axle(piston, 0, 0, 0, 0.095, 0.056, frame);
 
 // Longitudinal section. Show the start of the cable run below the bucket.
 const site = group(scene, "Ground");
+soilMat.name = "CutSoil";
 const topsoil = paint.clone();
 topsoil.name = "Verge";
 box(site, 0xbfb5ac, [0, -1.34, -0.31], [6.3, 0.28, 3.54], soilMat);
@@ -550,26 +660,45 @@ for (let i = 1; i < profile.length; i++) {
     ],
     0.938,
     1.044,
-    0x806344,
+    0x72583e,
     sand,
     0,
   );
+  // Irregular loose earth on the sloping bank; zero displacement at the cut faces.
+  function looseEarth(t, z) {
+    const px = x + t * (u - x);
+    const y0 = y + t * (v - y);
+    const envelope = Math.sin((Math.PI * (z - 0.416)) / 1.044);
+    return (
+      y0 + 0.009 + envelope * (0.045 + 0.023 * Math.sin(13 * px + z * 6) + 0.016 * Math.sin(29 * z + px * 5))
+    );
+  }
+  const slope = new T.PlaneGeometry(u - x, 1.044, Math.ceil((u - x) * 23), 24).rotateX(-Math.PI / 2);
+  const vertices = slope.attributes.position;
+  for (let n = 0; n < vertices.count; n++) {
+    const t = vertices.getX(n) / (u - x) + 0.5;
+    const z = vertices.getZ(n) + 0.938;
+    vertices.setY(n, looseEarth(t, z));
+  }
+  slope.computeVertexNormals();
+  shape(section, slope, sand, 0x76573d, [(x + u) / 2, 0, 0.938], [1, 1, 1]);
   for (let n = 0; n < Math.ceil((u - x) * 166); n++) {
     const t = random(),
-      r = 0.009 + 0.05 * random() ** 3;
+      r = 0.007 + 0.039 * random() ** 3;
+    const z = 0.46 + random() * 0.94;
     shape(
       section,
       rock,
       sand,
       n % 3 ? 0x73543c : 0x9c8263,
-      [x + t * (u - x), y + t * (v - y) + 0.005, 0.46 + random() * 0.94],
+      [x + t * (u - x), looseEarth(t, z) - 0.003, z],
       [r, r * 0.73, r * 0.91],
     ).rotation.y = n;
   }
 }
 
 box(site, 0xd4b689, [1.736, -1.166, -0.208], [2.828, 0.068, 1.248], sand);
-box(site, 0xb59973, [1.736, -1.177, 0.938], [2.828, 0.046, 1.044], sand);
+box(site, 0xbfb5ac, [1.736, -1.1725, 0.938], [2.828, 0.055, 1.044], soilMat);
 for (const z of [-0.409, -0.09, 0.229]) {
   pipe(site, 0xad4a24, [2.158, -1.025, z], [3.134, -1.025, z], 0.105, rubber);
   for (let i = 0; i < 26; i++) {
@@ -591,16 +720,16 @@ function mound(x, z) {
   return (
     Math.max(0, 1 - (z / 0.586) ** 2) *
     Math.max(0, 1 - (x / 1.56) ** 4) *
-    (0.4 + 0.093 * Math.sin(6 * x) + 0.069 * Math.cos(13 * z + 2 * x))
+    (0.19 + 0.062 * Math.sin(6 * x) + 0.037 * Math.cos(13 * z + 2 * x))
   );
 }
-for (let i = 0; i < pos.count; i++) pos.setY(i, mound(pos.getX(i), pos.getZ(i)) * (0.82 + 0.37 * random()));
+for (let i = 0; i < pos.count; i++) pos.setY(i, mound(pos.getX(i), pos.getZ(i)) * (0.935 + 0.13 * random()));
 ridge.computeVertexNormals();
-shape(site, ridge, sand, 0x805835, [1.502, 0, -1.448], [1, 1, 1]);
+shape(site, ridge, sand, 0x775942, [1.502, 0, -1.448], [1, 1, 1]);
 for (let i = 0; i < 1100; i++) {
   const x = random() * 3.04 - 1.52,
     z = random() * 1.14 - 0.57;
-  const r = 0.012 + random() ** 3 * 0.066;
+  const r = 0.007 + random() ** 3 * 0.049;
   shape(
     site,
     rock,
@@ -621,11 +750,11 @@ for (let i = 0; i < 470; i++) {
 // Plants and loose material break up the cut edge and the excavation floor.
 const blades = [],
   colors = [];
-for (let i = 0; i < 3800; i++) {
+for (let i = 0; i < 6500; i++) {
   const x = random() * 6.25 - 3.13,
     z = random() * 3.49 - 2.055;
   if (x > -0.4 || (z < 1.01 && z > -1.02)) continue;
-  const h = 0.024 + random() ** 2 * 0.099;
+  const h = 0.03 + random() ** 2 * 0.132;
   blades.push(x - 0.006, -0.007, z, x + 0.006, -0.007, z, x + 0.05 * random(), h, z + 0.04 * random());
   colors.push(0.052, 0.05, 0.018, 0.052, 0.05, 0.018, 0.19 + random() * 0.23, 0.21 + random() * 0.15, 0.06);
 }

@@ -32,9 +32,9 @@ export async function finishMaterials(doc) {
       material.setBaseColorTexture(logo).setAlphaMode("BLEND");
       continue;
     }
-    if (!["Concrete", "Verge", "Soil", "Timber", "Zinc", "Sand", "Enamel", "Ballast"].includes(name))
+    if (!["Concrete", "Verge", "Soil", "Timber", "Zinc", "Sand", "Enamel", "Ballast", "CutSoil"].includes(name))
       continue;
-    const width = name === "Ballast" || name === "Verge" ? 512 : 320;
+    const width = name === "Ballast" || name === "Verge" || name === "CutSoil" ? 512 : 320;
     const pixels = new Uint8ClampedArray(width * width * 3);
     const relief = new Float32Array(width * width);
     for (let i = 0; i < relief.length; i++) {
@@ -54,6 +54,14 @@ export async function finishMaterials(doc) {
         const moss = T.MathUtils.smoothstep(clouds + 0.24 * (grit - 0.5), 0.34, 0.66);
         const light = 0.37 + detail * 0.97;
         rgb = [(105 - 45 * moss) * light, (90 - 17 * moss) * light, (61 - 23 * moss) * light];
+      } else if (name === "CutSoil") {
+        // Fine aggregate over irregular sediment bands on the open trench face.
+        const strata = noise(u, v * 5 + clouds * .25, 8);
+        const gritLayer = ballast(u, v, clouds, grain);
+        const stone = Math.max(0, gritLayer.h - .36);
+        const value = 33 + 33 * detail + 36 * clouds + 34 * strata + 50 * stone;
+        rgb = [value * 1.06, value * .84, value * .64];
+        h = detail * .62 + stone * .6 + strata * .11;
       } else if (name === "Soil") {
         const band = noise(u, v * 3 + 0.06 * clouds, 9);
         const light = 0.18 + detail + band * 0.47;
@@ -79,6 +87,7 @@ export async function finishMaterials(doc) {
       Concrete: 0.8,
       Verge: 2.2,
       Soil: 1.75,
+      CutSoil: 1.6,
       Sand: 1.1,
     }[name];
     const normal = new T.Vector3();
