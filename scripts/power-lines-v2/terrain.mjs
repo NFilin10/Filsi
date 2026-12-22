@@ -4,13 +4,17 @@ import * as T from "three";
 export function buildVerge(parent, shape, random, paint) {
   const ground = paint.clone();
   ground.name = "Verge";
+  const tracks = (x, z) => {
+    const center = -3.2 + 0.19 * Math.sin(z * 0.29);
+    return Math.max(...[-0.48, 0.48].map((offset) => 1 - T.MathUtils.smoothstep(Math.abs(x - center - offset), 0.08, 0.32)));
+  };
   const height = (x, z) => {
     const pad = Math.max(Math.abs(x) - 2.4, Math.abs(z) - 2.4);
     const edge = Math.min(x + 5.5, 3.1 - x, 11.5 - Math.abs(z), pad);
     return (
       T.MathUtils.smoothstep(edge, 0, 0.8) *
       (0.05 + 0.035 * Math.sin(x * 3 + z) * Math.cos(1.7 * z) + 0.025 * Math.sin(z * 5.3 + x))
-    );
+    ) - 0.035 * tracks(x, z);
   };
   const top = new T.PlaneGeometry(8.6, 23, 52, 124).rotateX(-Math.PI / 2);
   const p = top.attributes.position;
@@ -28,12 +32,13 @@ export function buildVerge(parent, shape, random, paint) {
       z = random() * 22.84 - 11.42;
     const y = height(x, z);
     if (Math.abs(Math.abs(x) - 1.9) < 0.58 && Math.abs(Math.abs(z) - 1.9) < 0.58) continue;
+    if (random() < tracks(x, z) * 0.96) continue;
     const meadow = x < -2.55 || Math.abs(z) > 8.35;
     if (!meadow && random() > 0.16) continue;
     const clump = 0.5 + 0.3 * Math.cos(2.5 * x + z) + 0.2 * Math.sin(z * 4.6 - x * 1.5);
     const length = (meadow ? 0.14 : 0.05) + clump * random() * (meadow ? 0.42 : 0.09);
     base.setHex(0x303620);
-    tip.setHex(random() > 0.71 ? 0xb29b5f : 0x85924b).multiplyScalar(0.5 + random() * 0.72);
+    tip.setHex(random() > 0.71 ? 0x9b8a66 : 0x707a4e).multiplyScalar(0.5 + random() * 0.72);
     for (let j = 0; j < 4; j++) {
       const a = random() * Math.PI * 2;
       const dx = Math.cos(a),

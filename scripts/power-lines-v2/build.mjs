@@ -13,13 +13,11 @@ import {
   soilMat,
   sand,
   concrete,
-  timber,
   rubber,
   zinc,
   iron,
   dark,
   silver,
-  orange,
   black,
   random,
   group,
@@ -162,8 +160,8 @@ for (const side of sides)
     beam(chain, zinc, [reach, y - 0.08, 0], [reach, y - 1.6, 0], 0.055, rod);
     for (let i = 0; i < 8; i++) {
       const h = y - 0.31 - i * 0.145;
-      shape(chain, disc, glass, 0x428c87, [reach, h, 0], [1, 1, 1]);
-      shape(chain, rod, glass, 0x91cabc, [reach, h - 0.034, 0], [0.191, 0.011, 0.191]);
+      shape(chain, disc, glass, 0x50736a, [reach, h, 0], [1, 1, 1]);
+      shape(chain, rod, glass, 0x729289, [reach, h - 0.034, 0], [0.191, 0.011, 0.191]);
       shape(chain, rod, steel, iron, [reach, h + 0.05, 0], [0.079, 0.062, 0.079]);
     }
     const conductor = group(chain, "Phase conductor", [side * 0.86, 0.52, 0], 0, 0.42);
@@ -198,9 +196,8 @@ for (const side of sides)
 // A longitudinal section through the duct bank. Leave the near end exposed.
 const soil = group(scene, "Subsoil", [0, -1.85, 0], 0.29, 0.91);
 const surface = group(scene, "Verge");
-rounded(soil, 0x303940, [0, -2.015, 0], [11, 0.27, 23], steel, 0.06);
 box(soil, 0xcac0b4, [0, -1.65, 0], [11, 0.45, 23], soilMat);
-box(soil, 0xe7d2ab, [4.3, -1.33, 0], [2.4, 0.2, 23], sand);
+box(soil, 0xb6a084, [4.3, -1.33, 0], [2.4, 0.2, 23], sand);
 box(surface, 0xffffff, [-1.2, -0.89, 0], [8.6, 1.07, 23], soilMat);
 box(surface, 0x94867c, [-1.2, -0.18, 0], [8.6, 0.36, 23], soilMat);
 buildVerge(surface, shape, random, paint);
@@ -215,12 +212,12 @@ for (let i = 0; i < 290; i++) {
 for (let n = 0; n < 3; n++) {
   const x = 3.56 + n * 0.73;
   const duct = group(scene, "Cable duct", [1 + n * 0.34, -0.53, 0], 0.28 + n * 0.07, 0.88 + n * 0.05);
-  beam(duct, orange, [x, -0.96, -11.5], [x, -0.96, 9.3 - n * 0.46], 0.244, rod, rubber);
+  beam(duct, 0x884530, [x, -0.96, -11.5], [x, -0.96, 9.3 - n * 0.46], 0.244, rod, rubber);
   for (let i = -10; i < 9; i += 3)
     beam(duct, 0x84331c, [x, -0.96, i], [x, -0.96, i + 0.17], 0.272, rod, paint);
   for (let j = 0; j < 117; j++) {
     const z = 9.3 - n * 0.46 - j * 0.175;
-    beam(duct, 0xae4119, [x, -0.96, z], [x, -0.96, z - 0.07], 0.254, rod, rubber);
+    beam(duct, 0x93492e, [x, -0.96, z], [x, -0.96, z - 0.07], 0.254, rod, rubber);
   }
   const cable = group(duct, "Cable core", [0, 0, 0.66], 0.52, 1);
   for (const [color, radius, start, end] of [
@@ -234,7 +231,7 @@ for (let n = 0; n < 3; n++) {
     const a = (j * Math.PI) / 6;
     const dx = Math.cos(a) * 0.086,
       dy = Math.sin(a) * 0.086;
-    beam(cable, 0xec9758, [x + dx, -0.96 + dy, 10.62], [x + dx, -0.96 + dy, 11.28], 0.022, rod, steel);
+    beam(cable, 0xb7784d, [x + dx, -0.96 + dy, 10.62], [x + dx, -0.96 + dy, 11.28], 0.022, rod, steel);
   }
 }
 const cover = group(scene, "Duct covers", [1.4, 1.35, -0.3], 0.09, 0.68);
@@ -248,47 +245,7 @@ for (let i = 0; i < 5; i++) {
   }
 }
 
-// Timber cable reel and field cabinet on opposite sides of the footing.
-const reel = group(surface, "Cable drum");
-reel.position.set(0.55, 1.08, 6.45);
-reel.rotation.z = Math.PI / 2;
-for (const side of sides) {
-  shape(reel, new T.CylinderGeometry(1, 1, 1, 48), timber, 0xffffff, [0, side * 0.77, 0], [1.08, 0.12, 1.08]);
-  shape(reel, rod, steel, iron, [0, side * 0.85, 0], [0.29, 0.047, 0.29]);
-  shape(reel, rod, paint, black, [0, side * 0.88, 0], [0.13, 0.02, 0.13]);
-  for (let i = 0; i < 10; i++) {
-    const a = (i * Math.PI) / 5;
-    shape(
-      reel,
-      nut,
-      steel,
-      dark,
-      [Math.cos(a) * 0.74, side * 0.842, Math.sin(a) * 0.74],
-      [0.043, 0.05, 0.043],
-    );
-  }
-  for (let i = -4; i <= 4; i++) {
-    box(
-      reel,
-      0x48382a,
-      [0, side * 0.831, i * 0.22],
-      [2 * Math.sqrt(1.08 ** 2 - (i * 0.22) ** 2), 0.009, 0.013],
-    );
-  }
-}
-shape(reel, rod, paint, black, [0, 0, 0], [0.81, 1.45, 0.81]);
-for (let i = -6; i <= 6; i++) {
-  const ring = shape(
-    reel,
-    new T.TorusGeometry(0.83, 0.054, 8, 36),
-    paint,
-    dark,
-    [0, i * 0.108, 0],
-    [1, 1, 1],
-  );
-  ring.rotation.x = Math.PI / 2;
-}
-
+// Distribution cabinet at the edge of the service track.
 const cabinet = group(surface, "Distribution cabinet");
 cabinet.position.set(1.45, 0, -6.8);
 box(cabinet, dark, [0, 0.2, 0], [1.09, 0.4, 2.32]);
@@ -311,4 +268,4 @@ warning(cabinet, 0.56, 1.53, 0.54);
 box(tower, iron, [1.52, 2.7, 0], [0.055, 0.79, 0.78], steel);
 warning(tower, 1.56, 2.7, 0);
 
-await exportModel("power-lines-v2.glb");
+await exportModel("power-lines-v3.glb");

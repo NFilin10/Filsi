@@ -137,6 +137,18 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
     sun.shadow.normalBias = .009;
     rim.intensity = .87;
   }
+  if (animation === "powerLines") {
+    scene.environmentIntensity = .43;
+    sky.color.setHex(0xe4ecf7);
+    sky.groundColor.setHex(0x7d776a);
+    sky.intensity = .75;
+    sun.color.setHex(0xfff0da);
+    sun.position.set(-18, 30, 12);
+    sun.intensity = 2.45;
+    sun.shadow.radius = 2;
+    sun.shadow.normalBias = .012;
+    rim.intensity = .72;
+  }
   scene.add(sun, rim, sky);
 
   const footprint = new T.Box3().setFromObject(model).getSize(new T.Vector3());
