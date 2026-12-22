@@ -13,13 +13,14 @@ export const company = {
   postcode: "11216",
 };
 
+export const servicesPath = "/teenused";
 export const aboutPath = "/meist";
 export const contactPath = "/kontakt";
 export const projectsPath = "/projektid";
 export const inquiryLink = `mailto:${company.email}?subject=Hinnap%C3%A4ring`;
 
 export const navigation = [
-  { href: "/#teenused", label: "Teenused" },
+  { href: servicesPath, label: "Teenused" },
   { href: projectsPath, label: "Projektid" },
   { href: aboutPath, label: "Ettevõttest" },
   { href: contactPath, label: "Kontakt" },

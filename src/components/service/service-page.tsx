@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company } from "@/content/company";
+import { company, servicesPath } from "@/content/company";
 import { homeUrl, siteUrl } from "@/content/seo";
 import { ArrowDown, ArrowUpRight, ChevronRight } from "lucide-react";
 import Link from "next/link";
@@ -49,7 +49,7 @@ export function ServicePage({ service }: { service: Service }) {
         <section className={styles.intro}>
           <nav aria-label="Asukoht veebilehel">
             <Link href="/">Avaleht</Link><ChevronRight size={14} aria-hidden="true" />
-            <Link href="/#teenused">Teenused</Link>
+            <Link href={servicesPath}>Teenused</Link>
           </nav>
           <div>
             <h1>{title}</h1>

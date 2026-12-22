@@ -3,7 +3,7 @@ import { powerLines } from "../content/power-lines";
 import { contactNetwork } from "../content/contact-network";
 import type { MetadataRoute } from "next";
 import { projectPath, projects } from "../content/projects";
-import { aboutUrl, contactUrl, homeUrl, projectsUrl, siteUrl } from "../content/seo";
+import { aboutUrl, contactUrl, homeUrl, projectsUrl, servicesUrl, siteUrl } from "../content/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: aboutUrl },
     { url: contactUrl },
     { url: projectsUrl },
+    { url: servicesUrl },
     { url: new URL(powerLines.path, siteUrl).href },
     { url: new URL(contactNetwork.path, siteUrl).href },
     { url: new URL(substation.path, siteUrl).href },
