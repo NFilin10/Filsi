@@ -1,3 +1,4 @@
+import { interior } from "../content/interior";
 import { excavation } from "../content/excavation";
 import { design } from "../content/design";
 import { substation } from "../content/substation";
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: contactUrl },
     { url: projectsUrl },
     { url: servicesUrl },
+    { url: new URL(interior.path, siteUrl).href },
     { url: new URL(excavation.path, siteUrl).href },
     { url: new URL(design.path, siteUrl).href },
     { url: new URL(powerLines.path, siteUrl).href },
