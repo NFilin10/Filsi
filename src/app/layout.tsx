@@ -11,7 +11,7 @@ export const metadata: Metadata = { metadataBase: siteUrl };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="et">
+    <html lang="et" data-scroll-behavior="smooth">
       <body id="algus">
         <a className="skip-link" href="#sisu">Liigu põhisisu juurde</a>
         <SiteHeader />
