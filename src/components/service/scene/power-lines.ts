@@ -1,22 +1,11 @@
-import { MathUtils, Vector3, type Object3D } from "three";
+import { MathUtils, type Object3D } from "three";
+import { assemblyMotion } from "./assembly";
 
 export function powerLines(root: Object3D) {
-  const motions: ((spread: number) => void)[] = [];
-  root.traverse((part) => {
-    const motion = part.userData.motion;
-    if (!motion) return;
-    const origin = part.position.clone();
-    const offset = new Vector3().fromArray(motion.travel);
-    motions.push((spread) => {
-      const t = MathUtils.smoothstep(spread, motion.start, motion.end);
-      part.position.copy(origin).addScaledVector(offset, t);
-    });
-  });
-
+  const pose = assemblyMotion(root);
   return (progress: number) => {
     const { smoothstep } = MathUtils;
-    const spread = smoothstep(progress, .08, .5) * (1 - smoothstep(progress, .57, .95));
-    for (const apply of motions) apply(spread);
+    const spread = pose(progress);
     return {
       yaw: .82 - .38 * spread + .25 * smoothstep(progress, .5, 1),
       pitch: .38 - .16 * spread + .08 * smoothstep(progress, .55, 1),

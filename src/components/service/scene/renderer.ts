@@ -4,8 +4,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { contactNetwork } from "./contact-network";
 import { powerLines } from "./power-lines";
+import { substation } from "./substation";
 
-const animations = { contactNetwork, powerLines };
+const animations = { contactNetwork, powerLines, substation };
 export type AnimationName = keyof typeof animations;
 
 function batchParts(model: T.Object3D, scene: T.Scene) {
@@ -104,7 +105,7 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   scene.environmentIntensity = .62;
   const sun = new T.DirectionalLight(0xffebce, 2.38);
   sun.position.set(-8, 12, 7);
-  if (animation === "powerLines") {
+  if (animation === "powerLines" || animation === "substation") {
     webgl.shadowMap.enabled = true;
     webgl.shadowMap.type = T.PCFShadowMap;
     sun.castShadow = true;
