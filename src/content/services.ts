@@ -1,3 +1,4 @@
+import { excavation } from "./excavation";
 import { design } from "./design";
 import { substation } from "./substation";
 import { powerLines } from "./power-lines";
@@ -31,6 +32,6 @@ export const otherServices = [
   { title: "Hoonete elektritööd", description: "Paigaldame juhtmestikku, valgusteid, pistikupesi ja lüliteid." },
   { title: design.title, href: design.path, description: "Kavandame elektripaigaldisi ning koostame tehnilised joonised ja dokumentatsiooni." },
   { title: "Käit ja hooldus", description: "Jälgime elektripaigaldiste seisukorda, hooldame seadmeid ja kõrvaldame rikkeid." },
-  { title: "Kaevetööd", description: "Kaevame kaablikraave, paigaldame kaitsetorusid ja taastame kaevetööde järel pinnase." },
+  { title: excavation.title, href: excavation.path, description: "Kaevame kaablikraave, paigaldame kaitsetorusid ja taastame kaevetööde järel pinnase." },
   { title: "Ehitustööd", description: "Teeme elektritaristu rajamisega seotud ehitustöid." },
 ];
