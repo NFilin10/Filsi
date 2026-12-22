@@ -16,6 +16,7 @@ export type ServiceScene = {
 export function ServiceStory({ scene, children }: { scene: ServiceScene; children: ReactNode }) {
   const story = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const photo = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -56,7 +57,8 @@ export function ServiceStory({ scene, children }: { scene: ServiceScene; childre
           },
         });
         timeline.to(frame, { progress: 1, duration: 1, ease: "none", onUpdate: () => render(frame.progress) }, 0)
-          .to([stage.current, stage.current!.nextElementSibling], { opacity: 0, duration: .1, ease: "sine.inOut" }, .9)
+          .to(content.current, { opacity: 0, duration: .05, ease: "sine.inOut" }, .89)
+          .to(surface.parentElement, { opacity: 0, duration: .1, ease: "sine.inOut" }, .9)
           .fromTo(photo.current, { opacity: 0, scale: .94 }, { opacity: 1, scale: 1, duration: .1, ease: "sine.inOut" }, .9);
         signal.addEventListener("abort", () => {
           timeline.scrollTrigger?.kill();
@@ -85,7 +87,7 @@ export function ServiceStory({ scene, children }: { scene: ServiceScene; childre
           <canvas ref={canvas} />
         </div>
       </div>
-      <div className={`site-width ${styles.content}`}>{children}</div>
+      <div ref={content} className={`site-width ${styles.content}`}>{children}</div>
       <div className={styles.photo} ref={photo}>
         <Image src={scene.photo} alt={scene.alt} width={846} height={634} loading="eager" unoptimized />
       </div>
