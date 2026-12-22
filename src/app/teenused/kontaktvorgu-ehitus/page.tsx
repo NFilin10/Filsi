@@ -1,36 +1,8 @@
-import type { Metadata } from "next";
-import { ServicePage } from "@/components/service/service-page";
-import { contactNetwork as service } from "@/content/contact-network";
-import { company } from "@/content/company";
-import { homeUrl, siteUrl } from "@/content/seo";
+import { ServicePage, serviceMetadata } from "@/components/service/service-page";
+import { contactNetwork } from "@/content/contact-network";
 
-const url = new URL(service.path, siteUrl).href;
-const title = "Raudtee kontaktvõrgu ehitus, hooldus ja remont | Filsi OÜ";
-const description = service.intro;
-
-export const metadata: Metadata = {
-  title, description,
-  alternates: { canonical: url },
-  openGraph: {
-    title, description, url, locale: "et_EE", siteName: company.name, type: "website",
-    images: [service.socialImage],
-  },
-  twitter: { card: "summary_large_image", title, description, images: [service.socialImage.url] },
-};
-
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: service.title, description, url,
-  serviceType: service.works.map((work) => work.title),
-  provider: { "@type": "Electrician", "@id": `${homeUrl}#filsi`, name: company.name, url: homeUrl },
-};
+export const metadata = serviceMetadata(contactNetwork, "Raudtee kontaktvõrgu ehitus, hooldus ja remont | Filsi OÜ");
 
 export default function ContactNetworkPage() {
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <ServicePage service={service} />
-    </>
-  );
+  return <ServicePage service={contactNetwork} />;
 }

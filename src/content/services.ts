@@ -1,8 +1,10 @@
+import { powerLines } from "./power-lines";
 import { contactNetwork } from "./contact-network";
 
 export const mainServices = [
   {
-    title: "Välisvõrkude ehitus",
+    title: powerLines.title,
+    href: powerLines.path,
     image: "/media/power-lines.webp",
     alt: "Elektriliini mastid metsa servas",
     description: "Paigaldame õhu- ja maakaableid, maste ja poste. Remondime ja hooldame ka olemasolevaid välisvõrke.",
