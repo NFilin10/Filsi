@@ -1,15 +1,6 @@
-import { MathUtils, Mesh, MeshBasicMaterial, Vector3, type Object3D } from "three";
+import { MathUtils, Vector3, type Object3D } from "three";
 
 export function excavation(root: Object3D) {
-  // Keep the original transparent ink colours under the warm work-site lighting.
-  root.traverse((part) => {
-    if (!(part instanceof Mesh) || part.material.name !== "Filsi") return;
-    const decal = part.material;
-    part.material = new MeshBasicMaterial({ map: decal.map, transparent: true, toneMapped: false });
-    part.castShadow = false;
-    decal.dispose();
-  });
-
   const bucket = root.getObjectByName("Bucket")!;
   const rocker = root.getObjectByName("Rocker")!;
   const link = root.getObjectByName("BucketLink")!;

@@ -4,13 +4,14 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { contactNetwork } from "./contact-network";
 import { powerLines } from "./power-lines";
+import { construction } from "./construction";
 import { maintenance } from "./maintenance";
 import { interior } from "./interior";
 import { excavation } from "./excavation";
 import { drawDesign } from "./design";
 import { substation } from "./substation";
 
-const animations = { contactNetwork, excavation, interior, maintenance, powerLines, substation };
+const animations = { construction, contactNetwork, excavation, interior, maintenance, powerLines, substation };
 export type AnimationName = keyof typeof animations | "design";
 
 function batchParts(model: T.Object3D, scene: T.Scene) {
@@ -98,7 +99,7 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   const webgl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   signal.addEventListener("abort", () => webgl.dispose(), { once: true });
   // Supersample thin drafting lines and radiator fins on standard-density displays.
-  const fineDetail = ["substation", "design", "excavation", "interior", "maintenance"].includes(animation);
+  const fineDetail = ["construction", "substation", "design", "excavation", "interior", "maintenance"].includes(animation);
   const pixelRatio = fineDetail ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
   webgl.setPixelRatio(pixelRatio);
   webgl.toneMapping = T.ACESFilmicToneMapping;
@@ -204,6 +205,26 @@ function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof a
     rim.intensity = 1.85;
     sky.intensity = .72;
   }
+  if (animation === "construction") {
+    scene.environmentIntensity = .39;
+    sun.position.set(7, 13, 9);
+    sun.intensity = 2.85;
+    sun.shadow.radius = 2;
+    sun.shadow.normalBias = .008;
+    Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, far: 30 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sky.intensity = .75;
+    rim.intensity = 1.15;
+  }
+  // Keep the original transparent ink colours under the warm work-site lighting.
+  model.traverse((part) => {
+    if (!(part instanceof T.Mesh) || part.material.name !== "Filsi") return;
+    const decal = part.material;
+    part.material = new T.MeshBasicMaterial({ map: decal.map, transparent: true, toneMapped: false });
+    part.castShadow = false;
+    decal.dispose();
+  });
+
   scene.add(sun, rim, sky);
 
   const footprint = new T.Box3().setFromObject(model).getSize(new T.Vector3());
