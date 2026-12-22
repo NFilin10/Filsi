@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: url },
   openGraph: {
     title, description, url, locale: "et_EE", siteName: company.name, type: "website",
-    images: [{ url: service.scene.photo, alt: service.scene.alt }],
+    images: [service.socialImage],
   },
-  twitter: { card: "summary_large_image", title, description, images: [service.scene.photo] },
+  twitter: { card: "summary_large_image", title, description, images: [service.socialImage.url] },
 };
 
 const schema = {

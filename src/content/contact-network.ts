@@ -16,7 +16,9 @@ export const contactNetwork = {
     animation: "contactNetwork",
     model: "/media/services/railway.glb",
     preview: "/media/services/railway-preview.webp",
-    photo: "/media/services/railway.jpg",
+  },
+  socialImage: {
+    url: "/media/services/railway.jpg",
     alt: "Kontaktvõrgu mastid ja juhtmed raudtee kohal",
   },
 } as const;
