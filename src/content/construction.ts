@@ -27,12 +27,12 @@ export const construction = {
   },
   inquiry: "Kirjutage, kus objekt asub, kui kaugel on ehitus ja millised tööd on veel teha. Kui seade on juba välja valitud, lisage võimalusel selle mõõdud ja paigaldusjoonis.",
   scene: {
-    animation: "construction",
-    model: "/media/services/construction.glb",
-    preview: "/media/services/construction-preview.webp",
+    animation: "house",
+    model: "/media/services/house.glb",
+    preview: "/media/services/house-preview.webp",
   },
   socialImage: {
-    url: "/media/services/construction-preview.webp",
-    alt: "Sildkraana tõstab jaotuskilbi sektsiooni tööstushoones ettevalmistatud alusele",
+    url: "/media/services/house-preview.webp",
+    alt: "Ehitusjärgus kahekorruseline plokkmaja, puidust katusefermid ja tellingud",
   },
 } as const;
