@@ -112,9 +112,13 @@ export default function ServicesPage() {
             <p>Neid töid saab tellida eraldi või koos elektritaristu ehitusega.</p>
           </div>
           <dl>
-            {otherServices.map(({ title, description }) => (
+            {otherServices.map(({ title, description, href }) => (
               <div key={title}>
-                <dt>{title}</dt>
+                <dt>{href ? (
+                  <Link href={href} className="inline-flex items-center gap-2 text-blue hover:underline">
+                    {title} <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                ) : title}</dt>
                 <dd>{description}</dd>
               </div>
             ))}

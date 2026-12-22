@@ -35,11 +35,15 @@ export function Services() {
       <div className="additional-services">
         <h3>Muud elektri- ja ehitustööd</h3>
         <dl>
-          {otherServices.map(({ title, description }, index) => {
+          {otherServices.map(({ title, description, href }, index) => {
             const Icon = serviceIcons[index];
             return (
               <div key={title} className="additional-service">
-                <dt><Icon size={20} aria-hidden="true" />{title}</dt>
+                <dt><Icon size={20} aria-hidden="true" />{href ? (
+                  <Link href={href} className="inline-flex items-center gap-2 text-blue hover:underline">
+                    {title} <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                ) : title}</dt>
                 <dd>{description}</dd>
               </div>
             );
