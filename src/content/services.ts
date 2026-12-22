@@ -1,3 +1,4 @@
+import { maintenance } from "./maintenance";
 import { interior } from "./interior";
 import { excavation } from "./excavation";
 import { design } from "./design";
@@ -32,7 +33,7 @@ export const mainServices = [
 export const otherServices = [
   { title: interior.title, href: interior.path, description: "Paigaldame hoonetesse juhtmestikku, valgusteid, pistikupesi ja lüliteid." },
   { title: design.title, href: design.path, description: "Kavandame elektripaigaldisi ning koostame tehnilised joonised ja dokumentatsiooni." },
-  { title: "Käit ja hooldus", description: "Jälgime elektripaigaldiste seisukorda, hooldame seadmeid ja kõrvaldame rikkeid." },
+  { title: maintenance.title, href: maintenance.path, description: "Jälgime elektripaigaldiste seisukorda, hooldame seadmeid ja kõrvaldame rikkeid." },
   { title: excavation.title, href: excavation.path, description: "Kaevame kaablikraave, paigaldame kaitsetorusid ja taastame kaevetööde järel pinnase." },
   { title: "Ehitustööd", description: "Teeme elektritaristu rajamisega seotud ehitustöid." },
 ];
