@@ -1,0 +1,153 @@
+import * as T from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { contactNetwork } from "./contact-network";
+
+const animations = { contactNetwork };
+export type AnimationName = keyof typeof animations;
+
+function batchParts(model: T.Object3D, scene: T.Scene) {
+  const groups = new Map<string, T.Mesh[]>();
+  const batches: { draw: T.InstancedMesh; parts: T.Mesh[] }[] = [];
+  const meshes: T.Mesh[] = [];
+  model.updateMatrixWorld(true);
+  model.traverse((mesh) => {
+    if (!(mesh instanceof T.Mesh)) return;
+    mesh.geometry.computeBoundingBox();
+    meshes.push(mesh);
+    if (mesh.matrixWorld.determinant() < 0 || Array.isArray(mesh.material)) return;
+    const key = mesh.geometry.uuid + mesh.material.uuid;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(mesh);
+  });
+  for (const parts of groups.values()) {
+    if (parts.length < 3) continue;
+    const draw = new T.InstancedMesh(parts[0].geometry, parts[0].material, parts.length);
+    draw.frustumCulled = false;
+    draw.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    for (const part of parts) part.visible = false;
+    scene.add(draw);
+    batches.push({ draw, parts });
+  }
+
+  // Fit projected bounds, including the raised wires, at any viewport ratio.
+  const transform = new T.Matrix4();
+  const bounds = new T.Box3();
+  const box = new T.Box3();
+  return (camera: T.PerspectiveCamera) => {
+    model.updateMatrixWorld(true);
+    for (const { draw, parts } of batches) {
+      parts.forEach((part, i) => draw.setMatrixAt(i, part.matrixWorld));
+      draw.instanceMatrix.needsUpdate = true;
+    }
+    camera.zoom = 1;
+    camera.clearViewOffset();
+    camera.updateMatrixWorld();
+    transform.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    bounds.makeEmpty();
+    const matrix = new T.Matrix4();
+    for (const mesh of meshes) {
+      matrix.multiplyMatrices(transform, mesh.matrixWorld);
+      bounds.union(box.copy(mesh.geometry.boundingBox!).applyMatrix4(matrix));
+    }
+    const size = bounds.getSize(new T.Vector3());
+    const center = bounds.getCenter(new T.Vector3());
+    camera.zoom = 1.9 / Math.max(size.x, size.y);
+    camera.setViewOffset(camera.aspect, 1, center.x * camera.zoom * camera.aspect / 2, -center.y * camera.zoom / 2, camera.aspect, 1);
+  };
+}
+
+function disposeModel(scene: T.Object3D) {
+  const resources = new Set<T.BufferGeometry | T.Material | T.Texture | T.InstancedMesh>();
+  scene.traverse((node) => {
+    if (!(node instanceof T.Mesh)) return;
+    if (node instanceof T.InstancedMesh) resources.add(node);
+    resources.add(node.geometry);
+    for (const material of [node.material].flat()) {
+      resources.add(material);
+      for (const value of Object.values(material)) {
+        if (value instanceof T.Texture) resources.add(value);
+      }
+    }
+  });
+  for (const resource of resources) {
+    resource.dispose();
+    if (resource instanceof T.Texture && resource.image instanceof ImageBitmap) resource.image.close();
+  }
+}
+
+export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, animation: AnimationName, signal: AbortSignal) {
+  const response = await fetch(modelUrl, { signal });
+  if (!response.ok) throw new Error("GLB unavailable");
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const { scene: model } = await loader.parseAsync(await response.arrayBuffer(), "");
+  const scene = new T.Scene();
+  scene.add(model);
+  if (signal.aborted) {
+    disposeModel(scene);
+    return;
+  }
+  let renderer: T.WebGLRenderer | undefined;
+  let environment: T.WebGLRenderTarget | undefined;
+  let observer: ResizeObserver | undefined;
+  signal.addEventListener("abort", () => {
+    observer?.disconnect();
+    disposeModel(scene);
+    environment?.dispose();
+    renderer?.dispose();
+  }, { once: true });
+
+  const webgl = renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  webgl.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  webgl.toneMapping = T.ACESFilmicToneMapping;
+  const studio = new RoomEnvironment();
+  const generator = new T.PMREMGenerator(webgl);
+  environment = generator.fromScene(studio, .04);
+  studio.dispose();
+  generator.dispose();
+  scene.environment = environment.texture;
+  scene.environmentIntensity = .62;
+  const sun = new T.DirectionalLight(0xffebce, 2.38);
+  sun.position.set(-8, 12, 7);
+  const rim = new T.DirectionalLight(0xc5eaff, 2.15);
+  rim.position.set(6, 5, -7);
+  scene.add(sun, rim, new T.HemisphereLight(0xf4fcff, 0x82919c, .51));
+
+  const footprint = new T.Box3().setFromObject(model).getSize(new T.Vector3());
+  const mask = document.createElement("canvas");
+  mask.width = mask.height = 128;
+  const ctx = mask.getContext("2d")!;
+  ctx.filter = "blur(8px)";
+  ctx.fillRect(14, 14, 100, 100);
+  const shadow = new T.Mesh(new T.PlaneGeometry(footprint.x * 1.3, footprint.z * 1.3),
+    new T.MeshBasicMaterial({ map: new T.CanvasTexture(mask), transparent: true, opacity: .48, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2;
+  scene.add(shadow);
+
+  const camera = new T.PerspectiveCamera(26, 1, .1, 240);
+  const pose = animations[animation](model);
+  const fit = batchParts(model, scene);
+  let current = -1;
+  function render(progress: number, resize = false) {
+    if (current === progress && !resize) return;
+    current = progress;
+    const { yaw, pitch, distance, shadowY } = pose(progress);
+    shadow.position.y = shadowY;
+    camera.position.setFromSphericalCoords(distance, Math.PI / 2 - pitch, yaw);
+    camera.lookAt(0, 0, 0);
+    fit(camera);
+    webgl.render(scene, camera);
+  }
+  function resize() {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    if (!width || !height) return;
+    camera.aspect = width / height;
+    webgl.setSize(width, height, false);
+    render(Math.max(0, current), true);
+  }
+  observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  resize();
+  return render;
+}
