@@ -3,8 +3,9 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { contactNetwork } from "./contact-network";
+import { powerLines } from "./power-lines";
 
-const animations = { contactNetwork };
+const animations = { contactNetwork, powerLines };
 export type AnimationName = keyof typeof animations;
 
 function batchParts(model: T.Object3D, scene: T.Scene) {
@@ -103,6 +104,21 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   scene.environmentIntensity = .62;
   const sun = new T.DirectionalLight(0xffebce, 2.38);
   sun.position.set(-8, 12, 7);
+  if (animation === "powerLines") {
+    webgl.shadowMap.enabled = true;
+    webgl.shadowMap.type = T.PCFShadowMap;
+    sun.castShadow = true;
+    sun.position.set(-14, 36, 12);
+    sun.shadow.mapSize.setScalar(canvas.clientWidth < 600 ? 1024 : 2048);
+    Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, far: 68 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias = .025;
+    sun.shadow.bias = -.00025;
+    model.traverse((part) => {
+      if (part instanceof T.Mesh) part.castShadow = part.receiveShadow = true;
+    });
+    signal.addEventListener("abort", () => sun.shadow.dispose(), { once: true });
+  }
   const rim = new T.DirectionalLight(0xc5eaff, 2.15);
   rim.position.set(6, 5, -7);
   scene.add(sun, rim, new T.HemisphereLight(0xf4fcff, 0x82919c, .51));
