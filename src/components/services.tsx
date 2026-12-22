@@ -23,11 +23,9 @@ export function Services() {
             </div>
             <div className="service-copy">
               <h3>
-                {service.href ? (
-                  <Link href={service.href}>
-                    {service.title} <ArrowRight size={20} aria-hidden="true" />
-                  </Link>
-                ) : service.title}
+                <Link href={service.href}>
+                  {service.title} <ArrowRight size={20} aria-hidden="true" />
+                </Link>
               </h3>
               <p>{service.description}</p>
             </div>

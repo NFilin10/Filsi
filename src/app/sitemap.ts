@@ -1,3 +1,4 @@
+import { substation } from "../content/substation";
 import { powerLines } from "../content/power-lines";
 import { contactNetwork } from "../content/contact-network";
 import type { MetadataRoute } from "next";
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: projectsUrl },
     { url: new URL(powerLines.path, siteUrl).href },
     { url: new URL(contactNetwork.path, siteUrl).href },
+    { url: new URL(substation.path, siteUrl).href },
     ...projects.map(({ slug }) => ({ url: new URL(projectPath(slug), siteUrl).href })),
   ];
 }

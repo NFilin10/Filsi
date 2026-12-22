@@ -1,3 +1,4 @@
+import { substation } from "./substation";
 import { powerLines } from "./power-lines";
 import { contactNetwork } from "./contact-network";
 
@@ -17,7 +18,8 @@ export const mainServices = [
     description: "Ehitame elektriraudtee kontaktliine ning teeme olemasoleva kontaktvõrgu remondi- ja hooldustöid.",
   },
   {
-    title: "Alajaamade ehitus",
+    title: substation.title,
+    href: substation.path,
     image: "/media/substation.webp",
     alt: "Trafo ja isolaatorid välialajaamas",
     description: "Rajame alajaamu, ühendame kaablid ning seadistame ja katsetame paigaldatud seadmeid.",
