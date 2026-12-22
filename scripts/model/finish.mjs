@@ -1,3 +1,4 @@
+import { ballast, enamel } from "./surfaces.mjs";
 import sharp from "sharp";
 import * as T from "three";
 import { MeshBVH } from "three-mesh-bvh";
@@ -24,8 +25,9 @@ function noise(u, v, n) {
 export async function finishMaterials(doc) {
   for (const material of doc.getRoot().listMaterials()) {
     const name = material.getName();
-    if (!["Concrete", "Verge", "Soil", "Timber", "Zinc", "Sand"].includes(name)) continue;
-    const width = name === "Verge" ? 512 : 320;
+    if (!["Concrete", "Verge", "Soil", "Timber", "Zinc", "Sand", "Enamel", "Ballast"].includes(name))
+      continue;
+    const width = name === "Ballast" || name === "Verge" ? 512 : 320;
     const pixels = new Uint8ClampedArray(width * width * 3);
     const relief = new Float32Array(width * width);
     for (let i = 0; i < relief.length; i++) {
@@ -37,7 +39,11 @@ export async function finishMaterials(doc) {
       const detail = clouds * 0.38 + grain * 0.32 + grit * 0.3;
       let rgb,
         h = detail;
-      if (name === "Verge") {
+      if (name === "Ballast") {
+        ({ rgb, h } = ballast(u, v, clouds, grain));
+      } else if (name === "Enamel") {
+        ({ rgb, h } = enamel(u, v, noise, clouds, grain));
+      } else if (name === "Verge") {
         const moss = T.MathUtils.smoothstep(clouds + 0.24 * (grit - 0.5), 0.34, 0.66);
         const light = 0.37 + detail * 0.97;
         rgb = [(105 - 45 * moss) * light, (90 - 17 * moss) * light, (61 - 23 * moss) * light];
@@ -58,7 +64,16 @@ export async function finishMaterials(doc) {
       relief[i] = h;
     }
     const normals = new Uint8ClampedArray(pixels.length);
-    const intensity = { Zinc: 0.28, Timber: 0.64, Concrete: 0.8, Verge: 2.2, Soil: 1.75, Sand: 1.1 }[name];
+    const intensity = {
+      Ballast: 2.4,
+      Enamel: 0.48,
+      Zinc: 0.28,
+      Timber: 0.64,
+      Concrete: 0.8,
+      Verge: 2.2,
+      Soil: 1.75,
+      Sand: 1.1,
+    }[name];
     const normal = new T.Vector3();
     for (let i = 0; i < relief.length; i++) {
       const dx = relief[i] - relief[i % width === width - 1 ? i - width + 1 : i + 1];

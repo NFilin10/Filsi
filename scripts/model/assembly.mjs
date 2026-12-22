@@ -116,11 +116,15 @@ function bake(parent) {
       const x = pos.getX(i),
         y = pos.getY(i),
         z = pos.getZ(i);
-      if (mat === "Timber") uv.setXY(i, x / 2.5, z / 2.5);
+      if (mat === "Ballast" && Math.abs(geometry.attributes.normal.getY(i)) < 0.5)
+        uv.setXY(i, (x + z) / 3.5, y / 3.5);
+      else if (mat === "Enamel") uv.setXY(i, (x + z) / 2.5, (y + z * 0.2) / 2.5);
+      else if (mat === "Ballast") uv.setXY(i, x / 3.5, z / 3.5);
+      else if (mat === "Timber") uv.setXY(i, x / 2.5, z / 2.5);
       else if (mat === "Soil") uv.setXY(i, (x + z) / tile, y / tile);
       else uv.setXY(i, (x + y * 0.52) / tile, (z + y * 0.77) / tile);
     }
-    if (["Zinc", "Concrete", "Soil", "Sand", "Timber", "Verge"].includes(mat))
+    if (["Zinc", "Concrete", "Soil", "Sand", "Timber", "Verge", "Ballast", "Enamel"].includes(mat))
       geometry.setAttribute("uv", uv);
     else geometry.deleteAttribute("uv");
     const count = geometry.attributes.position.count;
