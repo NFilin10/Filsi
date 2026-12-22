@@ -93,7 +93,9 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   signal.addEventListener("abort", () => disposeModel(scene), { once: true });
   const webgl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   signal.addEventListener("abort", () => webgl.dispose(), { once: true });
-  webgl.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  // Supersample closely spaced radiator fins on standard-density displays.
+  const pixelRatio = animation === "substation" ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
+  webgl.setPixelRatio(pixelRatio);
   webgl.toneMapping = T.ACESFilmicToneMapping;
   const studio = new RoomEnvironment();
   const generator = new T.PMREMGenerator(webgl);
@@ -122,7 +124,20 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   }
   const rim = new T.DirectionalLight(0xc5eaff, 2.15);
   rim.position.set(6, 5, -7);
-  scene.add(sun, rim, new T.HemisphereLight(0xf4fcff, 0x82919c, .51));
+  const sky = new T.HemisphereLight(0xf4fcff, 0x82919c, .51);
+  if (animation === "substation") {
+    // Broad skylight and a single low, raking key for the pressed steel fins.
+    scene.environmentIntensity = .39;
+    sky.color.setHex(0xdde8ff);
+    sky.groundColor.setHex(0x80796b);
+    sky.intensity = .84;
+    sun.position.set(-19, 23, 16);
+    sun.intensity = 3.1;
+    sun.shadow.radius = 2;
+    sun.shadow.normalBias = .009;
+    rim.intensity = .87;
+  }
+  scene.add(sun, rim, sky);
 
   const footprint = new T.Box3().setFromObject(model).getSize(new T.Vector3());
   const mask = document.createElement("canvas");

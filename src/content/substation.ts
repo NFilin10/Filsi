@@ -28,8 +28,8 @@ export const substation = {
   inquiry: "Märkige päringusse alajaama asukoht ja vajalik võimsus. Kui teil on olemas liitumistingimused, asendiplaan või elektriskeem, lisage need päringule.",
   scene: {
     animation: "substation",
-    model: "/media/services/substation.glb",
-    preview: "/media/services/substation-preview.webp",
+    model: "/media/services/substation-v2.glb",
+    preview: "/media/services/substation-v2-preview.webp",
   },
   socialImage: {
     url: "/media/substation.webp",

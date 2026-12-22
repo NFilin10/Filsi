@@ -7,9 +7,9 @@ export function substation(root: Object3D) {
     const spread = pose(progress);
     const turn = MathUtils.smoothstep(progress, .5, 1);
     return {
-      yaw: .56 - .41 * spread - .89 * turn,
-      pitch: .4 - .18 * spread - .05 * turn,
-      distance: 45 - 6 * turn,
+      yaw: .49 - .34 * spread - .91 * turn,
+      pitch: .315 - .105 * spread + .015 * turn,
+      distance: 34 + 8 * spread - 2 * turn,
       shadowY: -.74 - .8 * MathUtils.smoothstep(spread, .46, .92),
     };
   };
