@@ -98,11 +98,11 @@ function warning(parent, x, y, z) {
 }
 // Merge fixed parts within each moving assembly to limit draw calls.
 let triangles = 0;
-function bake(parent) {
+function bake(parent, textures) {
   const batches = new Map();
   for (const child of [...parent.children]) {
     if (child.isGroup) {
-      bake(child);
+      bake(child, textures);
       continue;
     }
     child.updateMatrix();
@@ -127,7 +127,7 @@ function bake(parent) {
     }
     if (["Zinc", "Concrete", "Soil", "Sand", "Timber", "Verge", "Ballast", "Enamel", "CutSoil"].includes(mat))
       geometry.setAttribute("uv", uv);
-    else if (mat !== "Filsi") geometry.deleteAttribute("uv");
+    else if (mat !== "Filsi" && !textures.has(mat)) geometry.deleteAttribute("uv");
     const count = geometry.attributes.position.count;
     triangles += count / 3;
     const tint = new T.Color(child.userData.tint);
@@ -145,8 +145,8 @@ function bake(parent) {
   for (const [material, parts] of batches)
     parent.add(new T.Mesh(mergeVertices(mergeGeometries(parts)), material));
 }
-async function exportModel(filename) {
-  bake(scene);
+async function exportModel(filename, textures = new Map()) {
+  bake(scene, textures);
   bakeOcclusion(scene);
   const bytes = await new GLTFExporter().parseAsync(scene, { binary: true });
   await MeshoptEncoder.ready;
@@ -155,6 +155,10 @@ async function exportModel(filename) {
     .registerDependencies({ "meshopt.encoder": MeshoptEncoder });
   const model = await io.readBinary(new Uint8Array(bytes));
   await finishMaterials(model);
+  for (const material of model.getRoot().listMaterials()) {
+    const png = textures.get(material.getName());
+    if (png) material.setBaseColorTexture(model.createTexture().setImage(png).setMimeType("image/png"));
+  }
   // Mesh leaves contain positions in metres. Store them in millimetres;
   // the motion groups above the leaves stay in their original coordinate space.
   model.createExtension(KHRMeshQuantization).setRequired(true);
