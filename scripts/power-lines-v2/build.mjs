@@ -4,7 +4,6 @@ import { buildVerge } from "./terrain.mjs";
 import {
   scene,
   sides,
-  cube,
   rod,
   nut,
   rock,
@@ -21,7 +20,6 @@ import {
   dark,
   silver,
   orange,
-  amber,
   black,
   random,
   group,
