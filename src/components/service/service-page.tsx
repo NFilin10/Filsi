@@ -9,6 +9,7 @@ type Service = {
   intro: string;
   works: readonly { title: string; text: string }[];
   expertise: { title: string; text: string; detail: string };
+  inquiry: string;
   scene: ServiceScene;
 };
 
@@ -25,9 +26,11 @@ export function ServicePage({ service }: { service: Service }) {
           <div>
             <h1>{title}</h1>
             <p>{intro}</p>
-            <a className="button button-primary" href="#kontakt">Küsi pakkumist <ArrowUpRight size={18} aria-hidden="true" /></a>
+            <div className={styles.actions}>
+              <a className="button button-primary" href="#kontakt">Küsi pakkumist <ArrowUpRight size={18} aria-hidden="true" /></a>
+              <a className="text-link" href="#tood"><ArrowDown size={17} aria-hidden="true" /> Meie tööd</a>
+            </div>
           </div>
-          <a className="text-link" href="#tood"><ArrowDown size={17} aria-hidden="true" /> Meie tööd</a>
         </section>
         <section id="tood" tabIndex={-1} className={styles.works}>
           <h2>Meie tööd</h2>
@@ -38,14 +41,13 @@ export function ServicePage({ service }: { service: Service }) {
             </div>
           ))}
         </section>
-        <section className={styles.expertise}>
-          <p className="eyebrow">Meie kogemus</p>
+        <section>
           <h2>{expertise.title}</h2>
           <p>{expertise.text}</p>
           <p>{expertise.detail}</p>
         </section>
       </ServiceStory>
-      <Contact label="Küsi pakkumist" />
+      <Contact label="Küsi pakkumist" description={service.inquiry} />
     </>
   );
 }
