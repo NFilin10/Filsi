@@ -4,11 +4,12 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { contactNetwork } from "./contact-network";
 import { powerLines } from "./power-lines";
+import { interior } from "./interior";
 import { excavation } from "./excavation";
 import { drawDesign } from "./design";
 import { substation } from "./substation";
 
-const animations = { contactNetwork, excavation, powerLines, substation };
+const animations = { contactNetwork, excavation, interior, powerLines, substation };
 export type AnimationName = keyof typeof animations | "design";
 
 function batchParts(model: T.Object3D, scene: T.Scene) {
@@ -96,7 +97,7 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   const webgl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   signal.addEventListener("abort", () => webgl.dispose(), { once: true });
   // Supersample thin drafting lines and radiator fins on standard-density displays.
-  const fineDetail = animation === "substation" || animation === "design" || animation === "excavation";
+  const fineDetail = ["substation", "design", "excavation", "interior"].includes(animation);
   const pixelRatio = fineDetail ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
   webgl.setPixelRatio(pixelRatio);
   webgl.toneMapping = T.ACESFilmicToneMapping;
@@ -176,18 +177,20 @@ function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof a
     sun.shadow.normalBias = .012;
     rim.intensity = .72;
   }
-  if (animation === "excavation") {
-    scene.environmentIntensity = .46;
-    sun.position.set(7, 9, 3.5);
+  if (animation === "excavation" || animation === "interior") {
+    const indoor = animation === "interior";
+    scene.environmentIntensity = indoor ? .35 : .46;
+    if (indoor) sun.position.set(-7, 6, 4);
+    else sun.position.set(7, 9, 3.5);
     sun.color.setHex(0xffefd8);
-    sun.intensity = 2.56;
+    sun.intensity = indoor ? 2.15 : 2.56;
     sun.shadow.radius = 2;
     sky.color.setHex(0xe4eeff);
     sky.groundColor.setHex(0x877666);
     Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, far: 22 });
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = .006;
-    rim.intensity = 1.23;
+    rim.intensity = indoor ? .62 : 1.23;
     sky.intensity = .72;
   }
   scene.add(sun, rim, sky);
