@@ -4,10 +4,11 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { contactNetwork } from "./contact-network";
 import { powerLines } from "./power-lines";
+import { excavation } from "./excavation";
 import { drawDesign } from "./design";
 import { substation } from "./substation";
 
-const animations = { contactNetwork, powerLines, substation };
+const animations = { contactNetwork, excavation, powerLines, substation };
 export type AnimationName = keyof typeof animations | "design";
 
 function batchParts(model: T.Object3D, scene: T.Scene) {
@@ -132,7 +133,7 @@ function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof a
   scene.environmentIntensity = .62;
   const sun = new T.DirectionalLight(0xffebce, 2.38);
   sun.position.set(-8, 12, 7);
-  if (animation === "powerLines" || animation === "substation") {
+  if (animation !== "contactNetwork") {
     webgl.shadowMap.enabled = true;
     webgl.shadowMap.type = T.PCFShadowMap;
     sun.castShadow = true;
@@ -173,6 +174,16 @@ function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof a
     sun.shadow.radius = 2;
     sun.shadow.normalBias = .012;
     rim.intensity = .72;
+  }
+  if (animation === "excavation") {
+    scene.environmentIntensity = .42;
+    sun.position.set(6, 11, 5);
+    sun.intensity = 2.82;
+    Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, far: 22 });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias = .006;
+    rim.intensity = 1.03;
+    sky.intensity = .72;
   }
   scene.add(sun, rim, sky);
 
