@@ -67,7 +67,7 @@ export function ServiceStory({ scene, children }: { scene: ServiceScene; childre
   return (
     <div className={styles.story} ref={story}>
       <div className={styles.stage} ref={stage} aria-hidden="true">
-        <div className={styles.scene}>
+        <div className={styles.scene} data-animation={scene.animation}>
           <Image src={scene.preview} alt="" fill unoptimized preload />
           <canvas ref={canvas} />
         </div>

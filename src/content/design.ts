@@ -28,11 +28,11 @@ export const design = {
   inquiry: "Kirjutage, kus objekt asub ja mida plaanite ehitada või ümber teha. Kui teil on olemas korruseplaan, seadmete nimekiri või liitumistingimused, lisage need kirjale.",
   scene: {
     animation: "design",
-    model: "/media/services/design.glb",
-    preview: "/media/services/design-preview.webp",
+    model: "/media/services/switchyard.glb",
+    preview: "/media/services/switchyard-preview.webp",
   },
   socialImage: {
-    url: "/media/services/design-preview.webp",
-    alt: "Elektrikilpide ja kaabliteede ruumiline projektijoonis",
+    url: "/media/services/switchyard-preview.webp",
+    alt: "Välialajaama portaalide, trafode ja õhuliinide ruumiline joonis",
   },
 } as const;

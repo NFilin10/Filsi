@@ -4,11 +4,11 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { contactNetwork } from "./contact-network";
 import { powerLines } from "./power-lines";
-import { design } from "./design";
+import { drawDesign } from "./design";
 import { substation } from "./substation";
 
-const animations = { contactNetwork, design, powerLines, substation };
-export type AnimationName = keyof typeof animations;
+const animations = { contactNetwork, powerLines, substation };
+export type AnimationName = keyof typeof animations | "design";
 
 function batchParts(model: T.Object3D, scene: T.Scene) {
   const groups = new Map<string, T.Mesh[]>();
@@ -64,7 +64,7 @@ function batchParts(model: T.Object3D, scene: T.Scene) {
 function disposeModel(scene: T.Object3D) {
   const resources = new Set<T.BufferGeometry | T.Material | T.Texture | T.InstancedMesh>();
   scene.traverse((node) => {
-    if (!(node instanceof T.Mesh)) return;
+    if (!(node instanceof T.Mesh || node instanceof T.LineSegments)) return;
     if (node instanceof T.InstancedMesh) resources.add(node);
     resources.add(node.geometry);
     for (const material of [node.material].flat()) {
@@ -94,10 +94,34 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   signal.addEventListener("abort", () => disposeModel(scene), { once: true });
   const webgl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   signal.addEventListener("abort", () => webgl.dispose(), { once: true });
-  // Supersample closely spaced radiator fins on standard-density displays.
+  // Supersample thin drafting lines and radiator fins on standard-density displays.
   const pixelRatio = animation === "substation" || animation === "design" ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
   webgl.setPixelRatio(pixelRatio);
   webgl.toneMapping = T.ACESFilmicToneMapping;
+  const draw = animation === "design"
+    ? drawDesign(scene, webgl, signal)
+    : solidModel(scene, model, animation, signal, webgl);
+  let current = -1;
+  function render(progress: number, resize = false) {
+    if (current === progress && !resize) return;
+    current = progress;
+    draw(progress);
+  }
+  function resize() {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    if (!width || !height) return;
+    webgl.setSize(width, height, false);
+    render(Math.max(0, current), true);
+  }
+  const observer = new ResizeObserver(resize);
+  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+  observer.observe(canvas);
+  resize();
+  return render;
+}
+
+function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof animations, signal: AbortSignal, webgl: T.WebGLRenderer) {
+  const canvas = webgl.domElement;
   const studio = new RoomEnvironment();
   const generator = new T.PMREMGenerator(webgl);
   const environment = generator.fromScene(studio, .04);
@@ -150,12 +174,6 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
     sun.shadow.normalBias = .012;
     rim.intensity = .72;
   }
-  if (animation === "design") {
-    scene.environmentIntensity = .31;
-    sun.color.setHex(0xdceeff);
-    sun.position.set(4, 9, 6);
-    rim.intensity = 1.15;
-  }
   scene.add(sun, rim, sky);
 
   const footprint = new T.Box3().setFromObject(model).getSize(new T.Vector3());
@@ -172,27 +190,13 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   const camera = new T.PerspectiveCamera(26, 1, .1, 240);
   const pose = animations[animation](model);
   const fit = batchParts(model, scene);
-  let current = -1;
-  function render(progress: number, resize = false) {
-    if (current === progress && !resize) return;
-    current = progress;
+  return (progress: number) => {
+    camera.aspect = canvas.width / canvas.height;
     const { yaw, pitch, distance, shadowY } = pose(progress);
     shadow.position.y = shadowY;
     camera.position.setFromSphericalCoords(distance, Math.PI / 2 - pitch, yaw);
     camera.lookAt(0, 0, 0);
     fit(camera);
     webgl.render(scene, camera);
-  }
-  function resize() {
-    const { clientWidth: width, clientHeight: height } = canvas;
-    if (!width || !height) return;
-    camera.aspect = width / height;
-    webgl.setSize(width, height, false);
-    render(Math.max(0, current), true);
-  }
-  const observer = new ResizeObserver(resize);
-  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
-  observer.observe(canvas);
-  resize();
-  return render;
+  };
 }

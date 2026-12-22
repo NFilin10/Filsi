@@ -20,6 +20,11 @@
   position: relative;
   background: radial-gradient(ellipse closest-side, #20333d99, transparent);
 }
+@media (min-width: 900px) {
+  .scene[data-animation="design"] {
+    margin-inline-start: 4%;
+  }
+}
 .scene img { object-fit: contain; }
 .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .story[data-live] canvas { opacity: 1; }
