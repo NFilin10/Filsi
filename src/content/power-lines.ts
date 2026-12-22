@@ -28,8 +28,8 @@ export const powerLines = {
   inquiry: "Kirjutage, kus objekt asub ja kui pikk on kavandatav liin. Võimalusel lisage projekt või märkige kaardile liini algus- ja lõpp-punkt. Remonditöö puhul on abiks foto kahjustusest.",
   scene: {
     animation: "powerLines",
-    model: "/media/services/power-lines.glb",
-    preview: "/media/services/power-lines-preview.webp",
+    model: "/media/services/power-lines-v2.glb",
+    preview: "/media/services/power-lines-v2-preview.webp",
   },
   socialImage: {
     url: "/media/power-lines.webp",
