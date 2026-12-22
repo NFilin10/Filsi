@@ -48,7 +48,7 @@ const catalogSchema = {
         "@type": "Service",
         name: service.title,
         description: service.description,
-        ...("href" in service && typeof service.href === "string" ? { url: new URL(service.href, siteUrl).href } : {}),
+        url: new URL(service.href, siteUrl).href,
         provider: { "@id": `${homeUrl}#filsi` },
       },
     })),
@@ -114,11 +114,11 @@ export default function ServicesPage() {
           <dl>
             {otherServices.map(({ title, description, href }) => (
               <div key={title}>
-                <dt>{href ? (
+                <dt>
                   <Link href={href} className="inline-flex items-center gap-2 text-blue hover:underline">
                     {title} <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                ) : title}</dt>
+                </dt>
                 <dd>{description}</dd>
               </div>
             ))}

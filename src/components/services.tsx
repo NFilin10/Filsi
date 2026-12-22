@@ -39,11 +39,12 @@ export function Services() {
             const Icon = serviceIcons[index];
             return (
               <div key={title} className="additional-service">
-                <dt><Icon size={20} aria-hidden="true" />{href ? (
+                <dt>
+                  <Icon size={20} aria-hidden="true" />
                   <Link href={href} className="inline-flex items-center gap-2 text-blue hover:underline">
                     {title} <ArrowRight size={16} aria-hidden="true" />
                   </Link>
-                ) : title}</dt>
+                </dt>
                 <dd>{description}</dd>
               </div>
             );

@@ -47,6 +47,7 @@ export const homeSchema = {
           itemOffered: {
             "@type": "Service",
             name: service.title,
+            url: new URL(service.href, siteUrl).href,
             description: service.description,
           },
         })),
