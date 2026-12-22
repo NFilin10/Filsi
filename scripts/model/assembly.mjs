@@ -126,7 +126,7 @@ function bake(parent) {
     }
     if (["Zinc", "Concrete", "Soil", "Sand", "Timber", "Verge", "Ballast", "Enamel"].includes(mat))
       geometry.setAttribute("uv", uv);
-    else geometry.deleteAttribute("uv");
+    else if (mat !== "Filsi") geometry.deleteAttribute("uv");
     const count = geometry.attributes.position.count;
     triangles += count / 3;
     const tint = new T.Color(child.userData.tint);

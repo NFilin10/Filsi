@@ -1,5 +1,5 @@
 // Compact tracked excavator and a longitudinal cutaway through a cable trench.
-// Coordinates in metres. The three arm joints rotate about their local Z axes.
+// Coordinates in metres. The excavator is parked above the open trench.
 import * as T from "three";
 import {
   scene,
@@ -223,8 +223,15 @@ rounded(cab, charcoal, [0.526, 2.11, 0.622], [0.045, 0.205, 0.117], rubber);
 box(cab, 0x879ca5, [0.552, 2.11, 0.622], [0.008, 0.172, 0.095], glass);
 
 // Side access panel, external grab rail, wiper drive and seat padding.
-rounded(cab, yellow, [0.076, 0.956, 0.438], [0.91, 0.236, 0.041], enamel, 0.019);
-box(cab, charcoal, [0.326, 0.983, 0.461], [0.18, 0.036, 0.014], steel);
+rounded(cab, yellow, [0.044, 0.954, 0.438], [1.01, 0.343, 0.041], enamel, 0.019);
+// The decal sits on the flat part of the access panel, clear of the grab rail.
+rounded(cab, 0x101a20, [0.024, 0.954, 0.463], [0.917, 0.315, 0.012], paint, 0.005);
+const logo = paint.clone();
+logo.name = "Filsi";
+const decal = new T.PlaneGeometry(0.842, 0.842 * 57 / 177);
+const uv = decal.attributes.uv;
+for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
+shape(cab, decal, logo, 0xffffff, [0.024, 0.954, 0.473], [1, 1, 1]);
 hose(
   cab,
   [
@@ -251,7 +258,7 @@ hose(
   frame,
 );
 
-// Boom, dipper and digging bucket. Keep the pivots separate for scroll animation.
+// Boom, dipper and digging bucket.
 const pivot = group(base, "Kingpost");
 pivot.position.set(0.54, 0.91, -0.216);
 box(pivot, frame, [-0.025, -0.103, 0], [0.334, 0.4, 0.392], steel);
@@ -476,11 +483,9 @@ function hydraulic(parent, joint, from, to, radius, color) {
   const length = a.distanceTo(end);
   actuator.position.copy(a);
   actuator.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), end.sub(a).normalize());
-  actuator.userData.link = { joint: joint.name, to, length };
   pipe(actuator, color, [0, 0, 0], [0, length * 0.56, 0], radius, enamel);
   pipe(actuator, charcoal, [0, length * 0.53, 0], [0, length * 0.59, 0], radius * 1.1);
-  const piston = group(actuator, joint.name + "Piston");
-  pipe(piston, chrome, [0, length * 0.35, 0], [0, length, 0], radius * 0.57);
+  pipe(actuator, chrome, [0, length * 0.35, 0], [0, length, 0], radius * 0.57);
   axle(actuator, 0, 0, 0, radius * 3, radius * 1.12, metal);
   axle(joint, ...to, radius * 3.1, radius * 1.1, frame);
 }
@@ -488,7 +493,7 @@ hydraulic(pivot, boom, [0.227, -0.174, 0], [0.935, 1.237, 0], 0.064, charcoal);
 hydraulic(boom, stick, [0.901, 1.642, 0], [-0.086, 0.306, 0], 0.054, charcoal);
 hydraulic(stick, bucket, [0.252, -0.117, 0], [0.168, 0.091, 0], 0.048, charcoal);
 
-// Longitudinal section. Show the start of the cable run clear of the active bucket.
+// Longitudinal section. Show the start of the cable run below the bucket.
 const site = group(scene, "Ground");
 const topsoil = paint.clone();
 topsoil.name = "Verge";

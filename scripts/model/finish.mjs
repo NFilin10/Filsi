@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { ballast, enamel } from "./surfaces.mjs";
 import sharp from "sharp";
 import * as T from "three";
@@ -25,6 +26,12 @@ function noise(u, v, n) {
 export async function finishMaterials(doc) {
   for (const material of doc.getRoot().listMaterials()) {
     const name = material.getName();
+    if (name === "Filsi") {
+      const png = await readFile(new URL("../../public/media/filsi-logo.png", import.meta.url));
+      const logo = doc.createTexture(name).setImage(png).setMimeType("image/png");
+      material.setBaseColorTexture(logo).setAlphaMode("BLEND");
+      continue;
+    }
     if (!["Concrete", "Verge", "Soil", "Timber", "Zinc", "Sand", "Enamel", "Ballast"].includes(name))
       continue;
     const width = name === "Ballast" || name === "Verge" ? 512 : 320;
