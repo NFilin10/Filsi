@@ -4,12 +4,13 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { contactNetwork } from "./contact-network";
 import { powerLines } from "./power-lines";
+import { maintenance } from "./maintenance";
 import { interior } from "./interior";
 import { excavation } from "./excavation";
 import { drawDesign } from "./design";
 import { substation } from "./substation";
 
-const animations = { contactNetwork, excavation, interior, powerLines, substation };
+const animations = { contactNetwork, excavation, interior, maintenance, powerLines, substation };
 export type AnimationName = keyof typeof animations | "design";
 
 function batchParts(model: T.Object3D, scene: T.Scene) {
@@ -97,7 +98,7 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   const webgl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   signal.addEventListener("abort", () => webgl.dispose(), { once: true });
   // Supersample thin drafting lines and radiator fins on standard-density displays.
-  const fineDetail = ["substation", "design", "excavation", "interior"].includes(animation);
+  const fineDetail = ["substation", "design", "excavation", "interior", "maintenance"].includes(animation);
   const pixelRatio = fineDetail ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
   webgl.setPixelRatio(pixelRatio);
   webgl.toneMapping = T.ACESFilmicToneMapping;
@@ -193,6 +194,15 @@ function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof a
     sun.shadow.normalBias = .006;
     rim.intensity = indoor ? 1.05 : 1.23;
     sky.intensity = indoor ? .54 : .72;
+  }
+  if (animation === "maintenance") {
+    scene.environmentIntensity = .48;
+    sun.position.set(-5, 7, 11);
+    sun.intensity = 2.45;
+    sun.shadow.normalBias = .006;
+    sun.shadow.radius = 2;
+    rim.intensity = 1.85;
+    sky.intensity = .72;
   }
   scene.add(sun, rim, sky);
 
