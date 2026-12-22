@@ -1,34 +1,20 @@
-import { MathUtils, Mesh, PointLight, type MeshStandardMaterial, type Object3D } from "three";
+import { MathUtils, type Object3D } from "three";
+import { assemblyMotion } from "./assembly";
 
 export function interior(root: Object3D) {
-  const door = root.getObjectByName("PanelDoor")!;
-  let diffuser: MeshStandardMaterial | undefined;
-  root.traverse((part) => {
-    if (!(part instanceof Mesh)) return;
-    if (part.material.name === "Glazing") part.castShadow = false;
-    if (part.material.name === "Diffuser") diffuser = part.material;
-  });
-
-  // Keep the light sources immediately below the two suspended fixtures.
-  const lights = [-0.77, 1.04].map((z) => {
-    const light = new PointLight(0xffedce, 0, 3.5);
-    light.position.set(-1.11, 0.94, z);
-    root.add(light);
-    return light;
-  });
+  const door = root.getObjectByName("Door")!;
+  const pose = assemblyMotion(root);
 
   return (progress: number) => {
-    const panel = MathUtils.smoothstep(progress, 0, 0.54);
-    const desk = MathUtils.smoothstep(progress, 0.54, 1);
-    const lighting = MathUtils.smoothstep(progress, 0.27, 0.42);
-    door.rotation.set(0, 2.03 + panel * 0.5, 0);
-    for (const light of lights) light.intensity = 0.4 + lighting * 3.8;
-    if (diffuser) diffuser.emissiveIntensity = 0.5 + lighting * 3.5;
+    const spread = pose(progress);
+    const turn = MathUtils.smoothstep(progress, .57, 1);
+    // Keep the hinge on the enclosure while the rail-mounted parts move forward.
+    door.rotation.set(0, 2.38 + .29 * spread - .29 * turn, 0);
     return {
-      yaw: 0.53 - panel * 0.4 + desk * 0.52,
-      pitch: 0.39 - panel * 0.18 + desk * 0.35,
-      distance: 13,
-      shadowY: -1.73,
+      yaw: .39 + .49 * spread - .47 * turn,
+      pitch: .205 + .12 * spread - .14 * turn,
+      distance: 23 + 6 * spread,
+      shadowY: -3.1 - spread * .75,
     };
   };
 }

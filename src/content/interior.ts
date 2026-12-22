@@ -28,11 +28,11 @@ export const interior = {
   inquiry: "Kirjutage, kus hoone asub, millistes ruumides on tööd vaja teha ja kas ruumid on kasutuses. Abiks on ka lihtne joonis, kuhu olete märkinud uued töökohad, seadmed või valgustid.",
   scene: {
     animation: "interior",
-    model: "/media/services/interior.glb",
-    preview: "/media/services/interior-preview.webp",
+    model: "/media/services/panel.glb",
+    preview: "/media/services/panel-preview.webp",
   },
   socialImage: {
-    url: "/media/services/interior-preview.webp",
-    alt: "Kontoriruumi elektripaigaldis koos jaotuskilbi, kaablite, pistikupesade ja rippvalgustitega",
+    url: "/media/services/panel-preview.webp",
+    alt: "Avatud jaotuskilp koos kaitselülitite, arvesti ja ühendusklemmidega",
   },
 } as const;

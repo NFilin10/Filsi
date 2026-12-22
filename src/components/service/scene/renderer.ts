@@ -179,19 +179,20 @@ function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof a
   }
   if (animation === "excavation" || animation === "interior") {
     const indoor = animation === "interior";
-    scene.environmentIntensity = indoor ? .35 : .46;
-    if (indoor) sun.position.set(-7, 6, 4);
+    const extent = indoor ? 7 : 4;
+    scene.environmentIntensity = indoor ? .34 : .46;
+    if (indoor) sun.position.set(-6, 7, 10);
     else sun.position.set(7, 9, 3.5);
     sun.color.setHex(0xffefd8);
-    sun.intensity = indoor ? 2.15 : 2.56;
+    sun.intensity = indoor ? 2.28 : 2.56;
     sun.shadow.radius = 2;
     sky.color.setHex(0xe4eeff);
     sky.groundColor.setHex(0x877666);
-    Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, far: 22 });
+    Object.assign(sun.shadow.camera, { left: -extent, right: extent, top: extent, bottom: -extent, far: 22 });
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = .006;
-    rim.intensity = indoor ? .62 : 1.23;
-    sky.intensity = .72;
+    rim.intensity = indoor ? 1.05 : 1.23;
+    sky.intensity = indoor ? .54 : .72;
   }
   scene.add(sun, rim, sky);
 
