@@ -88,22 +88,15 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
     disposeModel(scene);
     return;
   }
-  let renderer: T.WebGLRenderer | undefined;
-  let environment: T.WebGLRenderTarget | undefined;
-  let observer: ResizeObserver | undefined;
-  signal.addEventListener("abort", () => {
-    observer?.disconnect();
-    disposeModel(scene);
-    environment?.dispose();
-    renderer?.dispose();
-  }, { once: true });
-
-  const webgl = renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  signal.addEventListener("abort", () => disposeModel(scene), { once: true });
+  const webgl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  signal.addEventListener("abort", () => webgl.dispose(), { once: true });
   webgl.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   webgl.toneMapping = T.ACESFilmicToneMapping;
   const studio = new RoomEnvironment();
   const generator = new T.PMREMGenerator(webgl);
-  environment = generator.fromScene(studio, .04);
+  const environment = generator.fromScene(studio, .04);
+  signal.addEventListener("abort", () => environment.dispose(), { once: true });
   studio.dispose();
   generator.dispose();
   scene.environment = environment.texture;
@@ -146,7 +139,8 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
     webgl.setSize(width, height, false);
     render(Math.max(0, current), true);
   }
-  observer = new ResizeObserver(resize);
+  const observer = new ResizeObserver(resize);
+  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
   observer.observe(canvas);
   resize();
   return render;
