@@ -96,7 +96,8 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   const webgl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   signal.addEventListener("abort", () => webgl.dispose(), { once: true });
   // Supersample thin drafting lines and radiator fins on standard-density displays.
-  const pixelRatio = animation === "substation" || animation === "design" ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
+  const fineDetail = animation === "substation" || animation === "design" || animation === "excavation";
+  const pixelRatio = fineDetail ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
   webgl.setPixelRatio(pixelRatio);
   webgl.toneMapping = T.ACESFilmicToneMapping;
   const draw = animation === "design"
@@ -176,13 +177,17 @@ function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof a
     rim.intensity = .72;
   }
   if (animation === "excavation") {
-    scene.environmentIntensity = .42;
-    sun.position.set(6, 11, 5);
-    sun.intensity = 2.82;
+    scene.environmentIntensity = .46;
+    sun.position.set(7, 9, 3.5);
+    sun.color.setHex(0xffefd8);
+    sun.intensity = 2.56;
+    sun.shadow.radius = 2;
+    sky.color.setHex(0xe4eeff);
+    sky.groundColor.setHex(0x877666);
     Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, far: 22 });
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = .006;
-    rim.intensity = 1.03;
+    rim.intensity = 1.23;
     sky.intensity = .72;
   }
   scene.add(sun, rim, sky);
