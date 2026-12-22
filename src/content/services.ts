@@ -1,3 +1,5 @@
+import { contactNetwork } from "./contact-network";
+
 export const mainServices = [
   {
     title: "Välisvõrkude ehitus",
@@ -7,6 +9,7 @@ export const mainServices = [
   },
   {
     title: "Raudtee kontaktvõrgu ehitus",
+    href: contactNetwork.path,
     image: "/media/railway-lines.webp",
     alt: "Raudtee kohale paigaldatud kontaktliinid",
     description: "Ehitame elektriraudtee kontaktliine ning teeme olemasoleva kontaktvõrgu remondi- ja hooldustöid.",

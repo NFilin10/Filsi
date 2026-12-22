@@ -1,4 +1,5 @@
 import { ArrowRight, Cable, Drill, PencilRuler, PlugZap, Wrench } from "lucide-react";
+import Link from "next/link";
 import Image from "next/image";
 import { mainServices, otherServices } from "../content/services";
 
@@ -21,7 +22,13 @@ export function Services() {
               <Image src={service.image} alt={service.alt} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 44vw, (max-width: 1440px) 30vw, 410px" />
             </div>
             <div className="service-copy">
-              <h3>{service.title}</h3>
+              <h3>
+                {service.href ? (
+                  <Link href={service.href}>
+                    {service.title} <ArrowRight size={20} aria-hidden="true" />
+                  </Link>
+                ) : service.title}
+              </h3>
               <p>{service.description}</p>
             </div>
           </article>

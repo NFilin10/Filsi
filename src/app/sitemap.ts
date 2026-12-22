@@ -1,3 +1,4 @@
+import { contactNetwork } from "../content/contact-network";
 import type { MetadataRoute } from "next";
 import { projectPath, projects } from "../content/projects";
 import { aboutUrl, contactUrl, homeUrl, projectsUrl, siteUrl } from "../content/seo";
@@ -8,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: aboutUrl },
     { url: contactUrl },
     { url: projectsUrl },
+    { url: new URL(contactNetwork.path, siteUrl).href },
     ...projects.map(({ slug }) => ({ url: new URL(projectPath(slug), siteUrl).href })),
   ];
 }

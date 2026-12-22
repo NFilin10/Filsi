@@ -227,6 +227,10 @@ main h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; line-height:
 main .eyebrow + h2 { margin-top: 12px; }
 
 .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.service-card:has(a) { position: relative; }
+.service-card a::after { content: ""; position: absolute; inset: 0; }
+.service-card a svg { display: inline; color: var(--color-blue); vertical-align: middle; }
+.service-card:has(a:hover), .service-card:focus-within { border-color: var(--color-blue); }
 .service-card { overflow: hidden; border: 1px solid var(--color-line); border-radius: 4px; background: var(--color-surface); }
 .service-image { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--color-line); background: var(--color-elevated); }
 .service-image img { object-fit: cover; }
