@@ -4,9 +4,10 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { contactNetwork } from "./contact-network";
 import { powerLines } from "./power-lines";
+import { design } from "./design";
 import { substation } from "./substation";
 
-const animations = { contactNetwork, powerLines, substation };
+const animations = { contactNetwork, design, powerLines, substation };
 export type AnimationName = keyof typeof animations;
 
 function batchParts(model: T.Object3D, scene: T.Scene) {
@@ -94,7 +95,7 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   const webgl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   signal.addEventListener("abort", () => webgl.dispose(), { once: true });
   // Supersample closely spaced radiator fins on standard-density displays.
-  const pixelRatio = animation === "substation" ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
+  const pixelRatio = animation === "substation" || animation === "design" ? 1.5 : Math.min(window.devicePixelRatio, 1.5);
   webgl.setPixelRatio(pixelRatio);
   webgl.toneMapping = T.ACESFilmicToneMapping;
   const studio = new RoomEnvironment();
@@ -148,6 +149,12 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
     sun.shadow.radius = 2;
     sun.shadow.normalBias = .012;
     rim.intensity = .72;
+  }
+  if (animation === "design") {
+    scene.environmentIntensity = .31;
+    sun.color.setHex(0xdceeff);
+    sun.position.set(4, 9, 6);
+    rim.intensity = 1.15;
   }
   scene.add(sun, rim, sky);
 
