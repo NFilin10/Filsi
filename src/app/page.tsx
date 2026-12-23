@@ -1,41 +1,47 @@
-import type { Metadata } from "next";
 import { About } from "../components/about";
 import { Contact } from "../components/contact";
 import { Hero } from "../components/hero";
 import { Partners } from "../components/partners";
 import { Projects } from "../components/projects";
 import { Services } from "../components/services";
+import {getContact, getHome, getProjects, getServices} from "@/sanity/lib/content";
+import {editorialPhoto} from "@/sanity/lib/image";
+import {seoValues, siteMetadata} from "@/sanity/lib/metadata";
 
 import { description, homeSchema, homeUrl, title } from "../content/seo";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: homeUrl },
-  openGraph: {
-    title,
-    description,
-    url: homeUrl,
-    locale: "et_EE",
-    siteName: "Filsi OÜ",
-    type: "website",
-    images: [{ url: "/media/social-cover.jpg", width: 1200, height: 630, alt: "Välialajaam õhtuhämaruses" }],
-  },
-  twitter: { card: "summary_large_image", title, description, images: ["/media/social-cover.jpg"] },
-};
+export async function generateMetadata() {
+  const home = await getHome();
+  return siteMetadata(homeUrl, seoValues(home?.copy?.seo, {title, description}));
+}
 
-export default function Home() {
+export default async function Home() {
+  const [home, {projects}, catalog, contact] = await Promise.all([
+    getHome(), getProjects(), getServices(), getContact(),
+  ]);
+  const copy = home?.copy;
+  const projectsById = new Map(projects.map((project) => [project.id, project]));
+  const featured = (home?.featuredIds ?? []).flatMap((id) => {
+    const project = projectsById.get(id);
+    return project ? [project] : [];
+  });
+  const partners = (home?.partners ?? []).flatMap(({_key, name, logo}) => {
+    const photo = editorialPhoto(logo, 480);
+    return photo ? [{id: _key, name, photo}] : [];
+  });
+  const schema = homeSchema([...catalog.main, ...catalog.other], copy?.seo?.metaDescription || description, contact?.details ?? undefined);
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeSchema).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
-      <Hero />
-      <About />
-      <Services />
-      <Projects />
-      <Partners />
+      <Hero content={copy} poster={editorialPhoto(home?.heroPoster, 1920)} />
+      <About copy={copy?.about} />
+      <Services main={catalog.main} other={catalog.other} copy={copy?.servicesIntro} additionalHeading={catalog.copy?.additionalHeading} />
+      <Projects items={featured} copy={copy?.projectsIntro} />
+      {partners.length > 0 && <Partners heading={copy?.partnersHeading} partners={partners} />}
       <Contact />
     </>
   );

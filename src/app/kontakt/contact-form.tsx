@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Info } from "lucide-react";
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState, type ReactNode } from "react";
 import { company, contactPath } from "@/content/company";
 import { contactFields, type ContactFormAction, type ContactFormState } from "./form-state";
 import styles from "./contact-page.module.css";
@@ -13,7 +13,12 @@ const feedback = {
   invalid: "Palun parandage märgitud väljad.",
 };
 
-export function ContactForm({ action }: { action: ContactFormAction }) {
+export function ContactForm({action, title = "Päringu vorm", notice, email = company.email}: {
+  action: ContactFormAction;
+  title?: string;
+  notice?: ReactNode;
+  email?: string;
+}) {
   const [state, formAction, pending] = useActionState(action, initialState, contactPath);
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const formRef = useRef<HTMLFormElement>(null);
@@ -49,14 +54,14 @@ export function ContactForm({ action }: { action: ContactFormAction }) {
 
   return (
     <section className={styles.panel} aria-labelledby="contact-form-title">
-      <h2 id="contact-form-title">Päringu vorm</h2>
-      <p className={styles.notice} id="contact-form-notice">
+      <h2 id="contact-form-title">{title}</h2>
+      <div className={styles.notice} id="contact-form-notice">
         <Info size={18} aria-hidden="true" />
-        <span>
+        {notice ?? <span>
           Vorm on proovirežiimis ja kirja ei saadeta. Päringu saatmiseks kirjutage aadressil{" "}
-          <a href={`mailto:${company.email}`}>{company.email}</a>.
-        </span>
-      </p>
+          <a href={`mailto:${email}`}>{email}</a>.
+        </span>}
+      </div>
       <form ref={formRef} action={formAction} className={styles.form} aria-describedby="contact-form-notice">
         <p className={styles.caption}>Kõik väljad on kohustuslikud.</p>
         <div className={styles.fieldPair}>

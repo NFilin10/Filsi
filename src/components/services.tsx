@@ -1,51 +1,59 @@
 import { ArrowRight, Cable, Drill, PencilRuler, PlugZap, Wrench } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { mainServices, otherServices } from "../content/services";
+import type {WebsiteService} from "@/sanity/lib/content";
 
-const serviceIcons = [PlugZap, PencilRuler, Wrench, Cable, Drill];
+const serviceIcons = new Map([
+  ["interior", PlugZap], ["design", PencilRuler], ["maintenance", Wrench],
+  ["excavation", Cable], ["house", Drill], ["construction", Drill],
+]);
 
-export function Services() {
+export function Services({main, other, copy, additionalHeading}: {
+  main: WebsiteService[];
+  other: WebsiteService[];
+  copy?: {heading?: string; text?: string};
+  additionalHeading?: string;
+}) {
   return (
     <section className="site-width section-space" id="teenused" tabIndex={-1} aria-labelledby="services-title">
       <div className="section-intro">
         <div>
           <p className="eyebrow">Teenused</p>
-          <h2 id="services-title">Elektriehitus ja hooldus</h2>
+          <h2 id="services-title">{copy?.heading ?? "Elektriehitus ja hooldus"}</h2>
         </div>
-        <p>Teeme elektritöid taristu- ja tööstusobjektidel ning hoonetes. Vajadusel saame projekteerimise, kaevetööd ja paigalduse teha ühe tööna.</p>
+        <p>{copy?.text ?? "Teeme elektritöid taristu- ja tööstusobjektidel ning hoonetes. Vajadusel saame projekteerimise, kaevetööd ja paigalduse teha ühe tööna."}</p>
       </div>
       <div className="service-grid">
-        {mainServices.map((service) => (
-          <article className="service-card" key={service.title}>
+        {main.map((service) => (
+          <article className="service-card" key={service.id}>
             <div className="service-image">
-              <Image src={service.image} alt={service.alt} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 44vw, (max-width: 1440px) 30vw, 410px" />
+              {service.photo && <Image src={service.photo.src} alt={service.photo.alt} fill sizes="(max-width: 639px) 90vw, (max-width: 1023px) 44vw, (max-width: 1440px) 30vw, 410px" />}
             </div>
             <div className="service-copy">
               <h3>
                 <Link href={service.href}>
-                  {service.title} <ArrowRight size={20} aria-hidden="true" />
+                  {service.cardTitle} <ArrowRight size={20} aria-hidden="true" />
                 </Link>
               </h3>
-              <p>{service.description}</p>
+              <p>{service.summary}</p>
             </div>
           </article>
         ))}
       </div>
       <div className="additional-services">
-        <h3>Muud elektri- ja ehitustööd</h3>
+        <h3>{additionalHeading ?? "Muud elektri- ja ehitustööd"}</h3>
         <dl>
-          {otherServices.map(({ title, description, href }, index) => {
-            const Icon = serviceIcons[index];
+          {other.map(({id, cardTitle, summary, href, sceneKey}) => {
+            const Icon = serviceIcons.get(sceneKey ?? "") ?? Wrench;
             return (
-              <div key={title} className="additional-service">
+              <div key={id} className="additional-service">
                 <dt>
                   <Icon size={20} aria-hidden="true" />
                   <Link href={href} className="inline-flex items-center gap-2 text-blue hover:underline">
-                    {title} <ArrowRight size={16} aria-hidden="true" />
+                    {cardTitle} <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </dt>
-                <dd>{description}</dd>
+                <dd>{summary}</dd>
               </div>
             );
           })}

@@ -1,6 +1,6 @@
 # Filsi Sanity content import
 
-The source is the current Estonian Next.js site and its local files in
+The source is the pre-migration Estonian Next.js site and its local files in
 `public/media`. The extractor saves the HTML of all 18 affected routes and
 the transformed content under `/tmp/filsi-sanity-migration` by default.
 
@@ -19,7 +19,9 @@ Estonian hero text is preserved. Videos, 3D models, and UI behavior stay in
 Next.js.
 
 Run from the repository root with Node.js 24 and the configured Sanity CLI.
-Start the site locally, then point the extractor at it:
+For a new snapshot, start the original website at commit `b8eb618` and point
+the extractor at it. If the snapshot is still present, run the second command
+directly.
 
 ```bash
 FILSI_MIGRATION_ORIGIN=http://127.0.0.1:3000 node scripts/sanity/extract-content.mjs
@@ -33,5 +35,10 @@ services, and categories with imported source keys keep their edited content
 on subsequent runs. After importing, the script verifies the published record
 count, the slugs, references, and the homepage project and partner selections.
 
-This import populates Studio. Switching the remaining public routes to the
-Sanity queries is a separate step, using the existing Estonian URLs.
+The public pages now use the published Sanity records. After changing a schema
+or GROQ query, regenerate the types with:
+
+```bash
+node --env-file=.env.local node_modules/.bin/sanity schemas extract --force
+node --env-file=.env.local node_modules/.bin/sanity typegen generate
+```

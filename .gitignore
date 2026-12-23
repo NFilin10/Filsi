@@ -3,6 +3,7 @@
 /out/
 *.tsbuildinfo
 next-env.d.ts
+/schema.json
 .env*
 !.env.example
 .DS_Store

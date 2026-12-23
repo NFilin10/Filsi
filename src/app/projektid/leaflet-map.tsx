@@ -6,7 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { projectImagePath, projectPath, projectYears, type Project } from "@/content/projects";
+import {projectPath, projectYears} from "@/content/projects";
+import type {MappedProject} from "@/sanity/lib/content";
 import "leaflet/dist/leaflet.css";
 import styles from "./project-map.module.css";
 
@@ -15,14 +16,14 @@ const attribution = 'Aluskaart: <a href="https://geoportaal.maaruum.ee/">Maa- ja
 const markerSize = 44;
 
 type Selection = {
-  projects: Project[];
+  projects: MappedProject[];
   content: HTMLDivElement;
   popup: L.Popup;
   close: () => void;
 };
 
-function groupByMarkerOverlap(map: L.Map, projects: Project[]) {
-  return projects.reduce<Project[][]>((groups, project) => {
+function groupByMarkerOverlap(map: L.Map, projects: MappedProject[]) {
+  return projects.reduce<MappedProject[][]>((groups, project) => {
     const point = map.project(project.coordinates);
     const nearby = groups.filter((group) => group.some((item) =>
       point.distanceTo(map.project(item.coordinates)) < markerSize + 4,
@@ -71,7 +72,7 @@ function MarkerDetails({ selection }: { selection: Selection }) {
       }}
     >
       <div className={styles.markerPhoto}>
-        <Image src={projectImagePath(project.slug)} alt={project.alt} fill sizes="280px" loading="eager" />
+        {project.cover && <Image src={project.cover.src} alt={project.cover.alt} fill sizes="280px" loading="eager" />}
         <button ref={closeButton} type="button" className={styles.close} aria-label="Sulge projekti andmed" onClick={selection.close}>
           <X size={20} aria-hidden="true" />
         </button>
@@ -112,7 +113,7 @@ function MarkerDetails({ selection }: { selection: Selection }) {
   );
 }
 
-export default function LeafletMap({ projects }: { projects: Project[] }) {
+export default function LeafletMap({ projects }: { projects: MappedProject[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const resetRef = useRef<(() => void) | null>(null);
   const [selection, setSelection] = useState<Selection | null>(null);
@@ -246,7 +247,7 @@ export default function LeafletMap({ projects }: { projects: Project[] }) {
       >
         <Scan size={20} aria-hidden="true" />
       </button>
-      {tilesUnavailable && <p className={styles.unavailable} role="status">Aluskaarti ei õnnestunud laadida. Objektid leiate ka allolevast loendist.</p>}
+      {tilesUnavailable && <p className={styles.unavailable} role="status">Aluskaarti ei õnnestunud laadida. Objektid leiate ka ülal olevast loendist.</p>}
       {selection && createPortal(<MarkerDetails selection={selection} />, selection.content)}
     </>
   );

@@ -1,14 +1,15 @@
 import { ArrowRight, ArrowUpRight, ChevronRight } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Contact } from "@/components/contact";
 import { company, mapLink, projectsPath } from "@/content/company";
-import { projectImagePath, projectPath, projects } from "@/content/projects";
+import { projectPath } from "@/content/projects";
 import { homeUrl, projectsUrl, siteUrl } from "@/content/seo";
 import catalogStyles from "../projects-page.module.css";
 import styles from "./project-detail.module.css";
+import {getProjects} from "@/sanity/lib/content";
+import {seoValues, siteMetadata} from "@/sanity/lib/metadata";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
@@ -18,49 +19,29 @@ const monthFormat = new Intl.DateTimeFormat("et-EE", {
   timeZone: "UTC",
 });
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
-}
-
-async function getProject(params: ProjectPageProps["params"]) {
-  const { slug } = await params;
+async function findProject(slug: string) {
+  const {projects} = await getProjects();
   const project = projects.find((entry) => entry.slug === slug);
-  if (!project) notFound();
+  if (project) return {project, others: projects.filter((entry) => entry.id !== project.id).slice(0, 3)};
 
-  return project;
+  const legacy = projects.find((entry) => entry.sourceKey === projectPath(slug));
+  if (legacy) permanentRedirect(projectPath(legacy.slug));
+  notFound();
 }
 
-export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
-  const project = await getProject(params);
-  const title = `${project.name} | ${company.name}`;
-  const description = project.description;
-  const url = new URL(projectPath(project.slug), siteUrl).href;
-  const image = projectImagePath(project.slug);
-
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      locale: "et_EE",
-      siteName: company.name,
-      type: "website",
-      images: [{ url: image, alt: project.alt }],
-    },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
-  };
+export async function generateMetadata({params}: ProjectPageProps) {
+  const {project} = await findProject((await params).slug);
+  return siteMetadata(new URL(projectPath(project.slug), siteUrl).href, seoValues(project.seo, {
+    title: `${project.name} | ${company.name}`,
+    description: project.description,
+    image: project.cover,
+  }));
 }
 
-export default async function ProjectPage({ params }: ProjectPageProps) {
-  const project = await getProject(params);
-  const image = projectImagePath(project.slug);
+export default async function ProjectPage({params}: ProjectPageProps) {
+  const {project, others} = await findProject((await params).slug);
   const url = new URL(projectPath(project.slug), siteUrl).href;
-  const otherProjects = projects.filter(({ slug }) => slug !== project.slug).slice(0, 3);
+  const coordinates = project.coordinates;
   const breadcrumbs = [
     { name: "Avaleht", item: homeUrl },
     { name: "Projektid", item: projectsUrl },
@@ -75,16 +56,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     inLanguage: "et",
     isPartOf: { "@id": `${homeUrl}#website` },
     publisher: { "@id": `${homeUrl}#filsi` },
-    image: new URL(image, siteUrl).href,
+    image: project.cover?.src,
     mainEntity: {
       "@type": "Place",
       name: project.name,
       address: project.address,
-      geo: {
+      geo: coordinates ? {
         "@type": "GeoCoordinates",
-        latitude: project.coordinates[0],
-        longitude: project.coordinates[1],
-      },
+        latitude: coordinates[0],
+        longitude: coordinates[1],
+      } : undefined,
     },
     breadcrumb: {
       "@type": "BreadcrumbList",
@@ -117,19 +98,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <h1 id="project-title">{project.name}</h1>
             <p className={styles.description}>{project.description}</p>
           </div>
-          <div className={styles.photo}>
-            <Image src={image} alt={project.alt} fill sizes="(max-width: 1422px) 90vw, 1280px" preload />
-          </div>
+          {project.cover && (
+            <div className={styles.photo}>
+              <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(max-width: 1422px) 90vw, 1280px" preload />
+            </div>
+          )}
           <dl className={styles.facts} aria-label="Projekti andmed">
             <div className={styles.location}>
               <dt>Aadress</dt>
               <dd>
-                <a
-                  href={mapLink(project.coordinates.join(", "))}
+                {coordinates ? <a
+                  href={mapLink(coordinates.join(", "))}
                   aria-label={`Ava asukoht kaardil: ${project.address}`}
                 >
                   {project.address}<ArrowUpRight size={16} aria-hidden="true" />
-                </a>
+                </a> : project.address}
               </dd>
             </div>
             <div>
@@ -142,9 +125,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
             <div>
               <dt>Tööde liik</dt>
-              <dd>Elektritööd</dd>
+              <dd>{project.workType}</dd>
             </div>
           </dl>
+          {project.gallery.length > 0 && (
+            <section className={styles.gallery} aria-labelledby="gallery-title">
+              <h2 id="gallery-title">Fotod objektilt</h2>
+              <ul>
+                {project.gallery.map((photo) => (
+                  <li key={photo.key}>
+                    <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 700px) 90vw, 40vw" />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </article>
 
         <section className={styles.more} aria-labelledby="more-projects-title">
@@ -155,7 +150,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </Link>
           </div>
           <ul className={styles.moreGrid} role="list">
-            {otherProjects.map((other) => (
+            {others.map((other) => (
               <li key={other.slug} className={catalogStyles.card}>
                 <Link
                   className={catalogStyles.cardLink}
@@ -163,12 +158,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   aria-labelledby={`related-${other.slug}`}
                 >
                   <div className={catalogStyles.cardPhoto}>
-                    <Image
-                      src={projectImagePath(other.slug)}
-                      alt={other.alt}
+                    {other.cover && <Image src={other.cover.src} alt={other.cover.alt}
                       fill
                       sizes="(max-width: 539px) 90vw, (max-width: 767px) 45vw, (max-width: 1422px) 30vw, 410px"
-                    />
+                    />}
                   </div>
                   <div className={`${catalogStyles.cardHeading} ${styles.relatedHeading}`}>
                     <p className={catalogStyles.category}>{other.category}</p>

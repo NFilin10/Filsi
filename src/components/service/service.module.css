@@ -53,12 +53,23 @@
 .works > div { padding-block: 20px; border-top: 1px solid var(--color-line); }
 .works > div:last-child { padding-bottom: 0; }
 .works p { margin-top: 8px; }
+.plain section { width: min(100%, 48rem); }
+.plainPhoto {
+  position: relative;
+  max-width: 780px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-bottom: 32px;
+}
+.plainPhoto img { object-fit: cover; }
 
 @media (max-width: 899px) {
   .story { --stage: 38svh; }
   .stage { height: var(--stage); z-index: 2; background: var(--color-base); }
   .scene { grid-column: 1 / -1; }
   .content { padding-top: var(--stage); }
+  .plain.content { padding-top: 24px; }
   .content section { width: min(100%, 36rem); margin-inline: auto; }
   .intro nav { font-size: .8125rem; }
   .intro h1 { margin-top: 12px; font-size: clamp(2.25rem, 10.4vw, 3.75rem); }

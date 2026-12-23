@@ -5,6 +5,7 @@ import "@fontsource-variable/manrope";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { siteUrl } from "../content/seo";
+import { SanityLive } from "@/sanity/lib/live";
 import "./globals.css";
 
 export const metadata: Metadata = { metadataBase: siteUrl };
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         <main id="sisu" tabIndex={-1}>{children}</main>
         <SiteFooter />
+        <SanityLive />
       </body>
     </html>
   );
