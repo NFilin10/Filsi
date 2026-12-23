@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type {WebsitePhoto} from "@/sanity/lib/image";
 
-export function HeroVideo({poster}: {poster?: WebsitePhoto}) {
+export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -38,7 +37,7 @@ export function HeroVideo({poster}: {poster?: WebsitePhoto}) {
 
   return (
     <div className="hero-media">
-      <Image className="hero-visual" src={poster?.src ?? "/media/hero-poster.webp"} alt={poster?.alt ?? ""} fill sizes="100vw" preload />
+      <Image className="hero-visual" src="/media/hero-poster.webp" alt="" fill sizes="100vw" preload />
       <video
         className="hero-visual hero-video"
         data-ready={ready}

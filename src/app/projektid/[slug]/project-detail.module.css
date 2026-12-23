@@ -88,12 +88,3 @@
 @media (max-width: 539px) {
   .facts, .moreGrid { grid-template-columns: minmax(0, 1fr); }
 }
-.gallery { grid-column: 1 / -1; margin-block: 16px; }
-.gallery h2 { margin-bottom: 16px; }
-.gallery ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 16px;
-}
-.gallery li { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12px; }
-.gallery img { object-fit: cover; }

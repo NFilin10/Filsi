@@ -1,25 +1,57 @@
 import { ArrowUpRight, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { company, mapLink } from "@/content/company";
 import { contactUrl, homeUrl } from "@/content/seo";
 import { ContactForm } from "./contact-form";
-import {RichText} from "@/components/rich-text";
-import {getContact} from "@/sanity/lib/content";
-import {seoValues, siteMetadata} from "@/sanity/lib/metadata";
 import { contactFields, type ContactFormErrors, type ContactFormState } from "./form-state";
 import styles from "./contact-page.module.css";
 
-const defaultAddress = `${company.street}, ${company.postcode} ${company.city}`;
-const defaults = {
-  title: "Kontakt | Filsi OÜ",
-  description: `Filsi OÜ kontaktandmed. Elektritööde hinnapakkumiseks helistage ${company.phone} või kirjutage ${company.email}. Aadress: ${defaultAddress}.`,
+const address = `${company.street}, ${company.postcode} ${company.city}`;
+const title = "Kontakt | Filsi OÜ";
+const description = `Filsi OÜ kontaktandmed. Elektritööde hinnapakkumiseks helistage ${company.phone} või kirjutage ${company.email}. Aadress: ${address}.`;
+const socialImage = "/media/social-cover.jpg";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: contactUrl },
+  openGraph: {
+    title,
+    description,
+    url: contactUrl,
+    locale: "et_EE",
+    siteName: company.name,
+    type: "website",
+    images: [{ url: socialImage, width: 1200, height: 630, alt: "Välialajaam õhtuhämaruses" }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
 };
 
-export async function generateMetadata() {
-  const page = await getContact();
-  return siteMetadata(contactUrl, seoValues(page?.copy?.seo, defaults));
-}
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  url: contactUrl,
+  name: title,
+  description,
+  inLanguage: "et",
+  isPartOf: { "@id": `${homeUrl}#website` },
+  mainEntity: {
+    "@id": `${homeUrl}#filsi`,
+    "@type": "Electrician",
+    name: company.name,
+    telephone: company.phone,
+    email: company.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: company.street,
+      postalCode: company.postcode,
+      addressLocality: company.city,
+      addressCountry: "EE",
+    },
+  },
+};
 
 function readField(data: FormData, key: keyof typeof contactFields) {
   const value = data.get(key);
@@ -28,30 +60,6 @@ function readField(data: FormData, key: keyof typeof contactFields) {
 
 export default async function ContactPage() {
   await connection();
-  const page = await getContact();
-  const copy = page?.copy;
-  const details = page?.details;
-  const phone = details?.phone || company.phone;
-  const email = details?.email || company.email;
-  const address = details?.address || defaultAddress;
-  const seo = seoValues(copy?.seo, defaults);
-  const contactSchema = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    url: contactUrl,
-    name: seo.title,
-    description: seo.description,
-    inLanguage: "et",
-    isPartOf: {"@id": `${homeUrl}#website`},
-    mainEntity: {
-      "@id": `${homeUrl}#filsi`,
-      "@type": "Electrician",
-      name: company.name,
-      telephone: phone,
-      email,
-      address: {"@type": "PostalAddress", streetAddress: address, addressCountry: "EE"},
-    },
-  };
   // Next.js encrypts the timestamp captured by this form's Server Action.
   // eslint-disable-next-line react-hooks/purity -- This value is issued at request time for the Server Action.
   const formOpenedAt = Date.now();
@@ -96,19 +104,19 @@ export default async function ContactPage() {
         </nav>
         <div className={styles.layout}>
           <div className={styles.details}>
-            <h1>{copy?.title ?? "Võtke ühendust"}</h1>
+            <h1>Võtke ühendust</h1>
             <p className={styles.intro}>
-              {copy?.intro ?? "Hinnapakkumiseks saatke meile objekti asukoht ja tööde kirjeldus. Kui töödel on kindel tähtaeg, lisage ka see."}
+              Hinnapakkumiseks saatke meile objekti asukoht ja tööde kirjeldus. Kui töödel on kindel tähtaeg, lisage ka see.
             </p>
             <address className={styles.channels}>
-              <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>
+              <a href={company.phoneLink}>
                 <Phone size={20} aria-hidden="true" />
-                <span><span className={styles.caption}>Telefon</span><strong>{phone}</strong></span>
+                <span><span className={styles.caption}>Telefon</span><strong>{company.phone}</strong></span>
                 <ArrowUpRight size={18} aria-hidden="true" />
               </a>
-              <a href={`mailto:${email}`}>
+              <a href={`mailto:${company.email}`}>
                 <Mail size={20} aria-hidden="true" />
-                <span><span className={styles.caption}>E-post</span><strong>{email}</strong></span>
+                <span><span className={styles.caption}>E-post</span><strong>{company.email}</strong></span>
                 <ArrowUpRight size={18} aria-hidden="true" />
               </a>
               <a href={mapLink(address)}>
@@ -119,10 +127,10 @@ export default async function ContactPage() {
             </address>
             <p className={styles.registry}>
               {company.name}<span aria-hidden="true"> / </span>
-              <a href={details?.registryLink || company.registryUrl}>Registrikood {details?.registryCode || company.registryCode}</a>
+              <a href={company.registryUrl}>Registrikood {company.registryCode}</a>
             </p>
           </div>
-          <ContactForm action={checkForm} title={copy?.formTitle} notice={copy?.formNotice?.length ? <RichText value={copy.formNotice} /> : undefined} email={email} />
+          <ContactForm action={checkForm} />
         </div>
       </div>
     </div>
