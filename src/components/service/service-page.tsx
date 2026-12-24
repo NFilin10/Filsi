@@ -2,7 +2,7 @@ import Image from "next/image";
 import {Link} from "@/i18n/navigation";
 import {getTranslations} from "next-intl/server";
 import {ArrowDown, ArrowUpRight, ChevronRight} from "lucide-react";
-import {company, servicesPath} from "@/content/company";
+import {company, contactPath, servicesPath} from "@/content/company";
 import {homeUrl, siteUrl} from "@/content/seo";
 import {Contact} from "../contact";
 import {RichText} from "../rich-text";
@@ -34,7 +34,7 @@ export async function ServicePage({service, scene}: {service: WebsiteService; sc
           <h1>{title}</h1>
           <p>{copy.intro}</p>
           <div className={styles.actions}>
-            <a className="button button-primary" href="#kontakt">{t("actions.requestQuote")} <ArrowUpRight size={18} aria-hidden="true" /></a>
+            <Link className="button button-primary" href={contactPath}>{t("actions.requestQuote")} <ArrowUpRight size={18} aria-hidden="true" /></Link>
             {works.length > 0 && <a className="text-link" href="#tood"><ArrowDown size={17} aria-hidden="true" /> {t("actions.viewWork")}</a>}
           </div>
         </div>
@@ -72,7 +72,7 @@ export async function ServicePage({service, scene}: {service: WebsiteService; sc
           {story}
         </div>
       )}
-      <Contact label={t("actions.requestQuote")} description={copy.inquiryText} />
+      <Contact requestQuote description={copy.inquiryText} />
     </>
   );
 }

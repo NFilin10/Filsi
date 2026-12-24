@@ -1,9 +1,10 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import { company, mapLink } from "../content/company";
+import { company, contactPath, mapLink } from "../content/company";
 import {getTranslations} from "next-intl/server";
+import {Link} from "@/i18n/navigation";
 import { getContact } from "@/sanity/lib/content";
 
-export async function Contact({label, description}: {label?: string; description?: string}) {
+export async function Contact({requestQuote, description}: {requestQuote?: boolean; description?: string}) {
   const [contact, t] = await Promise.all([getContact(), getTranslations()]);
   const details = contact?.details;
   const copy = contact?.copy?.inquiryBlock;
@@ -18,9 +19,15 @@ export async function Contact({label, description}: {label?: string; description
           <p className="eyebrow">{t("navigation.contact")}</p>
           <h2 id="contact-title">{copy?.heading}</h2>
           <p>{description ?? copy?.text}</p>
-          <a className="button button-primary" href={`mailto:${email}?subject=${encodeURIComponent(t("contact.quoteEmailSubject"))}`}>
-            {label ?? t("actions.sendQuoteRequest")} <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
+          {requestQuote ? (
+            <Link className="button button-primary" href={contactPath}>
+              {t("actions.requestQuote")} <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          ) : (
+            <a className="button button-primary" href={`mailto:${email}?subject=${encodeURIComponent(t("contact.quoteEmailSubject"))}`}>
+              {t("actions.sendQuoteRequest")} <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          )}
         </div>
         <address className="contact-details">
           <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}><Phone size={20} aria-hidden="true" />{phone}</a>

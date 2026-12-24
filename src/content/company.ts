@@ -3,7 +3,6 @@ export const company = {
   electricalWorkSince: 1997,
   foundedOn: "1992-01-21",
   registeredOn: "1997-11-18",
-  registryUrl: "https://ariregister.rik.ee/est/company/10326381/Osa%C3%BChing-Filsi",
   registryCode: "10326381",
   email: "filsi@filsi.ee",
   phone: "+372 501 2509",

@@ -77,15 +77,8 @@
   font-size: .875rem;
 }
 
-.registry a {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-}
-
 .breadcrumbs a,
-.notice a,
-.registry a {
+.notice a {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
@@ -97,8 +90,7 @@
 
 .breadcrumbs a:hover,
 .channels a:hover strong,
-.notice a:hover,
-.registry a:hover {
+.notice a:hover {
   color: var(--blue-hover);
 }
 

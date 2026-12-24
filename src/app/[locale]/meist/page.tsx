@@ -117,9 +117,6 @@ export default async function AboutPage() {
                   <div key={_key}><dt>{label}</dt><dd>{value}</dd></div>
                 ))}
               </dl>
-              {copy.companyFacts.registryLink && (
-                <a className="text-link mt-2" href={copy.companyFacts.registryLink}>{t("actions.viewBusinessRegister")} <ArrowRight size={17} aria-hidden="true" /></a>
-              )}
             </aside>
           )}
         </div>

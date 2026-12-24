@@ -5,7 +5,7 @@ import {useLocale, useTranslations} from "next-intl";
 import Link from "next/link";
 import {useParams} from "next/navigation";
 import {useRef, useState} from "react";
-import {company, navigation} from "@/content/company";
+import {contactPath, navigation} from "@/content/company";
 import {getPathname, usePathname, type SitePage} from "@/i18n/navigation";
 import {routing} from "@/i18n/routing";
 import type {LocalizedRecord} from "@/sanity/lib/localized-routes";
@@ -82,13 +82,13 @@ export function SiteHeader({records}: {records: LocalizedRecord[]}) {
               ) : null;
             })}
           </div>
-          <a
+          <Link
             className="button button-header"
-            href={pathname === "/kontakt" ? `mailto:${company.email}?subject=${encodeURIComponent(t("contact.quoteEmailSubject"))}` : "#kontakt"}
+            href={getPathname({locale, href: contactPath})}
             onClick={closeMenu}
           >
             {t("actions.requestQuote")} <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
     </header>

@@ -121,7 +121,7 @@ export default async function ContactPage() {
             </address>
             <p className={styles.registry}>
               {company.name}<span aria-hidden="true"> / </span>
-              <a href={details?.registryLink || company.registryUrl}>{t("companyFacts.registryCode")} {details?.registryCode || company.registryCode}</a>
+              <span>{t("companyFacts.registryCode")} {details?.registryCode || company.registryCode}</span>
             </p>
           </div>
           <ContactForm action={checkForm} permalink={getPathname({locale, href: "/kontakt"})} email={email} />

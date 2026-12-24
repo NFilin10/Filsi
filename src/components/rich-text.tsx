@@ -14,9 +14,11 @@ export function RichText({value}: {value?: RichTextValue | null}) {
         marks: {
           link: ({children, value}) => {
             const href = value?.href
-            const allowed = typeof href === 'string' &&
-              (/^(?:https?:\/\/|mailto:|tel:|#)/i.test(href) || /^\/(?![\/\\])/.test(href))
-            return allowed ? <a href={href}>{children}</a> : <>{children}</>
+            if (typeof href !== 'string') return <>{children}</>
+
+            const allowed = /^(?:https?:\/\/|mailto:|tel:|#)/i.test(href) || /^\/(?![\/\\])/.test(href)
+            const registryEntry = /^https?:\/\/ariregister\.rik\.ee\/(?:[a-z]{3}\/)?company\//i.test(href)
+            return allowed && !registryEntry ? <a href={href}>{children}</a> : <>{children}</>
           },
         },
       }}

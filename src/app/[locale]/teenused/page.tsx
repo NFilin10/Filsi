@@ -4,7 +4,7 @@ import Link from "next/link";
 import {Link as LocaleLink} from "@/i18n/navigation";
 import {getLocale, getTranslations} from "next-intl/server";
 import { Contact } from "@/components/contact";
-import { projectsPath } from "@/content/company";
+import { contactPath, projectsPath } from "@/content/company";
 import { serviceOffers } from "@/content/seo";
 import {getServices} from "@/sanity/lib/content";
 import {absolutePage, seoValues, siteMetadata} from "@/sanity/lib/metadata";
@@ -54,7 +54,7 @@ export default async function ServicesPage() {
             <h1 id="services-heading">{copy?.title ?? t("navigation.services")}</h1>
             <p>{copy?.intro}</p>
             <div className={styles.actions}>
-              <a className="button button-primary" href="#kontakt">{t("actions.requestQuote")} <ArrowUpRight size={18} aria-hidden="true" /></a>
+              <LocaleLink className="button button-primary" href={contactPath}>{t("actions.requestQuote")} <ArrowUpRight size={18} aria-hidden="true" /></LocaleLink>
               <a className="text-link" href="#pohiteenused">{t("actions.viewServices")} <ArrowDown size={17} aria-hidden="true" /></a>
             </div>
           </div>

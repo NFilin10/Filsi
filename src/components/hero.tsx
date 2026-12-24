@@ -1,5 +1,7 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import {getTranslations} from "next-intl/server";
+import {contactPath} from "@/content/company";
+import {Link} from "@/i18n/navigation";
 import { HeroVideo } from "./hero-video";
 import type {WebsitePhoto} from "@/sanity/lib/image";
 import type {HOME_QUERY_RESULT} from "@/sanity/sanity.types";
@@ -23,7 +25,7 @@ export async function Hero({content, poster}: {content?: HeroContent; poster?: W
             {content?.heroIntro}
           </p>
           <div className="hero-actions flex flex-wrap gap-3">
-            <a className="button button-primary" href="#kontakt">{t("actions.requestQuote")} <ArrowRight size={18} aria-hidden="true" /></a>
+            <Link className="button button-primary" href={contactPath}>{t("actions.requestQuote")} <ArrowRight size={18} aria-hidden="true" /></Link>
             <a className="button button-secondary" href="#teenused">{t("actions.viewServices")} <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
         </div>
