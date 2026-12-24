@@ -1,8 +1,6 @@
 export const company = {
   name: "Filsi OÜ",
   electricalWorkSince: 1997,
-  foundedOn: "1992-01-21",
-  registeredOn: "1997-11-18",
   registryCode: "10326381",
   email: "filsi@filsi.ee",
   phone: "+372 501 2509",

@@ -34,7 +34,9 @@ export default async function AboutPage() {
     id: chapter.anchor?.replace(/^ajalugu-/, "") || chapter._key,
     anchorAliases: (chapter.anchorAliases ?? []).map((alias) => alias.replace(/^ajalugu-/, "")),
     title: chapter.heading ?? "",
-    content: <RichText value={chapter.body} />,
+    content: chapter._key === "chapter-1"
+      ? <p>{t("companyFacts.electricalWorkIntro")}</p>
+      : <RichText internalLinksOnly value={chapter.body} />,
   }));
   const [first, ...others] = chapters;
   const breadcrumbs = [
@@ -99,13 +101,13 @@ export default async function AboutPage() {
             {copy?.approach && (
               <section aria-labelledby="about-work-title">
                 <h2 id="about-work-title">{copy.approach.heading}</h2>
-                <RichText value={copy.approach.body} />
+                <RichText internalLinksOnly value={copy.approach.body} />
               </section>
             )}
             {copy?.purpose && (
               <section aria-labelledby="about-purpose-title">
                 <h2 id="about-purpose-title">{copy.purpose.heading}</h2>
-                <RichText value={copy.purpose.body} />
+                <RichText internalLinksOnly value={copy.purpose.body} />
               </section>
             )}
           </div>
@@ -113,7 +115,7 @@ export default async function AboutPage() {
             <aside className={styles.companyFacts} aria-labelledby="about-facts-title">
               <h2 id="about-facts-title">{copy.companyFacts.heading}</h2>
               <dl className={styles.companyDetails}>
-                {copy.companyFacts.items?.map(({_key, label, value}) => (
+                {copy.companyFacts.items?.filter(({label}) => !label || !/^(Asutatud|Founded|Äriregistrisse kantud|Entered in the Business Register|Business Register entry date)$/i.test(label)).map(({_key, label, value}) => (
                   <div key={_key}><dt>{label}</dt><dd>{value}</dd></div>
                 ))}
               </dl>
@@ -147,11 +149,10 @@ export default async function AboutPage() {
                 );
               })}
             </ul>
-            {copy?.equipmentCredit && <p className={styles.equipmentCredit}>{copy.equipmentCredit}</p>}
           </div>
         </section>
       )}
-      <Contact />
+      <Contact plainDetails />
     </>
   );
 }

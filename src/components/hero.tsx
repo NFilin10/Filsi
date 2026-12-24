@@ -34,7 +34,7 @@ export async function Hero({content, poster}: {content?: HeroContent; poster?: W
       <div className="facts-bar">
         <dl className="site-width facts-grid" aria-label={t("companyFacts.label")}>
           {facts.map((fact) => (
-            <div key={fact._key}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
+            <div key={fact._key}><dt>{/^(Äriregistris alates|Registered since)$/i.test(fact.label ?? "") ? t("companyFacts.electricalWorkSince") : fact.label}</dt><dd>{fact.value}</dd></div>
           ))}
         </dl>
       </div>

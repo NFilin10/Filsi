@@ -50,12 +50,11 @@
     "viewWork": "Meie tööd"
   },
   "companyFacts": {
+    "electricalWorkSince": "Elektritööd alates",
+    "electricalWorkIntro": "Alustasime elektritöödega 1997. aastal. Täna projekteerime, ehitame ja hooldame elektripaigaldisi hoonetes, tööstusobjektidel ja raudteel.",
     "label": "Filsi lühidalt",
     "legalName": "Ärinimi",
     "registryCode": "Registrikood",
-    "founded": "Asutatud",
-    "registeredOn": "Äriregistrisse kantud",
-    "registeredSince": "Äriregistris alates",
     "location": "Ettevõtte asukoht",
     "workArea": "Tööpiirkond",
     "address": "Aadress"

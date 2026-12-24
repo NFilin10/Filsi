@@ -4,7 +4,7 @@ import {getTranslations} from "next-intl/server";
 import {Link} from "@/i18n/navigation";
 import { getContact } from "@/sanity/lib/content";
 
-export async function Contact({requestQuote, description}: {requestQuote?: boolean; description?: string}) {
+export async function Contact({requestQuote, description, plainDetails}: {requestQuote?: boolean; description?: string; plainDetails?: boolean}) {
   const [contact, t] = await Promise.all([getContact(), getTranslations()]);
   const details = contact?.details;
   const copy = contact?.copy?.inquiryBlock;
@@ -24,9 +24,19 @@ export async function Contact({requestQuote, description}: {requestQuote?: boole
           </Link>
         </div>
         <address className="contact-details">
-          <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}><Phone size={20} aria-hidden="true" />{phone}</a>
-          <a href={`mailto:${email}`}><Mail size={20} aria-hidden="true" />{email}</a>
-          <a href={mapLink(address)}><MapPin size={20} aria-hidden="true" />{address}<ArrowUpRight className="map-arrow" size={16} aria-hidden="true" /></a>
+          {plainDetails ? (
+            <>
+              <span><Phone size={20} aria-hidden="true" />{phone}</span>
+              <span><Mail size={20} aria-hidden="true" />{email}</span>
+              <span><MapPin size={20} aria-hidden="true" />{address}</span>
+            </>
+          ) : (
+            <>
+              <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}><Phone size={20} aria-hidden="true" />{phone}</a>
+              <a href={`mailto:${email}`}><Mail size={20} aria-hidden="true" />{email}</a>
+              <a href={mapLink(address)}><MapPin size={20} aria-hidden="true" />{address}<ArrowUpRight className="map-arrow" size={16} aria-hidden="true" /></a>
+            </>
+          )}
         </address>
       </div>
     </section>

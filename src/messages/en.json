@@ -50,12 +50,11 @@
     "viewWork": "Our work"
   },
   "companyFacts": {
+    "electricalWorkSince": "Electrical work since",
+    "electricalWorkIntro": "We began carrying out electrical work in 1997. Today we design, build and maintain electrical installations in buildings, on industrial sites and on the railway.",
     "label": "Filsi at a glance",
     "legalName": "Registered company name",
     "registryCode": "Registration number",
-    "founded": "Founded",
-    "registeredOn": "Business Register entry date",
-    "registeredSince": "Registered since",
     "location": "Company location",
     "workArea": "Areas served",
     "address": "Address"
