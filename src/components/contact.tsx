@@ -19,15 +19,9 @@ export async function Contact({requestQuote, description}: {requestQuote?: boole
           <p className="eyebrow">{t("navigation.contact")}</p>
           <h2 id="contact-title">{copy?.heading}</h2>
           <p>{description ?? copy?.text}</p>
-          {requestQuote ? (
-            <Link className="button button-primary" href={contactPath}>
-              {t("actions.requestQuote")} <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          ) : (
-            <a className="button button-primary" href={`mailto:${email}?subject=${encodeURIComponent(t("contact.quoteEmailSubject"))}`}>
-              {t("actions.sendQuoteRequest")} <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-          )}
+          <Link className="button button-primary" href={contactPath}>
+            {t(requestQuote ? "actions.requestQuote" : "actions.sendQuoteRequest")} <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         </div>
         <address className="contact-details">
           <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}><Phone size={20} aria-hidden="true" />{phone}</a>

@@ -2,6 +2,8 @@ import { ArrowRight, Cable, Drill, PencilRuler, PlugZap, Wrench } from "lucide-r
 import Link from "next/link";
 import Image from "next/image";
 import {getTranslations} from "next-intl/server";
+import {contactPath} from "@/content/company";
+import {Link as LocaleLink} from "@/i18n/navigation";
 import type {WebsiteService} from "@/sanity/lib/content";
 
 const serviceIcons = new Map([
@@ -60,7 +62,7 @@ export async function Services({main, other, copy, additionalHeading}: {
             );
           })}
         </dl>
-        <a className="text-link" href="#kontakt">{t("actions.askAboutWork")} <ArrowRight size={17} aria-hidden="true" /></a>
+        <LocaleLink className="text-link" href={contactPath}>{t("actions.askAboutWork")} <ArrowRight size={17} aria-hidden="true" /></LocaleLink>
       </div>
     </section>
   );

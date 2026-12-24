@@ -103,7 +103,6 @@
     "phone": "Phone",
     "email": "Email",
     "mapAddress": "Address on the map",
-    "quoteEmailSubject": "Quote enquiry",
     "form": {
       "title": "Enquiry form",
       "allFieldsRequired": "All fields are required.",

@@ -103,7 +103,6 @@
     "phone": "Telefon",
     "email": "E-post",
     "mapAddress": "Aadress kaardil",
-    "quoteEmailSubject": "Hinnapäring",
     "form": {
       "title": "Päringu vorm",
       "allFieldsRequired": "Kõik väljad on kohustuslikud.",
