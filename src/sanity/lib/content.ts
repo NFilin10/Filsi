@@ -2,26 +2,26 @@ import {cache} from 'react'
 import {getLocale} from 'next-intl/server'
 import {servicePath} from '@/i18n/navigation'
 import {siteDocuments} from '../site-documents'
+import {fetchSanity} from './fetch'
 import {editorialPhoto} from './image'
-import {sanityFetch} from './live'
 import {ABOUT_QUERY, CONTACT_QUERY, HOME_QUERY, PROJECTS_QUERY, SERVICES_QUERY} from './queries/site'
 
-export const getHome = cache(async () => (await sanityFetch({
-  query: HOME_QUERY, params: {id: siteDocuments.homePage.id, language: await getLocale()}, stega: false,
-})).data)
+export const getHome = cache(async () => fetchSanity(HOME_QUERY, {
+  id: siteDocuments.homePage.id, language: await getLocale(),
+}))
 
-export const getAbout = cache(async () => (await sanityFetch({
-  query: ABOUT_QUERY, params: {id: siteDocuments.aboutPage.id, language: await getLocale()}, stega: false,
-})).data)
+export const getAbout = cache(async () => fetchSanity(ABOUT_QUERY, {
+  id: siteDocuments.aboutPage.id, language: await getLocale(),
+}))
 
-export const getContact = cache(async () => (await sanityFetch({
-  query: CONTACT_QUERY, params: {id: siteDocuments.contactPage.id, language: await getLocale()}, stega: false,
-})).data)
+export const getContact = cache(async () => fetchSanity(CONTACT_QUERY, {
+  id: siteDocuments.contactPage.id, language: await getLocale(),
+}))
 
 export const getProjects = cache(async () => {
   const locale = await getLocale()
-  const {data} = await sanityFetch({
-    query: PROJECTS_QUERY, params: {id: siteDocuments.projectsPage.id, language: locale}, stega: false,
+  const data = await fetchSanity(PROJECTS_QUERY, {
+    id: siteDocuments.projectsPage.id, language: locale,
   })
 
   const projects = data.projects.flatMap((entry) => {
@@ -59,8 +59,8 @@ export type MappedProject = WebsiteProject & {coordinates: [number, number]}
 
 export const getServices = cache(async () => {
   const locale = await getLocale()
-  const {data} = await sanityFetch({
-    query: SERVICES_QUERY, params: {id: siteDocuments.servicesPage.id, language: locale}, stega: false,
+  const data = await fetchSanity(SERVICES_QUERY, {
+    id: siteDocuments.servicesPage.id, language: locale,
   })
 
   const services = data.services.flatMap((entry) => {

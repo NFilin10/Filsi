@@ -6,5 +6,6 @@ export const client = createClient({
   projectId,
   dataset,
   apiVersion,
-  useCdn: true, // Set to false if statically generating pages, using ISR or tag-based revalidation
+  perspective: 'published',
+  useCdn: false, // Next.js serves cached reads and fetches fresh data after a webhook.
 })

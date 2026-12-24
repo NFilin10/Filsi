@@ -3,8 +3,8 @@ import {hasLocale} from "next-intl";
 import {routing, type SiteLocale} from "@/i18n/routing";
 import type {DetailPage} from "@/i18n/navigation";
 import type {PUBLIC_ROUTES_QUERY_RESULT} from "../sanity.types";
+import {fetchSanity} from "./fetch";
 import {PUBLIC_ROUTES_QUERY} from "./queries/site";
-import {sanityFetch} from "./live";
 
 export type LocalizedRecord = {
   id: string;
@@ -28,6 +28,4 @@ export function localizedRecords(records: PUBLIC_ROUTES_QUERY_RESULT): Localized
   });
 }
 
-export const getLocalizedRecords = cache(async () => localizedRecords((await sanityFetch({
-  query: PUBLIC_ROUTES_QUERY, stega: false,
-})).data));
+export const getLocalizedRecords = cache(async () => localizedRecords(await fetchSanity(PUBLIC_ROUTES_QUERY)));

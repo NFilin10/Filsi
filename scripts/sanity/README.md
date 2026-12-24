@@ -37,3 +37,37 @@ To add a project, choose its category, add a cover and location, then fill in
 the desired translations, each with its own slug. Publishing makes the
 address available through the dynamic routes. Add any earlier slug you want
 to redirect in the language version’s previous-slugs field.
+
+## Content cache and publishing webhook
+
+Next.js caches published Sanity queries under the `sanity-content` tag.
+Language is part of each localized query's cache key. The site and sitemap
+reuse the cache across requests. On a cache miss the server queries Sanity's
+API directly so it gets the latest published content.
+
+1. Generate a secret with `openssl rand -hex 32`. Set `SANITY_REVALIDATE_SECRET`
+   in the hosting environment and deploy the app. For local testing, use
+   `.env.local` and restart the server.
+2. In [Sanity Manage](https://www.sanity.io/manage), open **Filsi → API → Webhooks**
+   and create a webhook with these settings.
+
+   | Field | Value |
+   | --- | --- |
+   | Name | `Filsi — refresh site content` |
+   | URL | `https://YOUR-DEPLOYED-DOMAIN/api/revalidate/sanity` |
+   | Dataset | `production` |
+   | Events | Create, Update, Delete |
+   | Filter | `_type in ["homePage", "aboutPage", "contactPage", "projectsPage", "servicesPage", "project", "projectCategory", "service"]` |
+   | Projection | `{_id, _type}` |
+   | HTTP method | `POST` |
+   | Secret | Same value as `SANITY_REVALIDATE_SECRET` on the server |
+
+   Leave draft and version events disabled. Use a public HTTPS URL that Sanity
+   can reach. For Sanity delivery to a local server, use an HTTPS tunnel to that
+   server with a separate test webhook secret.
+3. Publish a content edit and check the webhook attempt in Sanity Manage. A
+   successful delivery returns `200` with `{"revalidated":true}`. The next
+   visit reads the updated content and caches it again. Refresh open tabs to
+   load the update. An unsigned request returns `401` when the secret is set.
+
+[Sanity webhook setup](https://www.sanity.io/docs/nextjs/validating-sanity-webhooks-nextjs)
