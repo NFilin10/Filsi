@@ -1,28 +1,27 @@
 "use client";
 
-import { ArrowUpRight, Globe2, Menu, X } from "lucide-react";
+import {ArrowUpRight, Globe2, Menu, X} from "lucide-react";
+import {useLocale, useTranslations} from "next-intl";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
-import { contactPath, inquiryLink, navigation } from "../content/company";
-import { Brand } from "./brand";
+import {useParams} from "next/navigation";
+import {useRef, useState} from "react";
+import {company, navigation} from "@/content/company";
+import {getPathname, usePathname, type SitePage} from "@/i18n/navigation";
+import {routing} from "@/i18n/routing";
+import type {LocalizedRecord} from "@/sanity/lib/localized-routes";
+import {Brand} from "./brand";
 
-const languages = {
-  en: { label: "English", message: "The English version is not available yet." },
-  ru: { label: "Русский", message: "Русская версия пока недоступна." },
-};
-
-type Language = keyof typeof languages;
-
-export function SiteHeader() {
+export function SiteHeader({records}: {records: LocalizedRecord[]}) {
   const pathname = usePathname();
+  const {slug} = useParams<{slug?: string}>();
+  const locale = useLocale();
+  const t = useTranslations();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [language, setLanguage] = useState<Language | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const record = slug ? records.find((item) => item.pathname === pathname && item.slugs[locale] === slug) : undefined;
 
   function closeMenu() {
     setMenuOpen(false);
-    setLanguage(null);
   }
 
   return (
@@ -32,9 +31,7 @@ export function SiteHeader() {
         if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
       }}
       onKeyDown={(event) => {
-        if (event.key !== "Escape") return;
-        if (language) setLanguage(null);
-        else if (menuOpen) {
+        if (event.key === "Escape" && menuOpen) {
           closeMenu();
           menuButton.current?.focus();
         }
@@ -46,54 +43,51 @@ export function SiteHeader() {
           className="icon-button menu-button"
           type="button"
           ref={menuButton}
-          aria-label={menuOpen ? "Sulge menüü" : "Ava menüü"}
+          aria-label={t(menuOpen ? "header.closeMenu" : "header.openMenu")}
           aria-expanded={menuOpen}
           aria-controls="header-panel"
-          onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+          onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
         <div className="header-panel" id="header-panel" data-open={menuOpen}>
-          <nav aria-label="Peamenüü">
-            {navigation.map(({ href, label }) => (
+          <nav aria-label={t("header.mainMenu")}>
+            {navigation.map(({href, key}) => (
               <Link
                 className="nav-link"
-                key={href}
-                href={href}
+                key={key}
+                href={getPathname({locale, href})}
                 aria-current={pathname === href ? "page" : pathname.startsWith(`${href}/`) ? "location" : undefined}
                 onClick={closeMenu}
               >
-                {label}
+                {t(`navigation.${key}`)}
               </Link>
             ))}
           </nav>
-          <div className="language-switch" role="group" aria-label="Lehe keel">
+          <div className="language-switch" role="group" aria-label={t("header.siteLanguage")}>
             <Globe2 size={16} aria-hidden="true" />
-            <span className="language-current" aria-current="true">ET<span className="sr-only"> – eesti keel</span></span>
-            {(Object.keys(languages) as Language[]).map((code) => (
-              <button
-                className="language-button"
-                type="button"
-                key={code}
-                lang={code}
-                aria-label={`${code.toUpperCase()} – ${languages[code].label}`}
-                aria-expanded={language === code}
-                aria-controls="language-status"
-                onClick={() => setLanguage(language === code ? null : code)}
-              >
-                {code.toUpperCase()}
-              </button>
-            ))}
-            <div id="language-status" className="language-status" role="status" lang={language ?? "et"}>
-              {language ? languages[language].message : null}
-            </div>
+            {routing.locales.map((language) => {
+              const label = `${language.toUpperCase()} – ${t(`header.languageNames.${language}`)}`;
+              if (language === locale) {
+                return <span key={language} className="language-current" aria-current="true"><span aria-hidden="true">{language.toUpperCase()}</span><span className="sr-only">{label}</span></span>;
+              }
+              const otherSlug = record?.slugs[language];
+              const destination = record
+                ? otherSlug && getPathname({locale: language, href: {pathname: record.pathname, params: {slug: otherSlug}}})
+                : !slug && getPathname({locale: language, href: pathname as SitePage});
+              return destination ? (
+                <Link key={language} className="language-button" href={destination} hrefLang={language} lang={language} aria-label={label} onClick={closeMenu}>
+                  {language.toUpperCase()}
+                </Link>
+              ) : null;
+            })}
           </div>
           <a
             className="button button-header"
-            href={pathname === contactPath ? inquiryLink : "#kontakt"}
+            href={pathname === "/kontakt" ? `mailto:${company.email}?subject=${encodeURIComponent(t("contact.quoteEmailSubject"))}` : "#kontakt"}
             onClick={closeMenu}
           >
-            Küsi pakkumist <ArrowUpRight size={16} aria-hidden="true" />
+            {t("actions.requestQuote")} <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </div>
       </div>

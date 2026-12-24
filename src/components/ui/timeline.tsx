@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Image from "next/image";
+import {useTranslations} from "next-intl";
 import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import styles from "./timeline.module.css";
 
@@ -38,6 +39,7 @@ function scrollToChapter(trigger: ScrollTrigger, index: number, count: number) {
 }
 
 export default function Timeline({ id, title, items, imageUrl, imageAlt, duration = .65 }: TimelineProps) {
+  const t = useTranslations("timeline");
   const stageRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -204,7 +206,7 @@ export default function Timeline({ id, title, items, imageUrl, imageAlt, duratio
         <div className={styles.overview}>
           <div>
             <h2 id={`${id}-title`} ref={headingRef}>{title}</h2>
-            <nav aria-label="Filsi loo peatükid">
+            <nav aria-label={t("chapterNavigation")}>
               <ul className={styles.chapters} role="list">
                 {items.map((item, index) => (
                   <li key={item.id}>

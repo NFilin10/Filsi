@@ -1,5 +1,6 @@
+import {getPathname} from "@/i18n/navigation";
+import type {SiteLocale} from "@/i18n/routing";
 import { aboutPath, company, contactPath, projectsPath, servicesPath } from "./company";
-import { mainServices, otherServices } from "./services";
 
 export const siteUrl = new URL(process.env.SITE_URL || "https://www.filsi.ee");
 export const homeUrl = new URL("/", siteUrl).href;
@@ -10,15 +11,40 @@ export const projectsUrl = new URL(projectsPath, siteUrl).href;
 export const title = "Elektrivõrkude ehitus ja elektritööd Eestis | Filsi OÜ";
 export const description = "Filsi OÜ ehitab elektrivõrke, raudtee kontaktliine ja alajaamu. Projekteerime, ehitame ja hooldame elektripaigaldisi Eestis ja mujal.";
 
-export const homeSchema = {
+export function serviceOffers(services: Array<{title: string; href: string; summary: string}>) {
+  return services.map((service) => ({
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "Service",
+      name: service.title,
+      url: new URL(service.href, siteUrl).href,
+      description: service.summary,
+      provider: {"@id": `${homeUrl}#filsi`},
+    },
+  }));
+}
+
+export const homeSchema = (
+  locale: SiteLocale,
+  services: Parameters<typeof serviceOffers>[0],
+  summary: string,
+  contact?: {
+    phone?: string | null;
+    email?: string | null;
+    registryCode?: string | null;
+    address?: string | null;
+  },
+) => {
+  const localHome = new URL(getPathname({locale, href: "/"}), siteUrl).href;
+  return {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": `${homeUrl}#website`,
-      url: homeUrl,
+      "@id": `${localHome}#website`,
+      url: localHome,
       name: company.name,
-      inLanguage: "et",
+      inLanguage: locale,
       publisher: { "@id": `${homeUrl}#filsi` },
     },
     {
@@ -27,13 +53,13 @@ export const homeSchema = {
       name: company.name,
       url: homeUrl,
       logo: new URL("/media/filsi-logo.png", siteUrl).href,
-      description,
-      telephone: company.phone,
-      email: company.email,
-      identifier: company.registryCode,
+      description: summary,
+      telephone: contact?.phone || company.phone,
+      email: contact?.email || company.email,
+      identifier: contact?.registryCode || company.registryCode,
       address: {
         "@type": "PostalAddress",
-        streetAddress: company.street,
+        streetAddress: contact?.address || company.street,
         addressLocality: company.city,
         postalCode: company.postcode,
         addressCountry: "EE",
@@ -41,17 +67,10 @@ export const homeSchema = {
       areaServed: { "@type": "Country", name: "Eesti" },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Elektri- ja ehitustööd",
-        itemListElement: [...mainServices, ...otherServices].map((service) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: service.title,
-            url: new URL(service.href, siteUrl).href,
-            description: service.description,
-          },
-        })),
+        name: locale === "et" ? "Elektri- ja ehitustööd" : "Electrical and construction services",
+        itemListElement: serviceOffers(services),
       },
     },
   ],
+  };
 };

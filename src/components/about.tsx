@@ -1,31 +1,35 @@
 import { ArrowRight, HardHat, PencilRuler } from "lucide-react";
-import Link from "next/link";
-import { aboutPath, company } from "../content/company";
+import {Link} from "@/i18n/navigation";
+import {getTranslations} from "next-intl/server";
+import { aboutPath } from "../content/company";
+import type {HOME_QUERY_RESULT} from "@/sanity/sanity.types";
 
-export function About() {
+type AboutCopy = NonNullable<NonNullable<HOME_QUERY_RESULT>["copy"]>["about"];
+
+export async function About({copy}: {copy?: AboutCopy}) {
+  const t = await getTranslations("actions");
   return (
     <section className="about-section" id="ettevottest" tabIndex={-1} aria-labelledby="about-title">
       <div className="site-width section-space about-layout">
         <div className="about-copy">
-          <p className="eyebrow">Ettevõttest</p>
-          <h2 id="about-title">Üle veerand sajandi elektriehituses</h2>
+          <p className="eyebrow">{copy?.eyebrow}</p>
+          <h2 id="about-title">{copy?.heading}</h2>
           <p>
-            Filsi alustas elektritöödega {company.electricalWorkSince}. aastal. Oleme sellest ajast töötanud tehastes, sadamates ja raudteel.
-            Enamik meie objekte asub Eestis, kuid töötame ka välismaal.
+            {copy?.text}
           </p>
-          <Link className="text-link mt-3" href={aboutPath}>Lähemalt ettevõttest <ArrowRight size={17} aria-hidden="true" /></Link>
+          <Link className="text-link mt-3" href={aboutPath}>{t("learnAboutCompany")} <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <ul className="about-highlights" role="list">
-          <li>
-            <PencilRuler size={29} strokeWidth={1.6} aria-hidden="true" />
-            <h3>Projektist ehituseni</h3>
-            <p>Kui töö hõlmab nii projekteerimist kui ka ehitust, saame mõlemad enda peale võtta.</p>
-          </li>
-          <li>
-            <HardHat size={29} strokeWidth={1.6} aria-hidden="true" />
-            <h3>Oma ehitustehnika</h3>
-            <p>Kaevetöödel ja kaablitrasside rajamisel kasutame oma masinaid.</p>
-          </li>
+          {copy?.highlights?.map(({_key, heading, text}, index) => {
+            const Icon = index % 2 ? HardHat : PencilRuler;
+            return (
+              <li key={_key}>
+                <Icon size={29} strokeWidth={1.6} aria-hidden="true" />
+                <h3>{heading}</h3>
+                <p>{text}</p>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

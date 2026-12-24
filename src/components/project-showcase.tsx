@@ -3,9 +3,11 @@
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import {useLocale, useTranslations} from "next-intl";
 import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { mapLink } from "../content/company";
-import { projectImagePath, projectPath, projectYears, type Project } from "../content/projects";
+import { projectPath, projectYears } from "../content/projects";
+import type {WebsiteProject} from "@/sanity/lib/content";
 
 const desktopQuery = "(min-width: 880px)";
 
@@ -15,7 +17,7 @@ function subscribeToDesktop(onChange: () => void) {
   return () => media.removeEventListener("change", onChange);
 }
 
-function ProjectLabel({ project }: { project: Project }) {
+function ProjectLabel({ project }: { project: WebsiteProject }) {
   return (
     <span className="project-option-label">
       <span className="project-option-category">{project.category}</span>
@@ -24,7 +26,12 @@ function ProjectLabel({ project }: { project: Project }) {
   );
 }
 
-export function ProjectShowcase({ items }: { items: Project[] }) {
+export function ProjectShowcase({items, copy}: {
+  items: WebsiteProject[];
+  copy?: {heading?: string; text?: string; eyebrow?: string};
+}) {
+  const locale = useLocale();
+  const t = useTranslations();
   const [activeIndex, setActiveIndex] = useState(0);
   const [mobileExpanded, setMobileExpanded] = useState(true);
   const tabsRef = useRef<HTMLDivElement>(null);
@@ -65,10 +72,10 @@ export function ProjectShowcase({ items }: { items: Project[] }) {
   return (
     <div className="project-showcase">
       <div className="project-showcase-intro">
-        <p className="eyebrow">Tehtud tööd</p>
-        <h2 id="projects-title">Suuremad projektid</h2>
-        <p className="section-description mt-4">Sadama- ja tööstusobjektid Tallinnas ja Harjumaal, kus Filsi on teinud elektritöid.</p>
-        <div className="project-tabs" role="tablist" aria-label="Suuremad projektid" aria-orientation="vertical" ref={tabsRef}>
+        <p className="eyebrow">{copy?.eyebrow}</p>
+        <h2 id="projects-title">{copy?.heading ?? t("projects.featuredTabsLabel")}</h2>
+        <p className="section-description mt-4">{copy?.text}</p>
+        <div className="project-tabs" role="tablist" aria-labelledby="projects-title" aria-orientation="vertical" ref={tabsRef}>
           {items.map((project, index) => (
             <button
               key={project.slug}
@@ -120,25 +127,23 @@ export function ProjectShowcase({ items }: { items: Project[] }) {
                 tabIndex={desktop ? 0 : undefined}
               >
                 <div className="project-image">
-                  <Image
-                    src={projectImagePath(project.slug)}
-                    alt={project.alt}
+                  {project.cover && <Image src={project.cover.src} alt={project.cover.alt}
                     fill
                     sizes="(max-width: 879px) 90vw, (max-width: 1440px) 54vw, 760px"
-                  />
+                  />}
                 </div>
                 <div className="project-preview-footer">
                   <dl>
-                    <div><dt>Asukoht</dt><dd>{project.address}</dd></div>
-                    <div><dt>Tööde lõpetamine</dt><dd>{projectYears(project)}</dd></div>
+                    <div><dt>{t("projects.location")}</dt><dd>{project.address}</dd></div>
+                    <div><dt>{t("projects.completion")}</dt><dd>{projectYears(project)}</dd></div>
                   </dl>
                   <div className="project-preview-actions">
-                    <Link className="text-link" href={projectPath(project.slug)}>
-                      Vaata projekti <ArrowRight size={16} aria-hidden="true" />
+                    <Link className="text-link" href={projectPath(project.slug, locale)}>
+                      {t("actions.viewProject")} <ArrowRight size={16} aria-hidden="true" />
                     </Link>
-                    <a className="text-link" href={mapLink(project.coordinates.join(", "))} aria-label={`${project.name} kaardil`}>
-                      Kaardil <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
+                    {project.coordinates && <a className="text-link" href={mapLink(project.coordinates.join(", "))} aria-label={t("map.projectOnMap", {projectName: project.name})}>
+                      {t("map.onMap")} <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>}
                   </div>
                 </div>
               </div>

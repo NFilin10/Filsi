@@ -20,11 +20,11 @@ export const projectsPath = "/projektid";
 export const inquiryLink = `mailto:${company.email}?subject=Hinnap%C3%A4ring`;
 
 export const navigation = [
-  { href: servicesPath, label: "Teenused" },
-  { href: projectsPath, label: "Projektid" },
-  { href: aboutPath, label: "Ettevõttest" },
-  { href: contactPath, label: "Kontakt" },
-];
+  { href: servicesPath, key: "services" },
+  { href: projectsPath, key: "projects" },
+  { href: aboutPath, key: "about" },
+  { href: contactPath, key: "contact" },
+] as const;
 
 export function mapLink(address: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;

@@ -31,6 +31,10 @@
     "menu": "Jaluse menüü",
     "backToTop": "Tagasi üles"
   },
+  "notFound": {
+    "title": "Lehte ei leitud",
+    "backToHome": "Tagasi avalehele"
+  },
   "actions": {
     "requestQuote": "Küsi pakkumist",
     "sendQuoteRequest": "Saada hinnapäring",
@@ -74,6 +78,7 @@
     "completion": "Tööde lõpetamine",
     "filsiCompletion": "Filsi tööde lõpetamine",
     "workType": "Tööde liik",
+    "gallery": "Fotod objektilt",
     "moreProjects": "Veel projekte"
   },
   "map": {
@@ -92,8 +97,8 @@
     "zoomOut": "Vähenda",
     "showAll": "Näita kõiki objekte kaardil",
     "baseMapAttributionLabel": "Aluskaart",
-    "unavailable": "Aluskaarti ei õnnestunud laadida. Objektid leiate ka allolevast loendist.",
-    "javascriptRequired": "Kaardi vaatamiseks lülitage JavaScript sisse või vaadake allolevat objektide loendit."
+    "unavailable": "Aluskaarti ei õnnestunud laadida. Objektid leiate ka loendist.",
+    "javascriptRequired": "Kaardi vaatamiseks lülitage JavaScript sisse või sirvige objektide loendit."
   },
   "contact": {
     "phone": "Telefon",
@@ -102,7 +107,7 @@
     "quoteEmailSubject": "Hinnapäring",
     "form": {
       "title": "Päringu vorm",
-      "testMode": "Vorm on proovirežiimis ja kirja ei saadeta. Päringu saatmiseks kirjutage aadressil {email}.",
+      "testMode": "Vorm on proovirežiimis ja kirja ei saadeta. Päringu saatmiseks kirjutage aadressil <email>{address}</email>.",
       "allFieldsRequired": "Kõik väljad on kohustuslikud.",
       "submit": "Kontrolli vormi",
       "pending": "Kontrollime…",

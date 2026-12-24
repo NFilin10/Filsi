@@ -31,6 +31,10 @@
     "menu": "Footer navigation",
     "backToTop": "Back to top"
   },
+  "notFound": {
+    "title": "Page not found",
+    "backToHome": "Back to home"
+  },
   "actions": {
     "requestQuote": "Request a quote",
     "sendQuoteRequest": "Send a quote request",
@@ -74,6 +78,7 @@
     "completion": "Work completed",
     "filsiCompletion": "Filsi’s work completed",
     "workType": "Type of work",
+    "gallery": "Project photos",
     "moreProjects": "More projects"
   },
   "map": {
@@ -102,7 +107,7 @@
     "quoteEmailSubject": "Quote enquiry",
     "form": {
       "title": "Enquiry form",
-      "testMode": "This form is in test mode and does not send emails. To send an enquiry, email {email}.",
+      "testMode": "This form is in test mode and does not send emails. To send an enquiry, email <email>{address}</email>.",
       "allFieldsRequired": "All fields are required.",
       "submit": "Check form",
       "pending": "Checking…",

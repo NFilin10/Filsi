@@ -1,11 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
+import {useTranslations} from "next-intl";
+import {Link} from "@/i18n/navigation";
 
 
 export function Brand() {
+  const t = useTranslations("brand");
   return (
-    <Link className="brand" href="/" aria-label="Filsi OÜ avaleht">
-      <Image src="/media/filsi-logo.png" alt="Filsi Elektritööd" width={177} height={57} unoptimized />
+    <Link className="brand" href="/" aria-label={t("homeLink")}>
+      <Image src="/media/filsi-logo.png" alt={t("logoAlt")} width={177} height={57} unoptimized />
     </Link>
   );
 }
