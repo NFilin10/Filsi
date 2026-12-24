@@ -1,0 +1,127 @@
+{
+  "navigation": {
+    "home": "Avaleht",
+    "services": "Teenused",
+    "projects": "Projektid",
+    "about": "Ettevõttest",
+    "contact": "Kontakt",
+    "breadcrumbs": "Asukoht veebilehel",
+    "skipToContent": "Liigu põhisisu juurde"
+  },
+  "brand": {
+    "homeLink": "Filsi OÜ avaleht",
+    "logoAlt": "Filsi Elektritööd"
+  },
+  "header": {
+    "mainMenu": "Peamenüü",
+    "openMenu": "Ava menüü",
+    "closeMenu": "Sulge menüü",
+    "siteLanguage": "Lehe keel",
+    "languageNames": {
+      "et": "eesti keel",
+      "en": "English",
+      "ru": "Русский"
+    },
+    "languageUnavailable": {
+      "en": "Ingliskeelne versioon ei ole veel saadaval.",
+      "ru": "Venekeelne versioon ei ole veel saadaval."
+    }
+  },
+  "footer": {
+    "menu": "Jaluse menüü",
+    "backToTop": "Tagasi üles"
+  },
+  "actions": {
+    "requestQuote": "Küsi pakkumist",
+    "sendQuoteRequest": "Saada hinnapäring",
+    "viewServices": "Vaata teenuseid",
+    "learnAboutCompany": "Lähemalt ettevõttest",
+    "askAboutWork": "Küsi töö kohta",
+    "getInTouch": "Võta ühendust",
+    "viewHistory": "Vaata ajalugu",
+    "viewEquipment": "Vaata ehitustehnikat",
+    "viewBusinessRegister": "Vaata äriregistrist",
+    "viewCompletedProjects": "Vaata tehtud projekte",
+    "viewAllProjects": "Vaata kõiki projekte",
+    "viewProject": "Vaata projekti",
+    "viewWork": "Meie tööd"
+  },
+  "companyFacts": {
+    "label": "Filsi lühidalt",
+    "legalName": "Ärinimi",
+    "registryCode": "Registrikood",
+    "founded": "Asutatud",
+    "registeredOn": "Äriregistrisse kantud",
+    "registeredSince": "Äriregistris alates",
+    "location": "Ettevõtte asukoht",
+    "workArea": "Tööpiirkond",
+    "address": "Aadress"
+  },
+  "timeline": {
+    "chapterNavigation": "Filsi loo peatükid"
+  },
+  "partners": {
+    "controls": "Partnerite sirvimine",
+    "previous": "Eelmised partnerid",
+    "next": "Järgmised partnerid",
+    "logos": "Partnerite logod"
+  },
+  "projects": {
+    "featuredTabsLabel": "Suuremad projektid",
+    "detailsLabel": "Projekti andmed",
+    "address": "Aadress",
+    "location": "Asukoht",
+    "completion": "Tööde lõpetamine",
+    "filsiCompletion": "Filsi tööde lõpetamine",
+    "workType": "Tööde liik",
+    "moreProjects": "Veel projekte"
+  },
+  "map": {
+    "label": "Filsi projektide interaktiivne kaart",
+    "onMap": "Kaardil",
+    "openLocation": "Ava asukoht kaardil",
+    "openProjectLocation": "Ava asukoht kaardil: {projectName}",
+    "openAddress": "Ava asukoht kaardil: {address}",
+    "projectOnMap": "{projectName} kaardil",
+    "backToProjects": "Tagasi objektide juurde",
+    "viewInList": "Vaata loendis",
+    "closeProjectDetails": "Sulge projekti andmed",
+    "nearbyProjects": "Lähestikku asuvad objektid",
+    "groupedMarker": "{count} objekti: {names}",
+    "zoomIn": "Suurenda",
+    "zoomOut": "Vähenda",
+    "showAll": "Näita kõiki objekte kaardil",
+    "baseMapAttributionLabel": "Aluskaart",
+    "unavailable": "Aluskaarti ei õnnestunud laadida. Objektid leiate ka allolevast loendist.",
+    "javascriptRequired": "Kaardi vaatamiseks lülitage JavaScript sisse või vaadake allolevat objektide loendit."
+  },
+  "contact": {
+    "phone": "Telefon",
+    "email": "E-post",
+    "mapAddress": "Aadress kaardil",
+    "quoteEmailSubject": "Hinnapäring",
+    "form": {
+      "title": "Päringu vorm",
+      "testMode": "Vorm on proovirežiimis ja kirja ei saadeta. Päringu saatmiseks kirjutage aadressil {email}.",
+      "allFieldsRequired": "Kõik väljad on kohustuslikud.",
+      "submit": "Kontrolli vormi",
+      "pending": "Kontrollime…",
+      "fields": {
+        "name": "Nimi",
+        "email": "E-posti aadress",
+        "message": "Sõnum",
+        "website": "Veebileht"
+      },
+      "errors": {
+        "name": "Sisestage nimi (kuni {maxLength} märki).",
+        "email": "Sisestage kehtiv e-posti aadress.",
+        "message": "Sisestage sõnum (kuni {maxLength} märki)."
+      },
+      "feedback": {
+        "blocked": "Vormi ei õnnestunud kontrollida. Oodake hetk ja proovige uuesti.",
+        "checked": "Andmed on kontrollitud. Proovirežiimis kirja ei saadetud.",
+        "invalid": "Palun parandage märgitud väljad."
+      }
+    }
+  }
+}

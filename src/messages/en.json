@@ -1,0 +1,127 @@
+{
+  "navigation": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "about": "About us",
+    "contact": "Contact",
+    "breadcrumbs": "Breadcrumb",
+    "skipToContent": "Skip to main content"
+  },
+  "brand": {
+    "homeLink": "Filsi OÜ home",
+    "logoAlt": "Filsi Elektritööd"
+  },
+  "header": {
+    "mainMenu": "Main menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "siteLanguage": "Site language",
+    "languageNames": {
+      "et": "eesti keel",
+      "en": "English",
+      "ru": "Русский"
+    },
+    "languageUnavailable": {
+      "en": "The English version is not available yet.",
+      "ru": "The Russian version is not available yet."
+    }
+  },
+  "footer": {
+    "menu": "Footer navigation",
+    "backToTop": "Back to top"
+  },
+  "actions": {
+    "requestQuote": "Request a quote",
+    "sendQuoteRequest": "Send a quote request",
+    "viewServices": "View services",
+    "learnAboutCompany": "More about Filsi",
+    "askAboutWork": "Ask about your project",
+    "getInTouch": "Get in touch",
+    "viewHistory": "See our history",
+    "viewEquipment": "View our equipment",
+    "viewBusinessRegister": "View in the Business Register",
+    "viewCompletedProjects": "View completed projects",
+    "viewAllProjects": "View all projects",
+    "viewProject": "View project",
+    "viewWork": "Our work"
+  },
+  "companyFacts": {
+    "label": "Filsi at a glance",
+    "legalName": "Registered company name",
+    "registryCode": "Registration number",
+    "founded": "Founded",
+    "registeredOn": "Business Register entry date",
+    "registeredSince": "Registered since",
+    "location": "Company location",
+    "workArea": "Areas served",
+    "address": "Address"
+  },
+  "timeline": {
+    "chapterNavigation": "Chapters in Filsi’s history"
+  },
+  "partners": {
+    "controls": "Browse partners",
+    "previous": "Previous partners",
+    "next": "Next partners",
+    "logos": "Partner logos"
+  },
+  "projects": {
+    "featuredTabsLabel": "Major projects",
+    "detailsLabel": "Project details",
+    "address": "Address",
+    "location": "Location",
+    "completion": "Work completed",
+    "filsiCompletion": "Filsi’s work completed",
+    "workType": "Type of work",
+    "moreProjects": "More projects"
+  },
+  "map": {
+    "label": "Interactive map of Filsi projects",
+    "onMap": "On the map",
+    "openLocation": "Open location on map",
+    "openProjectLocation": "Open {projectName} on map",
+    "openAddress": "Open {address} on map",
+    "projectOnMap": "{projectName} on the map",
+    "backToProjects": "Back to the project list",
+    "viewInList": "View in list",
+    "closeProjectDetails": "Close project details",
+    "nearbyProjects": "Nearby projects",
+    "groupedMarker": "{count} projects: {names}",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "showAll": "Show all projects on the map",
+    "baseMapAttributionLabel": "Base map",
+    "unavailable": "The base map could not be loaded. You can still browse the project list.",
+    "javascriptRequired": "Enable JavaScript to use the map, or browse the project list."
+  },
+  "contact": {
+    "phone": "Phone",
+    "email": "Email",
+    "mapAddress": "Address on the map",
+    "quoteEmailSubject": "Quote enquiry",
+    "form": {
+      "title": "Enquiry form",
+      "testMode": "This form is in test mode and does not send emails. To send an enquiry, email {email}.",
+      "allFieldsRequired": "All fields are required.",
+      "submit": "Check form",
+      "pending": "Checking…",
+      "fields": {
+        "name": "Name",
+        "email": "Email address",
+        "message": "Message",
+        "website": "Website"
+      },
+      "errors": {
+        "name": "Enter your name (up to {maxLength} characters).",
+        "email": "Enter a valid email address.",
+        "message": "Enter a message (up to {maxLength} characters)."
+      },
+      "feedback": {
+        "blocked": "We couldn’t verify the form. Wait a moment and try again.",
+        "checked": "Your details have been checked. The form is in test mode, so no email was sent.",
+        "invalid": "Please correct the marked fields."
+      }
+    }
+  }
+}
