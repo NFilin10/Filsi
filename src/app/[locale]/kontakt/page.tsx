@@ -1,7 +1,6 @@
 import { ArrowUpRight, ChevronRight, Mail, MapPin, Phone } from "lucide-react";
 import {getPathname, Link} from "@/i18n/navigation";
 import {getLocale, getTranslations} from "next-intl/server";
-import { connection } from "next/server";
 import { company, mapLink } from "@/content/company";
 import { homeUrl, siteUrl } from "@/content/seo";
 import { ContactForm } from "./contact-form";
@@ -24,7 +23,6 @@ function readField(data: FormData, key: keyof typeof contactFields) {
 }
 
 export default async function ContactPage() {
-  await connection();
   const [locale, page, t] = await Promise.all([getLocale(), getContact(), getTranslations()]);
   const contactUrl = absolutePage(locale, "/kontakt");
   const copy = page?.copy;
@@ -50,20 +48,13 @@ export default async function ContactPage() {
       address: {"@type": "PostalAddress", streetAddress: address, addressCountry: "EE"},
     },
   };
-  // Next.js encrypts the timestamp captured by this form's Server Action.
-  // eslint-disable-next-line react-hooks/purity -- This value is issued at request time for the Server Action.
-  const formOpenedAt = Date.now();
-
   async function checkForm(
     _previousState: ContactFormState,
     data: FormData,
   ): Promise<ContactFormState> {
     "use server";
 
-    // This Server Action runs in response to a form submission.
-    // eslint-disable-next-line react-hooks/purity
-    const submittedAt = Date.now();
-    if (data.get("website") !== "" || submittedAt - formOpenedAt < 1200) {
+    if (data.get("website") !== "") {
       return { status: "blocked" };
     }
 
