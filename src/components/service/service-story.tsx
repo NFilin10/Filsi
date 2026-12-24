@@ -25,13 +25,16 @@ export function ServiceStory({ scene, children }: { scene: ServiceScene; childre
     if (device.connection?.saveData || (device.deviceMemory ?? 8) <= 2 || device.hardwareConcurrency <= 2) return;
 
     let controller: AbortController | undefined;
+    let observer: IntersectionObserver | undefined;
     function stop() {
+      observer?.disconnect();
+      observer = undefined;
       controller?.abort();
+      controller = undefined;
       delete section.dataset.live;
     }
     async function start() {
-      stop();
-      if (motion.matches || !surface.getContext("webgl2", { alpha: true, antialias: true })) return;
+      if (controller || !surface.isConnected || motion.matches || !surface.getContext("webgl2", { alpha: true, antialias: true })) return;
       controller = new AbortController();
       const { signal } = controller;
       try {
@@ -51,20 +54,30 @@ export function ServiceStory({ scene, children }: { scene: ServiceScene; childre
             start: mobile ? "top bottom" : () => "top " + getComputedStyle(sceneStage).top,
             end: mobile ? "bottom top" : "bottom bottom",
             onUpdate: (self) => render(self.progress),
-            onRefresh: (self) => render(self.progress),
+            onRefresh: (self) => render(self.progress, true),
           });
-          render(trigger.progress);
+          render(trigger.progress, true);
         });
         signal.addEventListener("abort", () => layout.revert(), { once: true });
       } catch {
         if (!signal.aborted) stop();
       }
     }
+    function watch() {
+      stop();
+      if (motion.matches) return;
+      observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer?.disconnect();
+        void start();
+      }, { rootMargin: "160px 0px" });
+      observer.observe(sceneStage);
+    }
     surface.addEventListener("webglcontextlost", stop);
-    motion.addEventListener("change", start);
-    start();
+    motion.addEventListener("change", watch);
+    watch();
     return () => {
-      motion.removeEventListener("change", start);
+      motion.removeEventListener("change", watch);
       surface.removeEventListener("webglcontextlost", stop);
       stop();
     };

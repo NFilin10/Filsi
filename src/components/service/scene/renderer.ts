@@ -39,31 +39,32 @@ function batchParts(model: T.Object3D, scene: T.Scene) {
     batches.push({ draw, parts });
   }
 
-  // Fit projected bounds, including the raised wires, at any viewport ratio.
   const transform = new T.Matrix4();
+  const matrix = new T.Matrix4();
   const bounds = new T.Box3();
   const box = new T.Box3();
-  return (camera: T.PerspectiveCamera) => {
+  function measureBounds(camera: T.PerspectiveCamera) {
+    model.updateMatrixWorld(true);
+    camera.updateMatrixWorld();
+    transform.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    bounds.makeEmpty();
+    for (const mesh of meshes) {
+      matrix.multiplyMatrices(transform, mesh.matrixWorld);
+      bounds.union(box.copy(mesh.geometry.boundingBox!).applyMatrix4(matrix));
+    }
+    return { size: bounds.getSize(new T.Vector3()), center: bounds.getCenter(new T.Vector3()) };
+  }
+
+  function updateInstances() {
+    if (!batches.length) return;
     model.updateMatrixWorld(true);
     for (const { draw, parts } of batches) {
       parts.forEach((part, i) => draw.setMatrixAt(i, part.matrixWorld));
       draw.instanceMatrix.needsUpdate = true;
     }
-    camera.zoom = 1;
-    camera.clearViewOffset();
-    camera.updateMatrixWorld();
-    transform.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-    bounds.makeEmpty();
-    const matrix = new T.Matrix4();
-    for (const mesh of meshes) {
-      matrix.multiplyMatrices(transform, mesh.matrixWorld);
-      bounds.union(box.copy(mesh.geometry.boundingBox!).applyMatrix4(matrix));
-    }
-    const size = bounds.getSize(new T.Vector3());
-    const center = bounds.getCenter(new T.Vector3());
-    camera.zoom = 1.9 / Math.max(size.x, size.y);
-    camera.setViewOffset(camera.aspect, 1, center.x * camera.zoom * camera.aspect / 2, -center.y * camera.zoom / 2, camera.aspect, 1);
-  };
+  }
+
+  return { measureBounds, updateInstances };
 }
 
 function disposeModel(scene: T.Object3D) {
@@ -107,20 +108,46 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
   const draw = animation === "design"
     ? drawDesign(scene, webgl, signal)
     : solidModel(scene, model, animation, signal, webgl);
-  let current = -1;
-  function render(progress: number, resize = false) {
-    if (current === progress && !resize) return;
-    current = progress;
-    draw(progress);
+  let current = 0;
+  let target = 0;
+  let frame = 0;
+  let lastTime = 0;
+  function advance(time: number) {
+    const elapsed = lastTime ? time - lastTime : 16;
+    lastTime = time;
+    current += (target - current) * (1 - Math.exp(-elapsed / 36));
+    if (Math.abs(target - current) < .001) {
+      current = target;
+      frame = 0;
+      lastTime = 0;
+    } else {
+      frame = requestAnimationFrame(advance);
+    }
+    draw(current);
+  }
+  function render(progress: number, immediate = false) {
+    target = progress;
+    if (immediate) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = 0;
+      current = target;
+      draw(current);
+    } else if (!frame && current !== target) {
+      frame = requestAnimationFrame(advance);
+    }
   }
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas;
-    if (!width || !height) return;
+    if (!width || !height || (canvas.width === Math.floor(width * pixelRatio) && canvas.height === Math.floor(height * pixelRatio))) return;
     webgl.setSize(width, height, false);
-    render(Math.max(0, current), true);
+    draw(current);
   }
   const observer = new ResizeObserver(resize);
-  signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+  signal.addEventListener("abort", () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+  }, { once: true });
   observer.observe(canvas);
   resize();
   return render;
@@ -143,7 +170,10 @@ function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof a
     webgl.shadowMap.type = T.PCFShadowMap;
     sun.castShadow = true;
     sun.position.set(-14, 36, 12);
-    sun.shadow.mapSize.setScalar(canvas.clientWidth < 600 ? 1024 : 2048);
+    const mobile = matchMedia("(width < 900px)").matches;
+    const closeUp = animation === "excavation" || animation === "interior" || animation === "maintenance";
+    const shadowSize = canvas.clientWidth < 600 ? 1024 : 2048;
+    sun.shadow.mapSize.setScalar(mobile ? (closeUp ? 1024 : 768) : shadowSize);
     Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, far: 68 });
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = .025;
@@ -251,15 +281,45 @@ function solidModel(scene: T.Scene, model: T.Object3D, animation: keyof typeof a
   scene.add(shadow);
 
   const camera = new T.PerspectiveCamera(26, 1, .1, 240);
+  const framingCamera = camera.clone();
   const pose = animations[animation](model);
-  const fit = batchParts(model, scene);
+  const { measureBounds, updateInstances } = batchParts(model, scene);
+  const framingSteps = 40;
+  const framing = new Map<number, ReturnType<typeof measureBounds>>();
+
+  function getFraming(step: number) {
+    const cached = framing.get(step);
+    if (cached) return cached;
+
+    const { yaw, pitch, distance } = pose(step / framingSteps);
+    framingCamera.position.setFromSphericalCoords(distance, Math.PI / 2 - pitch, yaw);
+    framingCamera.lookAt(0, 0, 0);
+    // Sample at a square aspect so the result can be reused after resizing.
+    const sample = measureBounds(framingCamera);
+    framing.set(step, sample);
+    return sample;
+  }
+
   return (progress: number) => {
     camera.aspect = canvas.width / canvas.height;
+    const step = progress * framingSteps;
+    const lower = Math.floor(step);
+    const first = getFraming(lower);
+    const last = getFraming(Math.ceil(step));
+    const amount = step - lower;
+    const { lerp } = T.MathUtils;
+    const width = lerp(first.size.x, last.size.x, amount) / camera.aspect;
+    const height = lerp(first.size.y, last.size.y, amount);
+    const centerX = lerp(first.center.x, last.center.x, amount);
+    const centerY = lerp(first.center.y, last.center.y, amount);
+
     const { yaw, pitch, distance, shadowY } = pose(progress);
     shadow.position.y = shadowY;
     camera.position.setFromSphericalCoords(distance, Math.PI / 2 - pitch, yaw);
     camera.lookAt(0, 0, 0);
-    fit(camera);
+    camera.zoom = 1.9 / Math.max(width, height);
+    camera.setViewOffset(camera.aspect, 1, centerX * camera.zoom / 2, -centerY * camera.zoom / 2, camera.aspect, 1);
+    updateInstances();
     webgl.render(scene, camera);
   };
 }

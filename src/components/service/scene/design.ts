@@ -104,16 +104,18 @@ export function drawDesign(scene: T.Scene, webgl: T.WebGLRenderer, signal: Abort
 
   return (progress: number) => {
     const { width, height } = webgl.domElement;
-    target.setSize(width, height);
+    if (target.width !== width || target.height !== height) {
+      target.setSize(width, height);
+      camera.aspect = width / height;
+      camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(0.49 / Math.min(camera.aspect, 1.48)));
+      camera.updateProjectionMatrix();
+    }
     const orbit = T.MathUtils.smoothstep(progress, 0, 1);
     const elevation = T.MathUtils.smoothstep(progress, 0.34, 1);
     const distance = 33 + 12 * elevation;
     fog.near = 12 + elevation * 19;
     fog.far = 54 + elevation * 30;
     const angle = 0.67 - 1.09 * orbit;
-    camera.aspect = width / height;
-    camera.fov = 2 * T.MathUtils.radToDeg(Math.atan(0.49 / Math.min(camera.aspect, 1.48)));
-    camera.updateProjectionMatrix();
     camera.position.set(distance * Math.sin(angle), 6.7 + 23 * elevation, distance * Math.cos(angle));
     camera.lookAt(0, 5.3 - 2 * elevation, 0);
     webgl.setRenderTarget(target);
