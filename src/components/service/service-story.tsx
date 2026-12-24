@@ -18,6 +18,7 @@ export function ServiceStory({ scene, children }: { scene: ServiceScene; childre
 
   useEffect(() => {
     const section = story.current!;
+    const sceneStage = stage.current!;
     const surface = canvas.current!;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
@@ -42,14 +43,19 @@ export function ServiceStory({ scene, children }: { scene: ServiceScene; childre
         if (!render || signal.aborted) return;
         gsap.registerPlugin(ScrollTrigger);
         section.dataset.live = "true";
-        const trigger = ScrollTrigger.create({
-          trigger: section,
-          start: () => "top " + getComputedStyle(stage.current!).top,
-          end: "bottom bottom",
-          onUpdate: (self) => render(self.progress),
-          onRefresh: (self) => render(self.progress),
+        const layout = gsap.matchMedia();
+        layout.add({ mobile: "(width < 900px)", desktop: "(min-width: 900px)" }, ({ conditions }) => {
+          const mobile = conditions?.mobile;
+          const trigger = ScrollTrigger.create({
+            trigger: mobile ? sceneStage : section,
+            start: mobile ? "top bottom" : () => "top " + getComputedStyle(sceneStage).top,
+            end: mobile ? "bottom top" : "bottom bottom",
+            onUpdate: (self) => render(self.progress),
+            onRefresh: (self) => render(self.progress),
+          });
+          render(trigger.progress);
         });
-        signal.addEventListener("abort", () => trigger.kill(), { once: true });
+        signal.addEventListener("abort", () => layout.revert(), { once: true });
       } catch {
         if (!signal.aborted) stop();
       }
