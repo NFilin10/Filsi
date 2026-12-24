@@ -77,8 +77,7 @@
   font-size: .875rem;
 }
 
-.breadcrumbs a,
-.notice a {
+.breadcrumbs a {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
@@ -89,8 +88,7 @@
 }
 
 .breadcrumbs a:hover,
-.channels a:hover strong,
-.notice a:hover {
+.channels a:hover strong {
   color: var(--blue-hover);
 }
 
@@ -104,29 +102,6 @@
 .panel h2 {
   font: 720 clamp(1.5rem, 2.5vw, 2.25rem)/1.18 var(--font-display);
   letter-spacing: -.025em;
-}
-
-.notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-top: 16px;
-  padding: 12px;
-  border-inline-start: 2px solid var(--color-blue);
-  background: var(--color-base);
-  color: var(--color-muted);
-  font-size: .875rem;
-}
-
-.notice svg {
-  flex: none;
-  margin-top: 2px;
-  color: var(--blue-hover);
-}
-
-.notice a {
-  color: var(--color-ink);
-  overflow-wrap: anywhere;
 }
 
 .form {

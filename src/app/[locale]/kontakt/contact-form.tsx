@@ -1,16 +1,15 @@
 "use client";
 
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import {useTranslations} from "next-intl";
 import { contactFields, type ContactFormAction, type ContactFormState } from "./form-state";
 import styles from "./contact-page.module.css";
 
 const initialState: ContactFormState = { status: "idle" };
-export function ContactForm({action, permalink, email}: {
+export function ContactForm({action, permalink}: {
   action: ContactFormAction;
   permalink: string;
-  email: string;
 }) {
   const t = useTranslations("contact.form");
   const [state, formAction, pending] = useActionState(action, initialState, permalink);
@@ -49,14 +48,7 @@ export function ContactForm({action, permalink, email}: {
   return (
     <section className={styles.panel} aria-labelledby="contact-form-title">
       <h2 id="contact-form-title">{t("title")}</h2>
-      <div className={styles.notice} id="contact-form-notice">
-        <Info size={18} aria-hidden="true" />
-        {t.rich("testMode", {
-          address: email,
-          email: (address) => <a href={`mailto:${email}`}>{address}</a>,
-        })}
-      </div>
-      <form ref={formRef} action={formAction} className={styles.form} aria-describedby="contact-form-notice">
+      <form ref={formRef} action={formAction} className={styles.form}>
         <p className={styles.caption}>{t("allFieldsRequired")}</p>
         <div className={styles.fieldPair}>
           <div className={styles.field}>

@@ -106,7 +106,6 @@
     "quoteEmailSubject": "Hinnapäring",
     "form": {
       "title": "Päringu vorm",
-      "testMode": "Vorm on proovirežiimis ja kirja ei saadeta. Päringu saatmiseks kirjutage aadressil <email>{address}</email>.",
       "allFieldsRequired": "Kõik väljad on kohustuslikud.",
       "submit": "Kontrolli vormi",
       "pending": "Kontrollime…",
@@ -123,7 +122,7 @@
       },
       "feedback": {
         "blocked": "Vormi ei õnnestunud kontrollida. Oodake hetk ja proovige uuesti.",
-        "checked": "Andmed on kontrollitud. Proovirežiimis kirja ei saadetud.",
+        "checked": "Andmed on kontrollitud. Päringu saatmiseks kirjutage meile e-posti teel.",
         "invalid": "Palun parandage märgitud väljad."
       }
     }

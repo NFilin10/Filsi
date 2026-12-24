@@ -106,7 +106,6 @@
     "quoteEmailSubject": "Quote enquiry",
     "form": {
       "title": "Enquiry form",
-      "testMode": "This form is in test mode and does not send emails. To send an enquiry, email <email>{address}</email>.",
       "allFieldsRequired": "All fields are required.",
       "submit": "Check form",
       "pending": "Checking…",
@@ -123,7 +122,7 @@
       },
       "feedback": {
         "blocked": "We couldn’t verify the form. Wait a moment and try again.",
-        "checked": "Your details have been checked. The form is in test mode, so no email was sent.",
+        "checked": "Your details have been checked. Please email us to send your enquiry.",
         "invalid": "Please correct the marked fields."
       }
     }
