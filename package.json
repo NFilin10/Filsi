@@ -18,6 +18,7 @@
     "@portabletext/react": "^8.0.3",
     "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^7.1.0",
+    "@vercel/analytics": "^2.0.1",
     "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.93.0",
