@@ -1,10 +1,23 @@
 "use client";
 
+import Script from "next/script";
 import { ArrowRight } from "lucide-react";
 import { useActionState, useEffect, useRef, useState } from "react";
 import {useTranslations} from "next-intl";
 import { contactFields, type ContactFormAction, type ContactFormState } from "./form-state";
 import styles from "./contact-page.module.css";
+
+type Turnstile = {
+  render: (container: HTMLElement, options: { sitekey: string; action: string; size: "normal" | "compact" }) => string;
+  reset: (id: string) => void;
+  remove: (id: string) => void;
+};
+
+function getTurnstile() {
+  return (window as Window & { turnstile?: Turnstile }).turnstile;
+}
+
+const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const initialState: ContactFormState = { status: "idle" };
 export function ContactForm({action, permalink}: {
@@ -16,7 +29,29 @@ export function ContactForm({action, permalink}: {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const formRef = useRef<HTMLFormElement>(null);
 
+  const widget = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string>(null);
+
+  function renderWidget() {
+    const turnstile = getTurnstile();
+    if (turnstile && widget.current && siteKey && widgetId.current === null) {
+      widgetId.current = turnstile.render(widget.current, {
+        sitekey: siteKey,
+        action: "contact",
+        size: widget.current.clientWidth < 300 ? "compact" : "normal",
+      });
+    }
+  }
+
+  useEffect(() => () => {
+    if (widgetId.current !== null) getTurnstile()?.remove(widgetId.current);
+    widgetId.current = null;
+  }, []);
+
   useEffect(() => {
+    if (state.status !== "idle" && widgetId.current !== null) {
+      getTurnstile()?.reset(widgetId.current);
+    }
     if (state.status === "invalid") {
       formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     }
@@ -71,7 +106,16 @@ export function ContactForm({action, permalink}: {
           <label htmlFor="contact-website">{t("fields.website")}</label>
           <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
-        <button className="button button-primary" type="submit" disabled={pending}>
+        {siteKey && (
+          <>
+            <div ref={widget} />
+            <Script
+              src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+              onReady={renderWidget}
+            />
+          </>
+        )}
+        <button className="button button-primary" type="submit" disabled={pending || !siteKey || state.status === "sent"}>
           {t(pending ? "pending" : "submit")}
           <ArrowRight size={18} aria-hidden="true" />
         </button>

@@ -107,8 +107,8 @@
     "form": {
       "title": "Enquiry form",
       "allFieldsRequired": "All fields are required.",
-      "submit": "Check form",
-      "pending": "Checking…",
+      "submit": "Send enquiry",
+      "pending": "Sending…",
       "fields": {
         "name": "Name",
         "email": "Email address",
@@ -121,8 +121,9 @@
         "message": "Enter a message (up to {maxLength} characters)."
       },
       "feedback": {
-        "blocked": "We couldn’t verify the form. Wait a moment and try again.",
-        "checked": "Your details have been checked. Please email us to send your enquiry.",
+        "blocked": "Complete the security check and try again.",
+        "sent": "Your enquiry has been sent.",
+        "sendError": "We couldn’t send your enquiry. Please email us directly.",
         "invalid": "Please correct the marked fields."
       }
     }

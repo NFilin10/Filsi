@@ -3,7 +3,7 @@ import {getPathname, Link} from "@/i18n/navigation";
 import {getLocale, getTranslations} from "next-intl/server";
 import { connection } from "next/server";
 import { company, mapLink } from "@/content/company";
-import { homeUrl } from "@/content/seo";
+import { homeUrl, siteUrl } from "@/content/seo";
 import { ContactForm } from "./contact-form";
 import {getContact} from "@/sanity/lib/content";
 import {absolutePage, seoValues, siteMetadata} from "@/sanity/lib/metadata";
@@ -83,7 +83,46 @@ export default async function ContactPage() {
       errors.message = errorsText("message", {maxLength: contactFields.message.maxLength});
     }
 
-    return Object.keys(errors).length ? { status: "invalid", errors } : { status: "checked" };
+    if (Object.keys(errors).length) return { status: "invalid", errors };
+
+    const token = data.get("cf-turnstile-response");
+    const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
+    const key = process.env.RESEND_API_KEY?.trim();
+    const from = process.env.CONTACT_EMAIL_FROM?.trim();
+    const to = process.env.CONTACT_EMAIL_TO?.trim();
+
+    if (!secret || !key || !from || !to) return { status: "sendError" };
+    if (typeof token !== "string" || !token || token.length > 2048) return { status: "blocked" };
+
+    try {
+      const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+        method: "POST",
+        body: new URLSearchParams({ secret, response: token }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!verification.ok) return { status: "sendError" };
+      const result = await verification.json();
+      const hostname = new URL(siteUrl).hostname;
+      if (result.success !== true || result.action !== "contact" || result.hostname !== hostname) {
+        return { status: "blocked" };
+      }
+
+      const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from,
+          to: [to],
+          reply_to: email,
+          subject: "Uus päring Filsi veebilehelt",
+          text: `Nimi: ${name}\nE-post: ${email}\n\n${message}`,
+        }),
+        signal: AbortSignal.timeout(10000),
+      });
+      return { status: response.ok ? "sent" : "sendError" };
+    } catch {
+      return { status: "sendError" };
+    }
   }
 
   return (

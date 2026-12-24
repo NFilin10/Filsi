@@ -7,7 +7,7 @@ export const contactFields = {
 export type ContactFormErrors = Partial<Record<keyof typeof contactFields, string>>;
 
 export type ContactFormState =
-  | { status: "idle" | "blocked" | "checked" }
+  | { status: "idle" | "blocked" | "sent" | "sendError" }
   | { status: "invalid"; errors: ContactFormErrors };
 
 export type ContactFormAction = (

@@ -107,8 +107,8 @@
     "form": {
       "title": "Päringu vorm",
       "allFieldsRequired": "Kõik väljad on kohustuslikud.",
-      "submit": "Kontrolli vormi",
-      "pending": "Kontrollime…",
+      "submit": "Saada päring",
+      "pending": "Saadame…",
       "fields": {
         "name": "Nimi",
         "email": "E-posti aadress",
@@ -121,8 +121,9 @@
         "message": "Sisestage sõnum (kuni {maxLength} märki)."
       },
       "feedback": {
-        "blocked": "Vormi ei õnnestunud kontrollida. Oodake hetk ja proovige uuesti.",
-        "checked": "Andmed on kontrollitud. Päringu saatmiseks kirjutage meile e-posti teel.",
+        "blocked": "Veenduge, et turvakontroll on läbitud, ja proovige uuesti.",
+        "sent": "Päring on saadetud.",
+        "sendError": "Päringu saatmine ebaõnnestus. Palun kirjutage meile e-posti teel.",
         "invalid": "Palun parandage märgitud väljad."
       }
     }
