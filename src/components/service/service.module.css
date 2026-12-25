@@ -25,10 +25,15 @@
     margin-inline-start: 4%;
   }
 }
-.scene img { object-fit: contain; }
-.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.scene img { object-fit: contain; visibility: hidden; }
+.story[data-fallback] .scene img { visibility: visible; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .16s ease-out; }
 .story[data-live] canvas { opacity: 1; }
 .story[data-live] .scene img { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .scene img { visibility: visible; }
+}
 
 .content {
   position: relative;

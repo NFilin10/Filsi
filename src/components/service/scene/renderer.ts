@@ -110,6 +110,7 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
     : solidModel(scene, model, animation, signal, webgl);
   let current = 0;
   let target = 0;
+  let hasFrame = false;
   let frame = 0;
   let lastTime = 0;
   function advance(time: number) {
@@ -124,6 +125,7 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
       frame = requestAnimationFrame(advance);
     }
     draw(current);
+    hasFrame = true;
   }
   function render(progress: number, immediate = false) {
     target = progress;
@@ -133,6 +135,7 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
       lastTime = 0;
       current = target;
       draw(current);
+      hasFrame = true;
     } else if (!frame && current !== target) {
       frame = requestAnimationFrame(advance);
     }
@@ -141,7 +144,7 @@ export async function createScene(canvas: HTMLCanvasElement, modelUrl: string, a
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height || (canvas.width === Math.floor(width * pixelRatio) && canvas.height === Math.floor(height * pixelRatio))) return;
     webgl.setSize(width, height, false);
-    draw(current);
+    if (hasFrame) draw(current);
   }
   const observer = new ResizeObserver(resize);
   signal.addEventListener("abort", () => {
